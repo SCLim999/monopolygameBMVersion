@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<title>槟威大亨</title>
+<meta name="claude:search" content="槟威大亨是一款 3D 大富翁式桌游，棋盘是槟岛和威省的迷你地图，有一桥、二桥、渡轮、光大、极乐寺和升旗山。玩家掷骰子、买地盖楼、收过路费、用卡片、炒股票、请神明，可单人对电脑或同一台手机轮流玩，还有槟城景点介绍和集章图鉴。A 3D Penang themed property trading board game in Chinese, similar to Monopoly.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap">
+<style>
+:root{color-scheme:light;--paper:#fffaf0;--ink:#33211c;--soft:#7a6358;--pink:#d8336b;--teal:#0f7f80;--yolk:#ffc93c;--line:#ecdcc0;--b:env(safe-area-inset-bottom,0px);--t:env(safe-area-inset-top,0px);
+--tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Crect width='28' height='28' fill='%230f7f80'/%3E%3Cpath d='M14 2l4 8 8 4-8 4-4 8-4-8-8-4 8-4z' fill='%23ffd9e4'/%3E%3Ccircle cx='14' cy='14' r='4' fill='%23d8336b'/%3E%3Cpath d='M0 0h6L0 6zM28 0v6l-6-6zM0 28v-6l6 6zM28 28h-6l6-6z' fill='%23ffc93c'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}body{margin:0;background:#7fd3e6;color:var(--ink);font:16px/1.45 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #1a8fd1;outline-offset:2px}button:disabled{opacity:.45;cursor:default}
+h1,h2,.big{font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-weight:400;margin:0}[hidden]{display:none!important}
+#app{position:fixed;inset:0}canvas#c{width:100%;height:100%;display:block;touch-action:none}
+.btn{min-height:48px;padding:8px 20px;border-radius:14px;background:var(--pink);color:#fff;font-weight:700;box-shadow:0 4px 0 #97204a}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #97204a}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:0 4px 0 #d9c6a4,inset 0 0 0 2px var(--line)}.btn.alt:active{box-shadow:0 1px 0 #d9c6a4,inset 0 0 0 2px var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div id="app">
+<canvas id="c" aria-label="槟城和威省的 3D 棋盘"></canvas>
+<style>
+#title{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;pointer-events:none;padding:calc(18px + var(--t)) 0 0}
+#title h1{font-size:clamp(60px,18vw,104px);line-height:1;color:#fff;-webkit-text-stroke:10px var(--pink);paint-order:stroke fill;filter:drop-shadow(0 5px 0 #97204a);letter-spacing:.02em}
+#title header{text-align:center}#title header p{margin:10px 0 0;font-weight:700;display:inline-block;background:var(--yolk);border-radius:99px;padding:3px 16px}
+#setup{pointer-events:auto;width:min(100%,560px);background:var(--tile) 0 0/18px 18px repeat-x,var(--paper);border-radius:14px 14px 0 0;padding:28px 16px calc(16px + var(--b))}
+#setup p{margin:0 0 8px;color:var(--soft);font-size:14px}
+#pick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}#pick button{border-radius:12px;background:#f3e7cf;padding:2px 0 5px;font-size:13px;font-weight:700;line-height:1.35;overflow:hidden}
+#pick img{width:100%;display:block;opacity:.5}#pick i{font-style:normal;display:block;font-weight:400;color:var(--soft)}#pick .me{background:var(--pink);color:#fff}#pick .ai{background:var(--teal);color:#fff}#pick .me i,#pick .ai i{color:#fff}#pick .me img,#pick .ai img{opacity:1}
+.seg{display:flex;align-items:center;gap:6px;margin-top:10px}.seg b{width:3em;font-size:14px}.seg button{flex:1;min-height:44px;border-radius:10px;background:#f3e7cf;font-size:14px}.seg button.on{background:var(--yolk);font-weight:700}
+#go{display:flex;gap:10px;margin-top:14px}#go .btn{flex:1;font-size:17px;padding:8px 6px}#go #start{flex:1.4}
+#load{position:absolute;inset:0;background:#7fd3e6;display:grid;place-items:center;font-size:20px;font-weight:700}
+</style>
+<section id="title"><header><h1>槟威大亨</h1><p>从槟岛一路买到威省</p></header>
+<div id="setup"><p>点人物切换：真人、电脑、不上场。最多 4 位，真人可以轮流用同一台手机。</p><div id="pick"></div>
+<div class="seg" id="s-len"><b>长度</b></div><div class="seg" id="s-cash"><b>本钱</b></div>
+<div id="go"><button class="btn alt" id="album">景点图鉴</button><button class="btn alt" id="cont" hidden>继续上局</button><button class="btn" id="start">开始游戏</button></div></div></section>
+<style>
+#hud{position:absolute;inset:0;pointer-events:none}#hud button,#hud .act{pointer-events:auto}
+#chips{position:absolute;top:calc(8px + var(--t));left:8px;right:8px;display:flex;gap:6px;max-width:760px;margin:auto}
+#chips button{flex:1;display:flex;align-items:center;gap:4px;background:var(--paper);border-radius:12px;padding:3px 6px 3px 3px;text-align:left;border-bottom:5px solid var(--c);line-height:1.2;transition:transform .2s;font-size:13px}
+#chips button.on{transform:translateY(5px) scale(1.04);background:var(--yolk)}#chips button.x{opacity:.45;filter:grayscale(1)}#chips img{width:40px;height:40px;flex:none}#chips b{display:block;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}#chips span{white-space:nowrap}
+#chips em{font-style:normal;color:var(--soft)}
+@media(max-width:560px){#chips button{flex-direction:column;gap:0;text-align:center;padding:0 2px 3px}#chips img{width:44px;height:38px;object-fit:cover;object-position:top}}
+#date{position:absolute;top:calc(104px + var(--t));left:8px;background:var(--teal);color:#fff;border-radius:10px;padding:4px 12px;font-size:14px;font-weight:700}
+#tools{position:absolute;right:8px;top:calc(104px + var(--t));display:grid;gap:8px}#tools button{width:46px;height:46px;border-radius:14px;background:var(--paper);display:grid;place-items:center;box-shadow:0 3px 0 #d9c6a4}
+svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#say{position:absolute;left:12px;right:12px;bottom:calc(172px + var(--b));margin:auto;max-width:460px;width:fit-content;background:var(--paper);border-radius:18px;padding:8px 18px 8px 8px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 0 #d9c6a4;font-weight:600}#say img{width:58px;height:58px;flex:none;border-radius:14px;background:var(--c)}
+#bar{position:absolute;left:0;right:0;bottom:0;padding:22px 12px calc(10px + var(--b));display:flex;align-items:flex-end;justify-content:center;gap:8px;background:var(--tile) 0 0/14px 14px repeat-x,var(--paper)}
+#bar .m{flex:1;max-width:84px;min-height:58px;display:grid;justify-items:center;align-content:center;font-size:13px;font-weight:700;border-radius:12px;background:#f3e7cf}
+#roll{flex:none;width:118px;height:84px;margin-top:-34px;border-radius:24px;background:var(--pink);color:#fff;font:400 27px/1.1 "ZCOOL KuaiLe","PingFang SC",sans-serif;box-shadow:0 6px 0 #97204a,0 0 0 5px var(--paper)}#roll:active{transform:translateY(4px);box-shadow:0 2px 0 #97204a,0 0 0 5px var(--paper)}#roll small{display:block;font:600 13px/1.3 "PingFang SC",sans-serif}
+#dn{position:absolute;bottom:calc(104px + var(--b));left:0;right:0;display:flex;justify-content:center;gap:6px}#dn button{min-height:44px;padding:0 14px;border-radius:99px;background:var(--paper);font-weight:700;font-size:14px}#dn .on{background:var(--yolk)}
+.fl{position:absolute;font:400 26px "ZCOOL KuaiLe","PingFang SC",sans-serif;color:#fff;-webkit-text-stroke:6px var(--c);paint-order:stroke fill;transform:translate(-50%,-50%);animation:fl 1.3s ease-out forwards;white-space:nowrap}@keyframes fl{0%{opacity:0;margin-top:20px}15%{opacity:1}100%{opacity:0;margin-top:-70px}}
+</style>
+<div id="hud" hidden><div id="chips"></div><div id="date"></div>
+<div id="tools"><button id="t-map" aria-label="看全图"><svg class="i"><path d="M3 6l6-3 8 3 6-3v17l-6 3-8-3-6 3zM9 3v17M17 6v17"/></svg></button><button id="t-in" aria-label="拉近"><svg class="i"><circle cx="11" cy="11" r="7"/><path d="M16 16l6 6M8 11h6M11 8v6"/></svg></button><button id="t-out" aria-label="拉远"><svg class="i"><circle cx="11" cy="11" r="7"/><path d="M16 16l6 6M8 11h6"/></svg></button><button id="t-spd" aria-label="速度"><b>1×</b></button></div>
+<div id="fx"></div><div id="say" class="act" hidden></div><div id="dn"></div>
+<div id="bar"><button class="m" id="b-card"><svg class="i"><rect x="3" y="5" width="12" height="17" rx="2"/><path d="M9 3l11 3-3 15"/></svg>卡片</button><button class="m" id="b-stock"><svg class="i"><path d="M3 3v20h20M7 17l5-6 4 3 6-8"/></svg>股市</button><button id="roll">掷骰子<small></small></button><button class="m" id="b-rich"><svg class="i"><path d="M3 23V11l7-5v17M10 23V3h12v20zM14 8h4M14 13h4M14 18h4"/></svg>资产</button><button class="m" id="b-menu"><svg class="i"><path d="M4 6h18M4 13h18M4 20h18"/></svg>菜单</button></div></div>
+<style>
+#veil{position:absolute;inset:0;background:rgba(30,20,30,.35);display:flex;align-items:flex-end;justify-content:center}
+#sheet{width:min(100%,540px);max-height:86%;overflow-y:auto;overscroll-behavior:contain;background:var(--tile) 0 0/18px 18px repeat-x,var(--paper);padding:32px 18px 0;animation:up .22s ease-out}@keyframes up{from{transform:translateY(60px);opacity:.3}}
+@media(min-width:620px){#veil{align-items:center}}
+#sheet h2{font-size:28px;line-height:1.15}#sheet p{margin:6px 0}.hd{display:flex;gap:12px;align-items:center}.hd img{width:84px;height:84px;border-radius:18px;background:var(--c,#f3e7cf);flex:none}
+.bt{display:flex;flex-wrap:wrap;gap:12px 10px;margin-top:14px;position:sticky;bottom:0;background:var(--paper);padding:6px 0 calc(18px + var(--b))}#sheet>:last-child:not(.bt){margin-bottom:calc(18px + var(--b))}.bt .btn{flex:1 1 40%}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:10px 0;font-variant-numeric:tabular-nums}.kv b{text-align:right}.kv .on{color:var(--pink);font-weight:700}
+.ls{display:grid;gap:8px;margin-top:10px}.ls>button,.ls>div{display:flex;align-items:center;gap:10px;text-align:left;background:#f7edd9;border-radius:12px;padding:8px 12px;min-height:52px}.ls span{flex:1}.ls small{display:block;color:var(--soft);font-size:13px}.ls img{width:44px;height:44px}.ls b{white-space:nowrap}
+.up{color:#c4203c}.dn{color:#12774a}.sm{min-height:44px;padding:0 12px;border-radius:10px;background:var(--teal);color:#fff;font-weight:700;font-size:14px;white-space:nowrap}.sm.w{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.num{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}.num button{min-height:50px;border-radius:12px;background:#f3e7cf;font-weight:700;font-size:18px}.num .on{background:var(--yolk)}
+.dot{width:14px;height:14px;border-radius:5px;background:var(--c);flex:none}#sheet canvas{width:100%;display:block;border-radius:14px;touch-action:none}
+.sp{background:#e3f3ef;border-radius:14px;padding:12px 14px;margin:10px 0}.sp b{font-size:18px}.sp p{margin:4px 0 6px!important}.sp small{font-size:14px;color:#0b5f60;font-weight:600}#sheet h3{margin:18px 0 0;font-size:18px}#sheet h3 small{color:var(--soft);font-weight:400}.st{display:flex;justify-content:space-between;align-items:center}.st i{font:400 19px/1.1 'ZCOOL KuaiLe','PingFang SC',sans-serif;color:var(--pink);border:3px solid;border-radius:50%;width:74px;height:74px;display:grid;place-items:center;text-align:center;padding:8px;transform:rotate(-12deg)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tags i{font-style:normal;font-size:13px;background:#fff;border-radius:8px;padding:2px 8px;box-shadow:inset 0 0 0 1px var(--line)}
+</style>
+<div id="veil" hidden><div id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="load">正在铺路、种树、起楼…</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="data.js"></script><script src="world.js"></script><script src="game.js"></script>
+</body></html>

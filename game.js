@@ -1,0 +1,203 @@
+'use strict';
+// ===== 规则、界面、电脑对手 =====
+{
+const $=i=>document.getElementById(i), R=n=>Math.floor(Math.random()*n), pick=a=>a[R(a.length)], RM=v=>(v<0?'-':'')+'RM'+Math.abs(Math.round(v)).toLocaleString('en-US');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), KEY='binwei-v1', MONTH=6; // 每月 6 回合
+let S=null, pic={face:[],full:[],god:{}}, act=null, busy=false, spd=1, sound=true;
+const P=()=>S.pl[S.ti], ch=p=>CHARS[p.ch], alive=()=>S.pl.filter(p=>!p.dead), month=()=>Math.floor(S.day/MONTH), px=()=>1+month()*.08, rx=()=>1+month()*.18; // 地价与过路费涨幅
+const ENT=[0,500,1000,1800,2800,4000,5500]; // 拥有 n 家企业时的过路费
+const price=n=>Math.round(n.p*px()/10)*10, upCost=n=>Math.round(n.p*.35*px()/10)*10, owner=id=>S.land[id]&&S.pl[S.land[id].o];
+const same=(n,o)=>N.filter(m=>m.t==='land'&&m.zn===n.zn&&S.land[m.id]&&S.land[m.id].o===o).length, ents=o=>N.filter(m=>m.t==='ent'&&S.land[m.id]&&S.land[m.id].o===o).length;
+const rentAt=(n,l,k)=>Math.round(n.p*RENT[l]*(1+.25*(k-1))*rx()/10)*10;
+const rent=n=>{const d=S.land[n.id];return n.t==='ent'?Math.round(ENT[ents(d.o)]*rx()/10)*10:rentAt(n,d.l,same(n,d.o))};
+const worth=n=>{const d=S.land[n.id];return price(n)+(d.l||0)*upCost(n)};
+const lands=p=>N.filter(n=>S.land[n.id]&&S.land[n.id].o===p.i), stockV=p=>p.st.reduce((a,q,i)=>a+q*S.stk[i].p,0), total=p=>p.cash+p.bank+stockV(p)+lands(p).reduce((a,n)=>a+worth(n),0);
+
+// ---- 声音 ----
+let ac,mg,mt;const tone=(f,t=0,d=.12,ty='triangle',v=.16,to)=>{if(!ac||!sound)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type=ty;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.01);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d+.02)};
+const sfx={hop:()=>tone(520,0,.07,'sine',.1,720),coin:()=>[988,1319].forEach((f,i)=>tone(f,i*.07,.2,'square',.05)),pay:()=>tone(330,0,.28,'sawtooth',.06,140),dice:()=>{for(let i=0;i<7;i++)tone(200+R(200),i*.09,.04,'square',.06)},build:()=>[392,523,659,784].forEach((f,i)=>tone(f,i*.07,.16)),bad:()=>[330,277,220].forEach((f,i)=>tone(f,i*.14,.22,'sawtooth',.06)),win:()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.12,.25,'triangle',.18)),tap:()=>tone(660,0,.05,'sine',.08)};
+function audio(){if(ac||!(window.AudioContext||window.webkitAudioContext))return;try{ac=new(window.AudioContext||window.webkitAudioContext)();let k=0;const sc=[0,2,4,7,9,12,14,16],base=262,mel=[4,5,4,2,3,-1,2,1,0,-1,2,3,4,-1,-1,-1,5,6,5,4,3,-1,4,2,1,-1,2,1,0,-1,-1,-1],bs=[0,-1,4,-1,9,-1,4,-1,5,-1,0,-1,7,-1,2,-1];
+ mt=setInterval(()=>{if(document.hidden||ac.state!=='running'||W.paused)return;const m=mel[k%32];if(m>=0)tone(base*2**(sc[m]/12)*(k%64>=32?2:1),0,.26,'triangle',.035);const b=bs[k%16];if(b>=0)tone(base/2*2**(b/12),0,.3,'sine',.06);k++},235)}catch(e){}}
+addEventListener('pointerdown',()=>{audio();if(ac&&ac.state==='suspended')ac.resume()},true);
+
+// ---- 界面 ----
+const veil=$('veil'),sheet=$('sheet');
+function open(html,btns=[]){return new Promise(r=>{sheet.innerHTML=html+(btns.length?`<div class="bt">${btns.map((b,i)=>`<button class="btn ${b[2]||''}" data-v="${i}" ${b[3]?'disabled':''}>${b[0]}</button>`).join('')}</div>`:'');veil.hidden=false;sheet.scrollTop=0;
+ const done=v=>{veil.hidden=true;sheet.onclick=null;sheet.done=null;r(v)};sheet.done=done;sheet.onclick=e=>{const b=e.target.closest('[data-v]');if(b&&!b.disabled){sfx.tap();done(btns[b.dataset.v][1])}const q=e.target.closest('[data-r]');if(q&&!q.disabled){sfx.tap();done(q.dataset.r)}}})}
+const head=(img,t,s='',c='')=>`<div class="hd"><img src="${img}" alt="" style="--c:${c||'#f3e7cf'}"><div><h2>${t}</h2>${s?`<p>${s}</p>`:''}</div></div>`;
+const face=p=>pic.face[p.ch];
+async function say(p,t,ms=1300){S.log.unshift((p?ch(p).n+'：':'')+t);S.log.length=Math.min(40,S.log.length);if(W.instant)return;const e=$('say');e.style.setProperty('--c',p?ch(p).c:'#0f7f80');e.innerHTML=(p?`<img src="${face(p)}" alt="">`:'')+`<span style="padding-left:${p?0:10}px">${t}</span>`;e.hidden=false;
+ await Promise.race([W.wait(ms+t.length*28),new Promise(r=>e.onclick=r)]);e.hidden=true}
+function fl(id,t,c){if(W.instant)return;const[x,y]=W.screen(id),d=document.createElement('div');d.className='fl';d.textContent=t;d.style.cssText=`left:${x}px;top:${y}px;--c:${c}`;$('fx').append(d);setTimeout(()=>d.remove(),1350)}
+function hud(){if(W.instant)return;$('chips').innerHTML=S.pl.map(p=>`<button data-p="${p.i}" class="${p.dead?'x':p.i===S.ti?'on':''}" style="--c:${ch(p).c}"><img src="${face(p)}" alt=""><span><em>${ch(p).n}</em><b>${p.dead?'破产':RM(p.cash+p.bank)}</b></span></button>`).join('');
+ const m=month();$('date').textContent=`第 ${Math.floor(m/12)+1} 年 ${m%12+1} 月 ${S.day%MONTH*5+1} 日${S.months?`，剩 ${Math.max(0,S.months*MONTH-S.day)} 回合`:''}`;
+ const p=P(),me=act&&!p.ai;$('bar').hidden=!me;$('dn').hidden=!me;if(me){const d=p.slow?1:VEH[p.veh].d;p.nd=clamp(p.nd||d,1,d);$('roll').querySelector('small').textContent=p.slow?'乌龟：走 1 步':`${VEH[p.veh].n}，${p.nd} 粒`;$('dn').innerHTML=d>1?[1,2,3].slice(0,d).map(i=>`<button data-d="${i}" class="${i===p.nd?'on':''}">${i} 粒骰子</button>`).join(''):''}
+ S.pl.forEach(q=>!q.dead&&W.aura(q.i,q.god?q.god.k:null))}
+$('chips').onclick=e=>{const b=e.target.closest('[data-p]');if(b&&act)rich(+b.dataset.p)};$('dn').onclick=e=>{const b=e.target.closest('[data-d]');if(b){P().nd=+b.dataset.d;hud()}};
+$('t-map').onclick=()=>{W.isFree()?W.focus(P().pos):W.over()};$('t-in').onclick=()=>W.zm(.8);$('t-out').onclick=()=>W.zm(1.25);$('t-spd').onclick=()=>{spd=spd===1?2:spd===2?4:1;W.setSpeed(spd);$('t-spd').innerHTML=`<b>${spd}×</b>`};
+const back=[['关闭',0,'alt']];
+async function info(id){const n=N[id],d=S.land[id],o=owner(id);let h;if(n.t==='land'||n.t==='ent'){h=`<h2>${n.n}</h2><p>${n.bm}${n.t==='land'?`，${ZONES[n.zn].n}区`:'，交通与景点企业'}</p><p>${o?`地主：${ch(o).n}${n.t==='land'?`，${LV[d.l]}`:''}，过路费 <b>${RM(rent(n))}</b>`:`还没有地主，售价 <b>${RM(price(n))}</b>`}</p>${spot(n.n)}${table(n)}`}
+ else h=`<h2>${n.n}</h2><p>${n.bm}</p>${spot(n.n)}<p>${{start:'经过领 RM2,000 薪水，还能选一块自己的地付费加盖。',chance:'抽一张好事多的机会。',fate:'抽一张风险多的命运。',news:'发生影响全体的大新闻。',shop:'用点券买卡片和交通工具。',bank:'经过或停留都能存取现金，每月有 3% 利息。',hosp:'受伤的人在这里休息。',jail:'被扣留的人在这里喝茶。',temple:'上香，可能请到好神明，也能送走坏神明。',pts:'拿到点券。',toll:'缴过桥费 RM200。',night:n.n==='夜市'?'转夜市转盘。':'接榴梿换点券和现金。',lotto:'买一张幸运号码，月底开奖。',college:'上一堂课，答对问题得 50 点券和一张卡片。'}[n.t]}</p>`;
+ await open(h,back)}
+// ---- 景点介绍与图鉴 ----
+const AK='binwei-spots';let album=[],tell=true;try{const a=JSON.parse(localStorage.getItem(AK));if(a){album=[...new Set((a.got||[]).map(k=>k==='科技园'?'ViTrox':k))].filter(k=>SPOT[k]);tell=a.tell!==false}}catch(e){}
+const keep=()=>{try{localStorage.setItem(AK,JSON.stringify({got:album,tell}))}catch(e){}}, SK=Object.keys(SPOT);
+const zoneOf=k=>{const n=N.find(n=>n.n===k);return n.zn?ZONES[n.zn].n:({ 'ViTrox':'威南','ViTrox College':'威南','光大':'乔治市','槟岛码头':'乔治市','夜市':'北海滩','国家公园':'北海滩','极乐寺':'山区','升旗山':'山区','榴梿园':'浮罗山背','槟城机场':'东南岛','北海中环':'威北','稻田乐园':'威北' })[k]||'过海'};
+const spot=k=>SPOT[k]?`<div class="sp"><b>${SPOT[k][0]}</b><p>${SPOT[k][1]}</p><small>推荐：${SPOT[k][2]}</small></div>`:'';
+async function visit(p,n){if(p.ai||W.instant||!SPOT[n.n]||album.includes(n.n))return;album.push(n.n);keep();p.pts+=15;sfx.build();const z=zoneOf(n.n),all=SK.filter(k=>zoneOf(k)===z),full=all.every(k=>album.includes(k));if(full)p.pts+=60;hud();
+ if(!tell)return say(p,`盖到${n.n}的景点章，得 15 点券。`,600);
+ const v=await open(`<div class="st"><h2>${n.n}</h2><i>到此一游</i></div><p>${n.bm}</p>${spot(n.n)}<p>第一次来，得 15 点券。图鉴 ${album.length}/${SK.length}${full?`。集满${z}，再得 60 点券！`:''}</p>`,[['以后不自动介绍','x','alt'],['继续',1]]);if(v==='x'){tell=false;keep()}}
+async function guide(){let y=0;for(;;){const zs=[...new Set(SK.map(zoneOf))],pr=open(`<h2>槟城景点图鉴</h2><p>已盖章 ${album.length}/${SK.length}。没去过的也可以先看，点一个地方就带你飞过去。</p>${zs.map(z=>{const a=SK.filter(k=>zoneOf(k)===z);return`<h3>${z} <small>${a.filter(k=>album.includes(k)).length}/${a.length}</small></h3><div class="ls">${a.map(k=>`<button data-r="${k}"><span>${SPOT[k][0]}<small>${k}</small></span>${album.includes(k)?'<b class="up">已盖章</b>':''}</button>`).join('')}</div>`}).join('')}`,back);sheet.scrollTop=y;let last=0;sheet.onscroll=()=>last=sheet.scrollTop;const k=await pr;sheet.onscroll=null;y=last;if(typeof k!=='string')return;
+  const t=$('title').hidden;$('title').style.visibility='hidden';W.focus(N.find(n=>n.n===k).id);const r=await open(`<h2>${k}</h2><p>${N.find(n=>n.n===k).bm}</p>${spot(k)}`,[['关闭',0,'alt'],['回图鉴',1]]);$('title').style.visibility='';if(t)W.focus(P().pos);else W.title();if(!r)return}}
+const table=n=>n.t==='ent'?`<div class="kv">${[1,2,3,4,5,6].slice(0,N.filter(m=>m.t==='ent').length).map(k=>`<span>同一地主有 ${k} 家</span><b>${RM(ENT[k]*rx())}</b>`).join('')}</div>`:`<div class="kv">${LV.map((v,l)=>`<span class="${S.land[n.id]&&S.land[n.id].l===l?'on':''}">${v}过路费</span><b>${RM(rentAt(n,l,1))}</b>`).join('')}<span>每加盖一层</span><b>${RM(upCost(n))}</b></div><p>同区每多一块自己的地，过路费加两成半。</p>`;
+async function rich(sel){const p=S.pl[sel??S.ti],r=alive().sort((a,b)=>total(b)-total(a)),ls=lands(p);const v=await open(head(face(p),ch(p).n,`${ch(p).job}${p.god?`，${GODS[p.god.k].n}附身 ${p.god.left} 回合`:''}`,ch(p).c)+`<div class="kv"><span>总资产${p.dead?'':`，第 ${r.indexOf(p)+1} 名`}</span><b>${RM(total(p))}</b><span>现金</span><b>${RM(p.cash)}</b><span>存款</span><b>${RM(p.bank)}</b><span>股票</span><b>${RM(stockV(p))}</b><span>点券</span><b>${p.pts}</b><span>交通工具</span><b>${VEH[p.veh].n}</b></div><b>地产 ${ls.length} 处</b><div class="tags">${ls.map(n=>`<i>${n.n} ${n.t==='land'?LV[S.land[n.id].l]:'企业'}</i>`).join('')||'<i>还没有</i>'}</div><div class="ls">${S.pl.filter(q=>q!==p).map(q=>`<button data-r="${q.i}"><img src="${face(q)}" alt=""><span>${ch(q).n}<small>${q.dead?'破产':'总资产 '+RM(total(q))}</small></span></button>`).join('')}</div>`,back);if(typeof v==='string')return rich(+v)}
+const spark=h=>{const a=h.slice(-16),lo=Math.min(...a),hi=Math.max(...a)||1;return`<svg width="64" height="30" viewBox="0 0 64 30" style="flex:none"><polyline fill="none" stroke="${a[a.length-1]>=a[0]?'#c4203c':'#12774a'}" stroke-width="2.5" points="${a.map((v,i)=>`${2+i*60/(a.length-1||1)},${27-(v-lo)/(hi-lo||1)*24}`).join(' ')}"/></svg>`};
+function trade(p,i,q){const s=S.stk[i];if(q>0){q=Math.min(q,Math.floor((p.cash+p.bank)/s.p/100)*100);if(q<=0)return;take(p,q*s.p);p.st[i]+=q}else{q=Math.min(-q,p.st[i]);p.st[i]-=q;p.bank+=Math.round(q*s.p)}}
+async function stocks(){const p=P();let v;for(;;){v=await open(`<h2>槟城股市</h2><p>可用 ${RM(p.cash+p.bank)}，每手 100 股。卖出的钱进存款，月底派息 2%。公司都是虚构的。</p><div class="ls">${S.stk.map((s,i)=>{const c=(s.p/s.h[s.h.length-2]-1)*100||0;return`<div style="flex-wrap:wrap"><span>${STOCKS[i]}<small>持有 ${p.st[i]} 股</small></span>${spark(s.h)}<b class="${c>=0?'up':'dn'}">${s.p.toFixed(2)}<small class="${c>=0?'up':'dn'}">${c>=0?'+':''}${c.toFixed(1)}%</small></b><div style="display:flex;gap:6px;width:100%"><button class="sm" style="flex:1" data-r="${i},100" ${p.cash+p.bank<s.p*100?'disabled':''}>买 1 手</button><button class="sm" style="flex:1" data-r="${i},500" ${p.cash+p.bank<s.p*100?'disabled':''}>买 5 手</button><button class="sm w" style="flex:1" data-r="${i},-999999" ${p.st[i]?'':'disabled'}>全部卖出</button></div></div>`}).join('')}</div>`,back);if(typeof v!=='string')return;const y=sheet.scrollTop,[i,q]=v.split(',').map(Number);trade(p,i,q);sfx.coin();hud();requestAnimationFrame(()=>sheet.scrollTop=y)}}
+async function menu(){const v=await open('<h2>菜单</h2>',[['景点图鉴','g','alt'],[tell?'关掉自动介绍':'打开自动介绍','t','alt'],['怎么玩','h','alt'],['最近发生的事','l','alt'],[sound?'关掉声音':'打开声音','s','alt'],['回到标题','q','alt'],['继续玩',0]]);if(v==='h')await help();if(v==='g')await guide();if(v==='t'){tell=!tell;keep()}if(v==='l')await open(`<h2>最近发生的事</h2><div class="ls">${S.log.slice(0,24).map(t=>`<div><span>${t}</span></div>`).join('')}</div>`,back);if(v==='s')sound=!sound;if(v==='q'&&await open('<h2>回到标题？</h2><p>进度已经存在这台设备，可以从标题继续。</p>',[['留下',0,'alt'],['回到标题',1]]))location.reload()}
+const help=()=>open(`<h2>怎么玩</h2><p><b>目标：</b>让对手破产，或者时间到时总资产最高。</p><p><b>走路：</b>掷骰子前进。光大、峇六拜、大山脚有岔路，可以自己选。开局骑摩多，最多掷两粒；换国产车能掷三粒。</p><p><b>地产：</b>停在空地可以买，再停一次，或经过光大时，可以付费加盖，最高五层。同区地越多，收得越多。</p><p><b>点券：</b>到卡片行换卡片和车。每回合掷骰前都能用卡片。</p><p><b>神明：</b>路上的小神明碰到就会附身，有好有坏。</p><p><b>景点：</b>真人第一次停在一个地方，会看到景点介绍并得 15 点券。集满一区再得 60 点券，全部收在图鉴里。</p><p><b>看地图：</b>单指拖动，双指缩放，点任何一格看资料。</p>`,back);
+
+// ---- 金钱 ----
+function take(p,v){v=Math.round(v);const c=Math.min(p.cash,v);p.cash-=c;p.bank-=v-c}
+async function earn(p,v,at=p.pos){p.cash+=Math.round(v);sfx.coin();fl(at,'+'+RM(v),'#c9820c');hud()}
+async function pay(p,v,to){v=Math.round(v);if(v<=0||p.dead)return;const need=()=>v-p.cash-p.bank;
+ if(need()>0)for(let i=0;i<8&&need()>0;i++)if(p.st[i])trade(p,i,-999999);
+ if(need()>0){const l=lands(p).sort((a,b)=>worth(a)-worth(b));for(const n of l){if(need()<=0)break;p.bank+=Math.round(worth(n)*.6);delete S.land[n.id];W.setLand(n.id);await say(p,`周转不灵，六折卖掉${n.n}。`,700)}}
+ const got=Math.min(v,p.cash+p.bank),broke=got<v;take(p,got);if(to)to.cash+=got;sfx.pay();fl(p.pos,'-'+RM(got),'#c4203c');hud();if(broke)await bust(p)}
+async function bust(p){p.dead=1;p.god=null;for(const n of lands(p)){delete S.land[n.id];W.setLand(n.id)}sfx.bad();await say(p,`破产了！${ch(p).q.lose}`,1800);const w=W.pawns[p.i];if(w)w.g.visible=false;hud()}
+async function build(p,n,free){const d=S.land[n.id];if(!d||d.l>=5)return;if(!free)take(p,upCost(n));d.l++;sfx.build();W.burst(n.id,['#ffc93c','#fff',ch(p).c]);await W.setLand(n.id,d.l,ch(p).c,1);hud()}
+async function own(p,n,l=0){S.land[n.id]={o:p.i,l};sfx.build();W.burst(n.id,[ch(p).c,'#ffc93c','#fff']);await W.setLand(n.id,l,ch(p).c,1);hud()}
+async function setGod(p,k){p.god={k,left:7};GODS[k].good?sfx.build():sfx.bad();hud();if(!p.ai&&!W.instant)await open(head(pic.god[k],GODS[k].n+'附身',GODS[k].d+'，维持 7 回合。',GODS[k].c),[['知道了',1]]);else await say(p,`${GODS[k].n}附身，${GODS[k].d}。`)}
+async function send(p,where,t=3){p.stay={w:where,left:t};p.pos=where==='hosp'?HOSP:JAIL;W.place(p.i,p.pos,p.veh);W.focus(p.pos);hud();await W.wait(500)}
+const addCard=(p,k)=>p.cards.length<8&&p.cards.push(k), gain=(p,v)=>{p.pts+=v;sfx.coin();fl(p.pos,`+${v} 点券`,'#d8336b')};
+
+// ---- 走路 ----
+async function choose(p){const n=N[p.pos];if(n.next.length<2)return n.next[0];if(p.ai||W.instant)return pick(n.next);W.ring(n.next);const v=await open(`<h2>${n.n}路口，走哪边？</h2><div class="ls">${n.next.map((id,i)=>`<button data-r="${id}"><span>${n.ways[i]}<small>下一站 ${N[id].n}</small></span></button>`).join('')}</div>`);W.ring([]);return+v}
+async function walk(p,k){W.moving(true);for(let i=k;i>0&&!p.dead;i--){const to=await choose(p);sfx.hop();$('date').dataset.k=i;await W.hop(p.i,to,p.veh?190:290);p.pos=to;const n=N[to];
+  const g=S.gods.findIndex(q=>q.at===to);if(g>=0){const k=S.gods[g].k;S.gods.splice(g,1);W.setGods(S.gods);await setGod(p,k)}
+  if(n.t==='start'){await earn(p,2000);await say(p,'经过光大，领薪水 RM2,000。',600);await bonus(p)}
+  if(S.trap[to]==='block'){delete S.trap[to];W.setTrap(to);sfx.bad();await say(p,'碰到路障，停下来了。',700);break}
+  if(n.t==='bank'&&i>1)await bank(p)}
+ W.moving(false);await W.settle(p.i,p.pos)}
+async function bonus(p){const a=lands(p).filter(n=>n.t==='land'&&S.land[n.id].l<5).sort((x,y)=>y.p-x.p),f=p.cash+p.bank;if(!a.length)return;let id;if(p.ai||W.instant)id=f-upCost(a[0])>2000*px()?a[0].id:-1;else id=await where('加盖一块自己的地？',a.filter(n=>upCost(n)<=f).map(n=>n.id),i=>`${LV[S.land[i].l]} 变 ${LV[S.land[i].l+1]}，${RM(upCost(N[i]))}`);if(id>=0){W.focus(id);await W.wait(350);await build(p,N[id]);await W.wait(450);W.focus(p.pos)}}
+async function bank(p){if(p.ai||W.instant){const t=p.cash+p.bank;p.cash=Math.min(t,1200+R(1500));p.bank=t-p.cash;return}const all=p.cash+p.bank;await new Promise(async r=>{const pr=open(`<h2>银行</h2><p>存款每月有 3% 利息，也不怕均富卡；现金不会被查税。</p><div class="kv"><span>身上现金</span><b id="bk1"></b><span>银行存款</span><b id="bk2"></b></div><input id="bk" type="range" min="0" max="100" value="${Math.round(p.bank/(all||1)*100)}" aria-label="存款比例" style="width:100%;height:44px;accent-color:#d8336b">`,[['确定',1]]);const f=()=>{p.bank=Math.round(all*$('bk').value/100);p.cash=all-p.bank;$('bk1').textContent=RM(p.cash);$('bk2').textContent=RM(p.bank);hud()};$('bk').oninput=f;$('bk1').textContent=RM(p.cash);$('bk2').textContent=RM(p.bank);await pr;r()})}
+
+// ---- 停下来 ----
+async function land(p){const n=N[p.pos],id=n.id;if(S.trap[id]==='mine'){delete S.trap[id];W.setTrap(id);W.burst(id,['#ff5a1f','#ffc93c','#333'],34);sfx.bad();if(p.veh){p.veh=0;W.ride(p.i,0)}await say(p,'踩到地雷！车没了，人进医院。');return send(p,'hosp')}
+ await visit(p,n);
+ const hum=!p.ai&&!W.instant,cash=p.cash+p.bank,keep=1500*px();
+ if(n.t==='land'||n.t==='ent'){const o=owner(id);
+  if(!o){const c=price(n);if(p.god&&p.god.k==='da'&&n.t==='land'){await say(p,`大伯公保佑，${n.n}免费归我！`);return own(p,n)}
+   if(cash<c){if(hum)await say(p,`${n.n}要 ${RM(c)}，钱不够。`,900);return}
+   let y;if(hum)y=await open(head(face(p),n.n,`${n.bm}，${n.t==='land'?ZONES[n.zn].n+'区':'交通与景点企业'}`,ch(p).c)+table(n)+`<p>售价 <b>${RM(c)}</b>，你有 ${RM(cash)}${n.t==='land'?`，同区已有 ${same(n,p.i)} 块`:''}。</p>`,[['不买',0,'alt'],['买下 '+RM(c),1]]);else y=cash-c>keep*(n.t==='ent'||same(n,p.i)?.6:1);
+   if(y){take(p,c);await own(p,n);await say(p,ch(p).q.buy,800)}return}
+  if(o===p){if(n.t==='ent'){gain(p,20);return say(p,'巡视自己的企业，得 20 点券。',700)}const d=S.land[id];if(d.l>=5)return say(p,`${n.n}已经是地标大楼了。`,700);
+   if(p.god&&p.god.k==='fu'){await say(p,'福神帮忙，免费加盖！');return build(p,n,1)}
+   const c=upCost(n);if(cash<c)return;const y=hum?await open(head(face(p),`加盖${n.n}`,`${LV[d.l]} 变 ${LV[d.l+1]}`,ch(p).c)+`<div class="kv"><span>现在过路费</span><b>${RM(rent(n))}</b><span>加盖后</span><b class="on">${RM(rentAt(n,d.l+1,same(n,p.i)))}</b><span>你有</span><b>${RM(cash)}</b></div>`,[['先不要',0,'alt'],['加盖 '+RM(c),1]]):cash-c>keep*.7;if(y)await build(p,n);return}
+  // 付过路费
+  if(o.stay&&o.stay.left>0)return say(p,`${ch(o).n}还在${o.stay.w==='hosp'?'医院':o.stay.w==='jam'?'塞车':'扣留所'}，不用付过路费！`);
+  let r=rent(n);if(p.god){if(p.god.k==='cai')r=Math.round(r/2);if(p.god.k==='shuai')r*=2}
+  const gi=p.cards.indexOf('grab'),val=worth(n);
+  if(gi>=0&&cash-r>=val&&(hum?await open(head(face(p),`强购${n.n}？`,`付 ${RM(val)} 给${ch(o).n}，这里就是你的。`,ch(p).c),[['不用',0,'alt'],['使用强购卡',1]]):cash-r-val>keep)){p.cards.splice(gi,1);take(p,val);o.cash+=val;await own(p,n,S.land[id].l);return say(p,`强购${n.n}，现在是我的了！`)}
+  const fi=p.cards.indexOf('free');if(fi>=0&&r>500){p.cards.splice(fi,1);return say(p,`用免租卡，省下 ${RM(r)}！`)}
+  await say(p,`${n.n}是${ch(o).n}的，过路费 ${RM(r)}。${r>800?ch(p).q.pay:''}`,1000);await pay(p,r,o);if(!p.dead){W.mood(p.i,false);if(r>1500)await say(o,ch(o).q.win,700)}return}
+ switch(n.t){
+ case'pts':gain(p,n.v);await say(p,`${n.sea?(n.fer?'搭渡轮吹海风':'过大桥看海景'):'捡到点券'}，得 ${n.v} 点。`,600);break;
+ case'start':await earn(p,1000);await say(p,'正好停在光大，多领 RM1,000！',700);break;
+ case'toll':await say(p,'缴过桥费 RM200。',600);await pay(p,200);break;
+ case'bank':await bank(p);if(p.ai)await say(p,'到银行办事。',500);break;
+ case'hosp':await say(p,'来医院探病，顺便吃碗粥。',600);break;case'jail':await say(p,'路过扣留所，快走快走。',600);break;
+ case'temple':if(p.god&&!GODS[p.god.k].good){p.god=null;hud();await say(p,'到极乐寺上香，坏神明走了。')}else if(R(2))await setGod(p,pick(['cai','da','fu']));else{gain(p,30);await say(p,'在极乐寺放生池喂乌龟，心情平静，得 30 点券。')}break;
+ case'chance':await event(p,pick(CHANCE),'机会');break;case'fate':await event(p,pick(FATE),'命运');break;case'news':await news(pick(NEWS));break;
+ case'college':await lesson(p);break;case'shop':await shop(p);break;case'lotto':await lotto(p);break;case'night':n.n==='夜市'?await wheel(p):await durian(p);break}}
+async function card(p,t,s,c){if(p&&!p.ai&&!W.instant)await open(`<div style="text-align:center;padding:10px 0"><h2 style="font-size:44px;color:${c}">${t}</h2><p style="font-size:19px;font-weight:600">${s}</p></div>`,[['好',1]]);else await say(p,s,1500)}
+async function event(p,e,t){t==='机会'?sfx.coin():sfx.tap();await card(p,t,e.s,t==='机会'?'#c96f00':'#7a35b8');
+ if(e.pt)gain(p,e.pt);if(e.m>0)await earn(p,e.m);if(e.m<0)await pay(p,-e.m);if(p.dead)return;if(e.per)await pay(p,-e.per*lands(p).length);if(e.card)addCard(p,pick(Object.keys(CARDS)));if(e.god)await setGod(p,e.god);if(e.st)return send(p,e.st);
+ if(e.veh!==undefined){if(!(e.veh&&p.veh))p.veh=e.veh;W.ride(p.i,p.veh)}if(e.go){p.pos=N.findIndex(n=>n.key===e.go);W.place(p.i,p.pos,p.veh);W.focus(p.pos);await W.wait(500);if(e.go==='komtar')await earn(p,2000);else await land(p)}
+ if(e.lv){const l=lands(p).filter(n=>n.t==='land'&&(e.lv>0?S.land[n.id].l<5:S.land[n.id].l>0));if(l.length){const n=pick(l);if(e.lv>0)await build(p,n,1);else{S.land[n.id].l--;await W.setLand(n.id,S.land[n.id].l,ch(p).c,1)}}}hud()}
+const mv=(i,f)=>{const s=S.stk[i];s.p=clamp(Math.round(s.p*(1+f)*100)/100,2,400)};
+async function news(e){await say(null,'槟城快讯：'+e.s,1900);if(e.per)for(const p of alive())p.cash+=e.per*lands(p).length;if(e.stk)mv(...e.stk);if(e.all)S.stk.forEach((_,i)=>mv(i,e.all+Math.random()*.04-.02));if(e.each)alive().forEach(p=>p.cash+=e.each);if(e.btax)alive().forEach(p=>p.bank=Math.round(p.bank*(1-e.btax)));if(e.rob){const a=alive().sort((x,y)=>total(y)-total(x)),z=a[a.length-1];const v=Math.min(e.rob,a[0].cash+a[0].bank);take(a[0],v);z.cash+=v}hud()}
+async function shop(p){if(p.ai||W.instant){if(!p.veh&&p.pts>=80&&R(3)){p.pts-=80;p.veh=1}else if(p.veh<2&&p.pts>=200){p.pts-=180;p.veh=2}W.ride(p.i,p.veh);for(let i=0;i<3;i++){const k=pick(Object.keys(CARDS));if(p.pts>=CARDS[k].p&&p.cards.length<8){p.pts-=CARDS[k].p;p.cards.push(k)}}return say(p,'到卡片行买了点好东西。',700)}
+ const ks=Object.keys(CARDS).sort(()=>Math.random()-.5).slice(0,7);for(;;){const v=await open(`<h2>卡片行</h2><p>你有 <b>${p.pts}</b> 点券，卡片 ${p.cards.length}/8 张。</p><div class="ls">${VEH.map((q,i)=>i>p.veh?`<button data-r="v${i}" ${p.pts<q.p?'disabled':''}><span>${q.n}<small>最多掷 ${q.d} 粒骰子</small></span><b>${q.p} 点</b></button>`:'').join('')}${ks.map(k=>`<button data-r="${k}" ${p.pts<CARDS[k].p||p.cards.length>7?'disabled':''}><span>${CARDS[k].n}<small>${CARDS[k].d}</small></span><b>${CARDS[k].p} 点</b></button>`).join('')}</div>`,[['离开',0,'alt']]);if(!v)return;const y=sheet.scrollTop;if(v[0]==='v'&&v.length===2){p.veh=+v[1];p.pts-=VEH[p.veh].p;p.nd=0;W.ride(p.i,p.veh)}else{p.pts-=CARDS[v].p;p.cards.push(v);ks.splice(ks.indexOf(v),1)}sfx.coin();hud();requestAnimationFrame(()=>sheet.scrollTop=y)}}
+async function lesson(p){let ok=R(100)<60;if(!p.ai&&!W.instant){S.qz=S.qz&&S.qz.length?S.qz:QUIZ.map((_,i)=>i).sort(()=>Math.random()-.5);const q=QUIZ[S.qz.pop()],o=[0,1,2,3].sort(()=>Math.random()-.5);const v=await open(`<h2>ViTrox College 小考</h2><p style="font-size:18px;font-weight:600">${q[0]}</p><div class="ls">${o.map(i=>`<button data-r="${i}"><span>${q[1][i].replace(/</g,'&lt;')}</span></button>`).join('')}</div>`);ok=v==='0';ok?sfx.win():sfx.bad();await open(`<h2>${ok?'答对了！':'差一点'}</h2><p>答案是：<b>${q[1][0]}</b></p><p>${q[2]}</p><p>${ok?'得 50 点券和一张卡片。':'认真上课也有 10 点券。'}</p>`,[['继续',1]])}
+ gain(p,ok?50:10);if(ok)addCard(p,pick(Object.keys(CARDS)));hud();await say(p,ok?'在 ViTrox College 学到新技能！':'下次再来 ViTrox College 上课。',700)}
+async function lotto(p){const used=S.pl.flatMap(q=>q.lot);const fr=[...Array(18)].map((_,i)=>i+1).filter(i=>!used.includes(i));if(!fr.length||p.cash+p.bank<200)return;let v;if(p.ai||W.instant)v=pick(fr);else v=+await open(`<h2>幸运号码</h2><p>奖池 <b>${RM(S.pot)}</b>，月底开奖。一张 RM200。</p><div class="num">${[...Array(18)].map((_,i)=>`<button data-r="${i+1}" ${fr.includes(i+1)?'':'disabled'}>${i+1}</button>`).join('')}</div>`,[['不买',0,'alt']]);if(!v)return;take(p,200);S.pot+=200;p.lot.push(v);hud();await say(p,`选了幸运号码 ${v}。`,600)}
+const PRZ=[['RM300','#d8336b',p=>earn(p,300)],['20 点','#0f7f80',p=>gain(p,20)],['RM1000','#e8a10c',p=>earn(p,1000)],['再来过','#8a7a70',()=>0],['卡片','#1a8fd1',p=>addCard(p,pick(Object.keys(CARDS)))],['60 点','#5aa02c',p=>gain(p,60)],['神明','#8b45c9',p=>setGod(p,pick(Object.keys(GODS)))],['RM600','#e8569a',p=>earn(p,600)]];
+async function wheel(p){let k=R(8);if(!p.ai&&!W.instant){await new Promise(async r=>{const pr=open(`<h2>夜市转盘</h2><p>老板说，每个人都有奖。</p><canvas id="wh" width="640" height="560" style="max-width:360px;margin:auto"></canvas><div class="bt"><button class="btn" id="whb">转！</button></div>`),c=$('wh'),g=c.getContext('2d');let a=0;const draw=()=>{g.clearRect(0,0,640,560);PRZ.forEach((q,i)=>{const s=a+i*Math.PI/4;g.fillStyle=q[1];g.beginPath();g.moveTo(320,290);g.arc(320,290,250,s,s+Math.PI/4);g.fill();g.save();g.translate(320,290);g.rotate(s+Math.PI/8);g.fillStyle='#fff';g.font='700 38px sans-serif';g.textAlign='right';g.textBaseline='middle';g.fillText(q[0],234,0);g.restore()});g.strokeStyle='#ffc93c';g.lineWidth=14;g.beginPath();g.arc(320,290,250,0,7);g.stroke();g.fillStyle='#fffaf0';g.beginPath();g.arc(320,290,44,0,7);g.fill();g.fillStyle='#c4203c';g.beginPath();g.moveTo(286,8);g.lineTo(354,8);g.lineTo(320,78);g.fill()};draw();
+   $('whb').onclick=async()=>{const b=$('whb');b.disabled=true;const end=-Math.PI/2-(k+.5)*Math.PI/4+Math.PI*12,t0=performance.now();sfx.dice();await new Promise(q=>{(function f(){const t=Math.min(1,(performance.now()-t0)/2800);a=end*(1-Math.pow(1-t,3));draw();t<1?requestAnimationFrame(f):q()})()});await new Promise(q=>setTimeout(q,500));sheet.done(1)};await pr;r()})}
+ await say(p,`夜市转盘转到：${PRZ[k][0]}。`,700);await PRZ[k][2](p);hud()}
+async function durian(p){let sc=R(9)*10;if(!p.ai&&!W.instant){sc=0;await open(head(pic.full[p.ch],'接榴梿','左右拖动篮子，15 秒内接越多越好。金榴梿 30 分，椰子扣 15 分。',ch(p).c),[['开始',1]]);
+  await new Promise(async r=>{const pr=open('<canvas id="dg" width="640" height="820"></canvas>'),c=$('dg'),g=c.getContext('2d'),im=new Image();im.src=pic.full[p.ch];let x=320,it=[],t0=performance.now(),last=t0,nx=0;c.onpointerdown=c.onpointermove=e=>{const q=c.getBoundingClientRect();x=clamp((e.clientX-q.left)/q.width*640,50,590)};
+   (function f(now){const T=(now-t0)/1000,dt=Math.min(.05,(now-last)/1000);last=now;if(now>nx){nx=now+Math.max(230,560-T*20);const k=Math.random();it.push({x:50+R(540),y:-30,v:300+T*22+R(120),k:k<.1?2:k<.32?1:0,r:Math.random()*6})}
+    const s=g.createLinearGradient(0,0,0,820);s.addColorStop(0,'#9adbe8');s.addColorStop(1,'#e2f3c4');g.fillStyle=s;g.fillRect(0,0,640,820);g.fillStyle='#4c9a3a';for(let i=0;i<9;i++){g.beginPath();g.arc(i*82,0,70,0,7);g.fill()}g.fillStyle='#8a5a34';g.fillRect(0,790,640,30);
+    for(const o of it){o.y+=o.v*dt;if(!o.d&&o.y>690&&o.y<750&&Math.abs(o.x-x)<66){o.d=1;sc=Math.max(0,sc+[10,-15,30][o.k]);o.k===1?sfx.bad():sfx.coin()}if(o.d)continue;g.save();g.translate(o.x,o.y);g.rotate(o.r);if(o.k===1){g.fillStyle='#6b4226';g.beginPath();g.arc(0,0,27,0,7);g.fill();g.fillStyle='#2f1a0e';for(const[a,b]of[[-8,-6],[8,-6],[0,8]]){g.beginPath();g.arc(a,b,4,0,7);g.fill()}}else{g.fillStyle=o.k?'#ffc21a':'#8fae2e';g.beginPath();for(let i=0;i<28;i++){const a=i*Math.PI/14,q=i%2?26:38;g.lineTo(Math.cos(a)*q,Math.sin(a)*q*.9)}g.fill();g.fillStyle=o.k?'#fff0a0':'#b9cc4a';g.beginPath();g.arc(-7,-7,11,0,7);g.fill()}g.restore()}it=it.filter(o=>!o.d&&o.y<860);
+    if(im.complete)g.drawImage(im,x-65,690,130,130);g.fillStyle='#b9763a';g.beginPath();g.moveTo(x-62,700);g.lineTo(x+62,700);g.lineTo(x+46,748);g.lineTo(x-46,748);g.fill();g.fillStyle='#e0a35c';g.fillRect(x-68,692,136,14);g.fillStyle='#33211c';g.font='700 40px sans-serif';g.fillText(`${sc} 分`,20,130);g.textAlign='right';g.fillText(`${Math.max(0,Math.ceil(15-T))} 秒`,620,130);g.textAlign='left';T<15?requestAnimationFrame(f):sheet.done(1)})(t0);await pr;r()})}
+ const v=Math.min(120,Math.round(sc/3));gain(p,v);await earn(p,Math.min(1500,sc*5));await say(p,`接榴梿 ${sc} 分，得 ${v} 点券和 ${RM(Math.min(1500,sc*5))}。`,900)}
+
+// ---- 卡片 ----
+const ahead=(id,k)=>{const o=[];let f=[id];for(let i=0;i<k;i++){f=[...new Set(f.flatMap(j=>N[j].next))];o.push(...f)}return[...new Set(o)].filter(i=>!S.trap[i]&&i!==id)};
+async function target(p,f=()=>1){const a=alive().filter(q=>q!==p&&f(q));if(!a.length)return null;if(p.ai||W.instant)return a.sort((x,y)=>total(y)-total(x))[0];const v=await open(`<h2>选一个对手</h2><div class="ls">${a.map(q=>`<button data-r="${q.i}"><img src="${face(q)}" alt=""><span>${ch(q).n}<small>总资产 ${RM(total(q))}</small></span></button>`).join('')}</div>`,[['取消',0,'alt']]);return typeof v==='string'?S.pl[+v]:null}
+async function where(t,ids,f){const v=await open(`<h2>${t}</h2><div class="ls">${ids.map(i=>`<button data-r="${i}"><i class="dot" style="--c:${N[i].zn?ZONES[N[i].zn].c:'#7a6358'}"></i><span>${N[i].n}<small>${f(i)}</small></span></button>`).join('')}</div>`,[['取消',0,'alt']]);return typeof v==='string'?+v:-1}
+async function use(p,k){ // 返回 true=用掉，数字=遥控步数
+ const hum=!p.ai&&!W.instant;let q,id;switch(k){
+ case'dice':if(p.slow)return false;{const v=hum?+await open(`<h2>要走几步？</h2><div class="num">${[1,2,3,4,5,6].map(i=>`<button data-r="${i}">${i}</button>`).join('')}</div>`,[['取消',0,'alt']]):aiStep(p);return v||false}
+ case'block':case'mine':{const a=ahead(p.pos,6).filter(i=>i!==HOSP&&i!==JAIL);id=hum?await where(`${CARDS[k].n}放在哪里？`,a,i=>N[i].bm):pick(a);if(!(id>=0))return false;S.trap[id]=k;W.setTrap(id,k);if(hum){W.focus(id);await W.wait(600);W.focus(p.pos)}break}
+ case'build':{const a=lands(p).filter(n=>n.t==='land'&&S.land[n.id].l<5).map(n=>n.id).sort((a,b)=>N[b].p-N[a].p);if(!a.length){if(hum)await say(p,'没有可以加盖的地。');return false}id=hum?await where('加盖哪一块？',a,i=>LV[S.land[i].l]):a[0];if(id<0)return false;W.focus(id);await W.wait(400);await build(p,N[id],1);break}
+ case'wreck':{const a=N.filter(n=>n.t==='land'&&S.land[n.id]&&S.land[n.id].o!==p.i&&S.land[n.id].l>0).map(n=>n.id).sort((a,b)=>rent(N[b])-rent(N[a])).slice(0,10);if(!a.length){if(hum)await say(p,'对手还没有盖房子。');return false}id=hum?await where('拆哪一块？',a,i=>`${ch(owner(i)).n}，${LV[S.land[i].l]}`):a[0];if(id<0)return false;W.focus(id);await W.wait(400);W.burst(id,['#8a5a34','#c8552d','#ddd'],36);sfx.bad();S.land[id].l=Math.max(0,S.land[id].l-2);await W.setLand(id,S.land[id].l,ch(owner(id)).c,1);await W.wait(400);break}
+ case'jam':q=await target(p,q=>!q.stay);if(!q)return false;q.stay={w:'jam',left:2};W.focus(q.pos);sfx.bad();await say(q,'大塞车，动不了啦！');break;
+ case'slow':q=await target(p,q=>!q.slow);if(!q)return false;q.slow=3;await say(q,'怎么突然走得像乌龟？');break;
+ case'equal':{const a=alive(),m=Math.round(a.reduce((s,x)=>s+x.cash,0)/a.length);a.forEach(x=>x.cash=m);await say(p,`均富！每人现金变成 ${RM(m)}。`);break}
+ case'tax':q=await target(p);if(!q)return false;{const v=Math.round(q.bank*.2);q.bank-=v;await say(q,`被查税，缴了 ${RM(v)}。`)}break;
+ case'steal':q=await target(p,q=>q.cards.length);if(!q){if(hum)await say(p,'对手都没有卡片。');return false}{const c=q.cards.splice(R(q.cards.length),1)[0];p.cards.push(c);await say(p,`从${ch(q).n}那里拿到${CARDS[c].n}。`)}break;
+ case'god':await setGod(p,pick(['cai','da','fu']));break;
+ case'send':if(!p.god){if(hum)await say(p,'身上没有神明。');return false}q=await target(p);if(!q)return false;{const g=p.god.k;p.god=null;await setGod(q,g)}break;
+ case'red':case'black':{const s=k==='red'?1:-1;let i;if(hum){const v=await open(`<h2>${CARDS[k].n}用在哪只股？</h2><div class="ls">${STOCKS.map((t,i)=>`<button data-r="${i}"><span>${t}<small>你持有 ${p.st[i]} 股</small></span><b>${S.stk[i].p.toFixed(2)}</b></button>`).join('')}</div>`,[['取消',0,'alt']]);if(typeof v!=='string')return false;i=+v}else i=s>0?p.st.indexOf(Math.max(...p.st)):R(8);mv(i,s*.25);await say(p,`${STOCKS[i]}${s>0?'大涨':'大跌'} 25%！`);break}
+ default:if(hum)await say(p,k==='grab'?'走到对手地上时会问你要不要用。':'付过路费时会自动使用。');return false}
+ hud();return true}
+async function cards(){const p=P();const v=await open(`<h2>我的卡片</h2><p>点券 ${p.pts}，到卡片行可以买。</p><div class="ls">${p.cards.map((k,i)=>`<button data-r="${i}"><span>${CARDS[k].n}<small>${CARDS[k].d}</small></span><b>使用</b></button>`).join('')||'<div><span>还没有卡片</span></div>'}</div>`,back);if(typeof v!=='string')return;const k=p.cards[+v],r=await use(p,k);if(r!==false)p.cards.splice(p.cards.indexOf(k),1);hud();return typeof r==='number'?r:0}
+function aiStep(p){let b=1,bs=-1e9,id=p.pos;for(let i=1;i<7;i++){id=N[id].next[0];const n=N[id],o=owner(id);let s=n.t==='land'||n.t==='ent'?(o?(o===p?n.p*.5:-rent(n)):n.p):['temple','shop'].includes(n.t)?400:0;if(S.trap[id])s=-3000;if(s>bs){bs=s;b=i}}return b}
+async function aiPre(p){let st=0;for(const k of[...p.cards]){if(['free','grab'].includes(k)||R(100)>38)continue;if(k==='equal'&&p.cash>total(p)/3)continue;if(k==='send'&&(!p.god||GODS[p.god.k].good))continue;if(k==='god'&&p.god&&GODS[p.god.k].good)continue;if(k==='red'&&!stockV(p))continue;if(['tax'].includes(k)&&!alive().some(q=>q!==p&&q.bank>3000))continue;
+  if(k!=='equal')await say(p,`使用${CARDS[k].n}！`,600);const r=await use(p,k);if(r!==false){p.cards.splice(p.cards.indexOf(k),1);if(typeof r==='number')st=r}W.focus(p.pos);break}
+ const sp=p.cash+p.bank-4000*px();if(sp>1500&&R(3)===0){const i=R(8);trade(p,i,Math.floor(sp*.3/S.stk[i].p/100)*100)}else if(R(6)===0){const i=p.st.findIndex((q,j)=>q&&S.stk[j].p>S.stk[j].h[Math.max(0,S.stk[j].h.length-6)]*1.15);if(i>=0)trade(p,i,-999999)}return st}
+
+// ---- 回合 ----
+const btn=(id,f)=>$(id).onclick=async()=>{if(!act||busy)return;busy=true;sfx.tap();const r=await f();busy=false;if(act&&r>0){const a=act;act=null;a(-r)}else hud()};
+btn('b-card',cards);btn('b-stock',stocks);btn('b-rich',()=>rich());btn('b-menu',menu);
+$('roll').onclick=()=>{if(act&&!busy){const a=act;act=null;a(P().nd||1)}};
+async function turn(p){S.ph=p.i;W.focus(p.pos);hud();save();
+ const nh=S.pl.filter(q=>!q.ai&&!q.dead).length;if(!p.ai&&nh>1&&!W.instant)await open(head(face(p),`轮到${ch(p).n}`,'把手机交给这位玩家。',ch(p).c),[['准备好了',1]]);
+ if(p.god){if(p.god.k==='cai')await earn(p,300);if(p.god.k==='qiong')await pay(p,250);if(p.dead)return}
+ if(p.stay){p.stay.left--;const w=p.stay.w;await say(p,w==='hosp'?'还在医院休息。':w==='jam'?'塞在路上，动不了。':'还在扣留所喝茶。',700);if(p.stay.left<=0)p.stay=null;return wane(p)}
+ let k;if(p.ai||W.instant){await W.wait(350);k=-(await aiPre(p))||VEH[p.veh].d}else k=await new Promise(r=>{act=r;hud()});
+ act=null;hud();let n;if(p.slow){n=1;p.slow--}else if(k<0)n=-k;else{const d=[...Array(k)].map(()=>1+R(6));sfx.dice();if(!W.instant)await W.dice(d,N[p.pos].x,N[p.pos].z);n=d.reduce((a,b)=>a+b)}
+ fl(p.pos,`走 ${n} 步`,ch(p).c);await walk(p,n);await land(p);if(!p.dead)wane(p)}
+function wane(p){if(p.god&&--p.god.left<=0)p.god=null;hud()}
+async function newDay(){S.day++;S.stk.forEach((s,i)=>{s.d=clamp(s.d+(Math.random()-.5)*.02,-.02,.024);mv(i,s.d+(Math.random()-.49)*.09);s.h.push(s.p);if(s.h.length>24)s.h.shift()});
+ while(S.gods.length<3){const at=R(N.length);if(!S.gods.some(g=>g.at===at)&&!S.pl.some(p=>p.pos===at)&&!S.trap[at])S.gods.push({k:pick(Object.keys(GODS)),at})}W.setGods(S.gods);
+ if(S.day%MONTH===0){if(S.months&&S.day>=S.months*MONTH)return;const m=month()%12;
+  for(const p of alive()){p.bank+=Math.round(p.bank*.03+stockV(p)*.02)}await say(null,'月初结算：存款利息 3%，股票派息 2%。',900);
+  const w=1+R(18),q=S.pl.find(p=>!p.dead&&p.lot.includes(w));await say(null,`幸运号码开出 ${w}，${q?ch(q).n+'独得 '+RM(S.pot)+'！':'没人中，奖池累积。'}`,1200);if(q){q.cash+=S.pot;S.pot=3000;sfx.win()}else S.pot+=1000;S.pl.forEach(p=>p.lot=[]);
+  await say(null,FEST[m],1900);for(const p of alive()){if(m===0)p.pts+=20;if(m===1)p.cash+=888;if(m===2)addCard(p,pick(Object.keys(CARDS)));if(m===4&&p.god&&!GODS[p.god.k].good)p.god=null;if(m===6)p.cash+=400*lands(p).filter(n=>n.zn==='gt').length;if(m===8)p.pts+=30;if(m===9)p.cash+=500;if(m===10)p.slow=Math.max(1,p.slow);if(m===11)p.pts+=40}
+  if(m===3)await say(null,'地价跟着上涨。',500);if(m===5)mv(4,.25);if(m===7){S.gods=S.gods.map(g=>({...g,k:pick(['shuai','qiong'])}));W.setGods(S.gods)}}hud()}
+let memo='';const save=()=>{if(W.instant)return;memo=JSON.stringify(S);try{localStorage.setItem(KEY,memo)}catch(e){}}, load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.v===1&&!s.over?s:null}catch(e){return null}};
+async function run(){for(;;){const p=P();if(!p.dead)await turn(p);if(alive().length<2||(S.hum&&!alive().some(q=>!q.ai)))break;S.ti++;if(S.ti>=S.pl.length){S.ti=0;await newDay();if(S.months&&S.day>=S.months*MONTH)break}}
+ S.over=1;save();return end()}
+async function end(){const a=[...S.pl].sort((x,y)=>(x.dead||0)-(y.dead||0)||total(y)-total(x));if(W.instant)return a;const w=a[0];W.focus(w.pos);sfx.win();for(let i=0;i<4;i++)setTimeout(()=>W.burst(w.pos,['#ffc93c','#d8336b','#0f7f80','#fff'],40),i*350);W.mood(w.i,true);await say(w,ch(w).q.win,1600);
+ await open(head(pic.full[w.ch],`${ch(w).n}成为槟威大亨！`,`总资产 ${RM(total(w))}`,ch(w).c)+`<div class="ls">${a.map((p,i)=>`<div><b>${i+1}</b><img src="${face(p)}" alt=""><span>${ch(p).n}<small>${p.dead?'破产':`地产 ${lands(p).length} 处`}</small></span><b>${p.dead?'RM0':RM(total(p))}</b></div>`).join('')}</div>`,[['再玩一局',1]]);location.reload()}
+function make(sel,months,cash){return{v:1,day:0,ti:0,months,hum:sel.some(x=>x.r==='me')?1:0,land:{},trap:{},gods:[],pot:5000,log:[],stk:STOCKS.map(()=>{const p=8+R(40);return{p,h:[p,p],d:.004}}),pl:sel.map((x,i)=>({i,ch:x.c,ai:x.r==='ai'?1:0,cash:cash/2,bank:cash/2,pts:80,pos:START,veh:1,cards:[pick(Object.keys(CARDS)),'dice'],god:null,stay:null,slow:0,st:Array(8).fill(0),lot:[]}))}}
+function stage(){W.clear();S.pl.forEach(p=>{W.pawn(p.i,p.ch);W.place(p.i,p.pos,p.veh,!!p.dead)});for(const id in S.land)W.setLand(+id,S.land[id].l,ch(S.pl[S.land[id].o]).c);for(const id in S.trap)W.setTrap(+id,S.trap[id]);W.setGods(S.gods)}
+async function begin(s){S=s;$('title').hidden=true;$('hud').hidden=false;if(!S.gods.length)while(S.gods.length<3)S.gods.push({k:pick(Object.keys(GODS)),at:4+R(N.length-4)});stage();W.focus(P().pos);hud();W.onTap(id=>{if(act&&!busy&&veil.hidden)info(id)});if(S.day===0&&S.ti===0)await say(null,'欢迎来到槟城！大家从光大出发。',900);return run()}
+
+// ---- 标题 ----
+const pk=['me','ai','ai','ai','',''];let len=8,cash=20000;
+function menuUI(){$('pick').innerHTML=CHARS.map((c,i)=>`<button data-c="${i}" class="${pk[i]}"><img src="${pic.face[i]}" alt="">${c.n}<i>${{me:'真人',ai:'电脑'}[pk[i]]||'休息'}</i></button>`).join('');
+ const seg=(id,t,o,v,f)=>{$(id).innerHTML=`<b>${t}</b>`+o.map(([a,b])=>`<button data-s="${b}" class="${b===v?'on':''}">${a}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('[data-s]');if(b){sfx.tap();f(+b.dataset.s);menuUI()}}};
+ seg('s-len','长度',[['4 个月',4],['8 个月',8],['12 个月',12],['打到破产',0]],len,v=>len=v);seg('s-cash','本钱',[['RM1 万',10000],['RM2 万',20000],['RM4 万',40000]],cash,v=>cash=v);$('start').disabled=pk.filter(Boolean).length<2}
+$('pick').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;sfx.tap();const i=+b.dataset.c,n=pk.filter(Boolean).length;pk[i]=pk[i]==='me'?'ai':pk[i]==='ai'?'':n<4?'me':'';menuUI()};
+$('album').onclick=()=>{audio();sfx.tap();guide()};
+const boot=d=>{W.init($('c'));pic=W.portraits();W.title();W.snap();menuUI();$('load').remove();const sv=(d&&d.v===1&&!d.over)?d:load();if(sv){$('cont').hidden=false;$('cont').onclick=()=>begin(sv)}
+ $('start').onclick=()=>begin(make(pk.map((r,c)=>({r,c})).filter(x=>x.r).sort((a,b)=>(a.r==='ai')-(b.r==='ai')),len,cash))};
+window.claude?.hot?.snapshot(()=>{return memo?JSON.parse(memo):load()||{}});
+window.BW={sim(months,cash,n=4){W.instant=true;const o={sel:CHARS.slice(0,n).map((_,c)=>({c,r:'ai'}))};S=make(o.sel,months,cash);stage();return run().then(a=>({day:S.day,dead:S.pl.filter(p=>p.dead).length,top:Math.round(total(a[0])),tot:a.map(p=>Math.round(total(p))),land:Object.keys(S.land).length,lv:Math.max(0,...Object.values(S.land).map(d=>d.l))}))},wheel:()=>wheel(P()),get S(){return S}};
+setTimeout(()=>{const h=window.claude?.hot;h?.ready?h.ready(boot):boot(h?.data)},30);
+}
