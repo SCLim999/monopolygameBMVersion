@@ -15,7 +15,7 @@
 
 ![槟岛和威省全图](docs/map.jpg)
 
-棋盘按槟城实际地形和地名排列，共 98 格。过海可以走一桥、二桥或渡轮，光大、峇六拜和大山脚有岔路。为了放得下格子，海峡画得比实际宽，南北两端略有压缩。
+棋盘按槟城实际地形和地名排列，共 98 格。过海可以走一桥、二桥，或搭渡轮，光大、峇六拜和大山脚有岔路。为了放得下格子，海峡画得比实际宽，南北两端略有压缩。
 
 ## 玩法
 
@@ -25,10 +25,16 @@
 | 企业 | 码头、升旗山缆车、机场、北海中环和 ViTrox，拥有越多，过路费越高 |
 | 物价 | 每月调整东西和地价，各区涨跌不同，新闻也会影响 |
 | 运气 | 七级运气值，影响机会和命运抽到好事还是坏事 |
+| 日期和节日 | 从 2027 年 1 月 1 日开始，每回合 5 天，19 个节日有通知和效果，可以打开月历 |
+| 天气 | 晴天、多云、下雨、雷雨、烟霾、酷热，影响步数和过路费，雨量参考槟城各月份 |
+| 天灾 | 水灾、山体滑坡、强风暴、火灾、地震余波、骨痛热症，部分有警报，可以买保险 |
+| 渡轮 | 在槟岛码头和北海买票过海，也能转火车到大山脚，雷雨停航 |
 | 美食 | 7 个美食站、21 道地道美食，吃了有不同好处，可以收集图鉴 |
-| 景点 | 55 个地点介绍，第一次到访可以盖章 |
+| 景点 | 55 个地点介绍，第一次到访可以盖章，知名景点有 3D 地标和特写镜头 |
 | ViTrox College | 停下来答一题，共 12 题编程、数据库、机器视觉和槟城常识 |
 | 其他 | 16 种卡片、8 只虚构股票、神明附身、银行、幸运号码、夜市转盘、接榴梿 |
+
+![景点特写](docs/places.jpg)
 
 ![21 道美食](docs/food.jpg)
 
@@ -38,7 +44,7 @@
 
 | 文件 | 内容 |
 | --- | --- |
-| `data.js` | 地图、地价、地段用途、角色、卡片、事件、景点、美食、小考题目 |
+| `data.js` | 地图、地价、地段用途、角色、卡片、事件、节日、天气、天灾、景点、美食、小考题目 |
 | `lang.js` | 马来文和英文翻译 |
 | `world.js` | 3D 地形、建筑、角色、食物模型、镜头 |
 | `game.js` | 规则、界面、电脑对手 |
@@ -46,6 +52,8 @@
 
 - **改小考题目：** 编辑 `data.js` 的 `QUIZ`。每题的第一个选项是正确答案，游戏会自动打乱顺序。
 - **改文字：** 中文写在 `data.js` 或 `game.js`，翻译在 `lang.js`，每行格式是 `中文|Bahasa Melayu|English`。改了中文，`lang.js` 里对应的中文也要一起改，否则那一句不会翻译。
+- **改节日：** 编辑 `data.js` 的 `HOL`。每年不同日期的节日要写年份，2027 年按公布日期，2028 年是预估，之后沿用 2028 年。
+- **改天气和天灾：** 编辑 `data.js` 的 `RAIN`、`WX` 和 `DIS`。
 - **调物价：** 编辑 `game.js` 的 `inflate`。
 
 ## 开启 GitHub Pages
@@ -62,11 +70,11 @@
 
 ## Bahasa Melayu
 
-Permainan papan 3D gaya Monopoly dengan peta Pulau Pinang dan Seberang Perai. Beli tanah, bina kediaman, hotel, kilang dan taman, cuba 21 hidangan tempatan dan kenali 55 tempat menarik. Untuk 2 hingga 4 pemain, menentang komputer atau berkongsi satu telefon. Buka `index.html` dalam pelayar dan pilih bahasa di skrin utama.
+Permainan papan 3D gaya Monopoly dengan peta Pulau Pinang dan Seberang Perai. Beli tanah, bina kediaman, hotel, kilang dan taman, cuba 21 hidangan tempatan, kenali 55 tempat menarik, sambut 19 perayaan, tempuhi cuaca dan bencana, dan naik feri. Untuk 2 hingga 4 pemain, menentang komputer atau berkongsi satu telefon. Buka `index.html` dalam pelayar dan pilih bahasa di skrin utama.
 
 ## English
 
-A 3D Monopoly-style board game set on a map of Penang Island and Seberang Perai. Buy land, build homes, hotels, factories and parks, taste 21 local dishes and discover 55 places. For 2 to 4 players, against the computer or sharing one phone. Open `index.html` in a browser and pick your language on the title screen.
+A 3D Monopoly-style board game set on a map of Penang Island and Seberang Perai. Buy land, build homes, hotels, factories and parks, taste 21 local dishes, discover 55 places, celebrate 19 festivals, face the weather and disasters, and ride the ferry. For 2 to 4 players, against the computer or sharing one phone. Open `index.html` in a browser and pick your language on the title screen.
 
 ---
 

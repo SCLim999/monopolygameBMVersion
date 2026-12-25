@@ -3,7 +3,7 @@
 {
 const $=i=>document.getElementById(i), R=n=>Math.floor(Math.random()*n), pick=a=>a[R(a.length)], RM=v=>(v<0?'-':'')+'RM'+Math.abs(Math.round(v)).toLocaleString('en-US');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), KEY='binwei-v1', MONTH=6; // 每月 6 回合
-let S=null, pic={face:[],full:[],god:{},food:{}}, act=null, busy=false, spd=1, sound=true;
+let S=null, pic={face:[],full:[],god:{},food:{},fest:{}}, act=null, busy=false, spd=1, sound=true;
 const P=()=>S.pl[S.ti], ch=p=>CHARS[p.ch], alive=()=>S.pl.filter(p=>!p.dead), month=()=>Math.floor(S.day/MONTH), px=()=>S&&S.cpi||1; // 物价指数，开局是 1
 const lx=n=>S.zi[n.zn||'ent'], rx=n=>lx(n)*(1+month()*.045); // 地价指数、过路费指数（各区不同）
 const cost=v=>v<100?Math.max(1,Math.round(v*px())):Math.round(v*px()/10)*10, cpt=v=>Math.round(v*(1+(px()-1)*.5)/5)*5; // 东西的价钱、点券价
@@ -14,14 +14,15 @@ const same=(n,o)=>N.filter(m=>m.t==='land'&&m.zn===n.zn&&S.land[m.id]&&S.land[m.
 const parkUp=(n,o)=>N.reduce((a,m)=>a+(m!==n&&m.k==='park'&&m.zn===n.zn&&S.land[m.id]&&S.land[m.id].o===o?S.land[m.id].l*.1:0),0); // 同区公园加成
 const rentAt=(n,l,k,o)=>Math.round(n.p*RENT[l]*KIND[n.k].r*(1+.25*(k-1)+(o===undefined?0:parkUp(n,o)))*rx(n)/10)*10;
 const income=p=>Math.round(lands(p).reduce((a,n)=>a+(n.t==='land'?n.p*KIND[n.k].inc*S.land[n.id].l*px():0),0)/10)*10; // 住宅和工厂月收入
-const rent=n=>{const d=S.land[n.id];return n.t==='ent'?Math.round(ENT[ents(d.o)]*rx(n)/10)*10:rentAt(n,d.l,same(n,d.o),d.o)};
+const wet=n=>S.flood&&S.flood.z===n.zn;
+const rent=n=>{const d=S.land[n.id];return n.t==='ent'?Math.round(ENT[ents(d.o)]*rx(n)/10)*10:wet(n)?0:Math.round(rentAt(n,d.l,same(n,d.o),d.o)*(WX[S.wx].rent[n.k]||1)/10)*10};
 const worth=n=>{const d=S.land[n.id];return price(n)+(d.l||0)*upCost(n)};
 const lk=p=>p.luck||0; // 运气值
 const lands=p=>N.filter(n=>S.land[n.id]&&S.land[n.id].o===p.i), stockV=p=>p.st.reduce((a,q,i)=>a+q*S.stk[i].p,0), total=p=>p.cash+p.bank+stockV(p)+lands(p).reduce((a,n)=>a+worth(n),0);
 
 // ---- 声音 ----
 let ac,mg,mt;const tone=(f,t=0,d=.12,ty='triangle',v=.16,to)=>{if(!ac||!sound)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type=ty;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.01);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d+.02)};
-const sfx={hop:()=>tone(520,0,.07,'sine',.1,720),coin:()=>[988,1319].forEach((f,i)=>tone(f,i*.07,.2,'square',.05)),pay:()=>tone(330,0,.28,'sawtooth',.06,140),dice:()=>{for(let i=0;i<7;i++)tone(200+R(200),i*.09,.04,'square',.06)},build:()=>[392,523,659,784].forEach((f,i)=>tone(f,i*.07,.16)),bad:()=>[330,277,220].forEach((f,i)=>tone(f,i*.14,.22,'sawtooth',.06)),win:()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.12,.25,'triangle',.18)),tap:()=>tone(660,0,.05,'sine',.08)};
+const sfx={horn:()=>{tone(147,0,.9,'sawtooth',.07);tone(185,.02,.9,'sawtooth',.05);tone(147,1.1,.5,'sawtooth',.06)},hop:()=>tone(520,0,.07,'sine',.1,720),coin:()=>[988,1319].forEach((f,i)=>tone(f,i*.07,.2,'square',.05)),pay:()=>tone(330,0,.28,'sawtooth',.06,140),dice:()=>{for(let i=0;i<7;i++)tone(200+R(200),i*.09,.04,'square',.06)},build:()=>[392,523,659,784].forEach((f,i)=>tone(f,i*.07,.16)),bad:()=>[330,277,220].forEach((f,i)=>tone(f,i*.14,.22,'sawtooth',.06)),win:()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.12,.25,'triangle',.18)),tap:()=>tone(660,0,.05,'sine',.08)};
 function audio(){if(ac||!(window.AudioContext||window.webkitAudioContext))return;try{ac=new(window.AudioContext||window.webkitAudioContext)();let k=0;const sc=[0,2,4,7,9,12,14,16],base=262,mel=[4,5,4,2,3,-1,2,1,0,-1,2,3,4,-1,-1,-1,5,6,5,4,3,-1,4,2,1,-1,2,1,0,-1,-1,-1],bs=[0,-1,4,-1,9,-1,4,-1,5,-1,0,-1,7,-1,2,-1];
  mt=setInterval(()=>{if(document.hidden||ac.state!=='running'||W.paused)return;const m=mel[k%32];if(m>=0)tone(base*2**(sc[m]/12)*(k%64>=32?2:1),0,.26,'triangle',.035);const b=bs[k%16];if(b>=0)tone(base/2*2**(b/12),0,.3,'sine',.06);k++},235)}catch(e){}}
 addEventListener('pointerdown',()=>{audio();if(ac&&ac.state==='suspended')ac.resume()},true);
@@ -36,7 +37,7 @@ async function say(p,t,ms=1300){t=tr(t);S.log.unshift((p?tr(ch(p).n)+(LANG==='zh
  await Promise.race([W.wait(ms+t.length*28),new Promise(r=>e.onclick=r)]);e.hidden=true}
 function fl(id,t,c){if(W.instant)return;const[x,y]=W.screen(id),d=document.createElement('div');d.className='fl';d.textContent=t;d.style.cssText=`left:${x}px;top:${y}px;--c:${c}`;$('fx').append(d);setTimeout(()=>d.remove(),1350)}
 function hud(){if(W.instant)return;$('chips').innerHTML=S.pl.map(p=>_`<button data-p="${p.i}" class="${p.dead?'x':p.i===S.ti?'on':''}" style="--c:${ch(p).c}"><img src="${face(p)}" alt=""><span><em>${ch(p).n}</em><b>${p.dead?_('破产'):RM(p.cash+p.bank)}</b></span></button>`).join('');
- const m=month();$('date').textContent=_`第 ${Math.floor(m/12)+1} 年 ${m%12+1} 月 ${S.day%MONTH*5+1} 日${S.months?_`，剩 ${Math.max(0,S.months*MONTH-S.day)} 回合`:''}`;
+ const nx=nextHol();$('date').innerHTML=_`<b>${fmt(dates(S.day)[0])}</b><small>${S.months?left(Math.max(0,S.months*MONTH-S.day))+(LANG==='zh'?'，':', '):''}${nx[1]?_`${nx[0].n}还有 ${nx[1]} 回合`:_`今天是${nx[0].n}`}</small>`;$('wx').innerHTML=ICON[S.wx]+_`<span>${WX[S.wx].n}</span>`+(S.warn?'<i></i>':'');
  const p=P(),me=act&&!p.ai;{const v=lk(p),e=$('luck');e.innerHTML=_`<span>运气：${LUCK[v+3]}</span>`+`<i>${[-3,-2,-1,0,1,2,3].map(i=>`<u class="${v>0&&i>0&&i<=v?'g':v<0&&i<0&&i>=v?'b':i===0?'z':''}"></u>`).join('')}</i>`}$('bar').hidden=!me;$('dn').hidden=!me;if(me){const d=p.slow?1:VEH[p.veh].d;p.nd=clamp(p.nd||d,1,d);$('roll').querySelector('small').textContent=p.slow?_('乌龟：走 1 步'):_`${VEH[p.veh].n}，${p.nd} 粒`;$('dn').innerHTML=d>1?[1,2,3].slice(0,d).map(i=>_`<button data-d="${i}" class="${i===p.nd?'on':''}">${i} 粒骰子</button>`).join(''):''}
  $('cpi').innerHTML=_`物价 ${up(S.cpi)}`;
  S.pl.forEach(q=>!q.dead&&W.aura(q.i,q.god?q.god.k:null))}
@@ -46,17 +47,20 @@ const sub=n=>LANG==='zh'?n.bm:n.n+'\u200b'; // 副标题：另一种语言的地
 const back=[['关闭',0,'alt']];
 async function info(id){const n=N[id],d=S.land[id],o=owner(id);let h;if(n.t==='land'||n.t==='ent'){h=_`<h2>${n.n}</h2><p>${sub(n)}${n.t==='land'?_`，${ZONES[n.zn].n}区`:_('，交通与景点企业')}</p><p>${o?_`地主：${ch(o).n}${n.t==='land'?_`，${lvn(n,d.l)}`:''}，过路费 <b>${RM(rent(n))}</b>`:_`还没有地主，售价 <b>${RM(price(n))}</b>`}</p>${spot(n.n)}${table(n)}`}
  else h=_`<h2>${n.n}</h2><p>${sub(n)}</p>${spot(n.n)}<p>${{start:_('经过领薪水，还能选一块自己的地付费加盖。'),chance:_('抽一张机会，好事较多，也有陷阱。'),fate:_('抽一张命运，好坏难料。'),news:_('发生影响全体的大新闻。'),shop:_('用点券买卡片和交通工具。'),bank:_('经过或停留都能存取现金，每月有 3% 利息。'),hosp:_('受伤的人在这里休息。'),jail:_('被扣留的人在这里喝茶。'),temple:_('上香，可能请到好神明，也能送走坏神明。'),pts:_('拿到点券。'),toll:_('缴过桥费，会随物价调整。'),night:n.n==='夜市'?_('转夜市转盘。'):_('接榴梿换点券和现金。'),lotto:_('买一张幸运号码，月底开奖。'),food:_('品尝当地招牌菜，每道有不同好处。'),college:_('上一堂课，答对问题得 50 点券和一张卡片。')}[n.t]}</p>`;
- await open(h,back)}
+ const lk=SPOT[n.n]&&W.LMK[n.n],x=lk?[[_('关闭'),0,'alt'],[_('看特写'),1]]:back;if(await open(h,x)){await photo(n.n);W.focus(P().pos)}}
 // ---- 景点介绍与图鉴 ----
 const AK='binwei-spots';let album=[],tell=true;try{const a=JSON.parse(localStorage.getItem(AK));if(a){album=[...new Set((a.got||[]).map(k=>k==='科技园'?'ViTrox':k))].filter(k=>SPOT[k]);tell=a.tell!==false}}catch(e){}
 const keep=()=>{try{localStorage.setItem(AK,JSON.stringify({got:album,tell}))}catch(e){}}, SK=Object.keys(SPOT);
 const zoneOf=k=>{const n=N.find(n=>n.n===k);return n.zn?ZONES[n.zn].n:({ 'ViTrox':'威南','ViTrox College':'威南','光大':'乔治市','槟岛码头':'乔治市','夜市':'北海滩','国家公园':'北海滩','极乐寺':'山区','升旗山':'山区','榴梿园':'浮罗山背','槟城机场':'东南岛','北海中环':'威北','稻田乐园':'威北' })[k]||'过海'};
 const spot=k=>SPOT[k]?_`<div class="sp"><b>${SPOT[k][0]}</b><p>${SPOT[k][1]}</p><small>推荐：${SPOT[k][2]}</small></div>`:'';
 async function visit(p,n){if(p.ai||W.instant||!SPOT[n.n]||album.includes(n.n))return;album.push(n.n);keep();p.pts+=15;sfx.build();const z=zoneOf(n.n),all=SK.filter(k=>zoneOf(k)===z),full=all.every(k=>album.includes(k));if(full)p.pts+=60;hud();
+ if(!W.instant&&tell)W.closeup(n.n,.2);
  if(!tell)return say(p,_`盖到${n.n}的景点章，得 15 点券。`,600);
- const v=await open(_`<div class="st"><h2>${n.n}</h2><i>到此一游</i></div><p>${sub(n)}</p>${spot(n.n)}<p>第一次来，得 15 点券。图鉴 ${album.length}/${SK.length}${full?_`。集满${z}，再得 60 点券！`:''}</p>`,[[_('以后不自动介绍'),'x','alt'],[_('继续'),1]]);if(v==='x'){tell=false;keep()}}
+ const v=await open(_`<div class="st"><h2>${n.n}</h2><i>到此一游</i></div><p>${sub(n)}</p>${spot(n.n)}<p>第一次来，得 15 点券。图鉴 ${album.length}/${SK.length}${full?_`。集满${z}，再得 60 点券！`:''}</p>`,[[_('以后不自动介绍'),'x','alt'],[_('看特写'),'z','alt'],[_('继续'),1]]);if(v==='z')await photo(n.n);if(v==='x'){tell=false;keep()}W.focus(p.pos);await W.wait(250)}
+// 全屏特写
+function photo(k){W.closeup(k,.04);const c=$('cap'),h=$('hud').hidden,t=$('title').style.visibility;$('hud').hidden=true;$('title').style.visibility='hidden';c.innerHTML=_`<span><b>${SPOT[k]?SPOT[k][0]:k}</b><small>拖动旋转，双指缩放</small></span><button class="btn">${_('关闭')}</button>`;c.hidden=false;return new Promise(r=>c.querySelector('button').onclick=()=>{sfx.tap();c.hidden=true;$('hud').hidden=h;$('title').style.visibility=t;r()})}
 async function guide(){let y=0;for(;;){const zs=[...new Set(SK.map(zoneOf))],pr=open(_`<h2>槟城景点图鉴</h2><p>已盖章 ${album.length}/${SK.length}。没去过的也可以先看，点一个地方就带你飞过去。</p>${zs.map(z=>{const a=SK.filter(k=>zoneOf(k)===z);return _`<h3>${z} <small>${a.filter(k=>album.includes(k)).length}/${a.length}</small></h3><div class="ls">${a.map(k=>_`<button data-r="${k}"><span>${SPOT[k][0]}<small>${k}</small></span>${album.includes(k)?_('<b class="up">已盖章</b>'):''}</button>`).join('')}</div>`}).join('')}`,back);sheet.scrollTop=y;let last=0;sheet.onscroll=()=>last=sheet.scrollTop;const k=await pr;sheet.onscroll=null;y=last;if(typeof k!=='string')return;
-  const t=$('title').hidden;$('title').style.visibility='hidden';W.focus(N.find(n=>n.n===k).id);const r=await open(_`<h2>${k}</h2><p>${sub(N.find(n=>n.n===k))}</p>${spot(k)}`,[[_('关闭'),0,'alt'],[_('回图鉴'),1]]);$('title').style.visibility='';if(t)W.focus(P().pos);else W.title();if(!r)return}}
+  const t=$('title').hidden;$('title').style.visibility='hidden';W.closeup(k,.2);const r=await open(_`<h2>${k}</h2><p>${sub(N.find(n=>n.n===k))}</p>${spot(k)}`,[[_('关闭'),0,'alt'],[_('看特写'),'z','alt'],[_('回图鉴'),1]]);if(r==='z')await photo(k);$('title').style.visibility='';if(t)W.focus(P().pos);else W.title();if(!r)return}}
 const up=v=>{const d=Math.round((v-1)*100);return`<b class="${d>=0?'up':'dn'}">${d>=0?'+':''}${d}%</b>`};
 const kd=n=>_`<p>地价比开局 ${up(lx(n))}</p>`+kd0(n);
 const kd0=n=>n.k?_`<p style="display:flex;gap:8px;align-items:center"><i class="dot" style="--c:${KIND[n.k].c};outline:2px solid #8a7a70"></i><span><b>${KIND[n.k].n}地段：</b> ${KIND[n.k].d}</span></p>`:'';
@@ -66,7 +70,7 @@ const spark=h=>{const a=h.slice(-16),lo=Math.min(...a),hi=Math.max(...a)||1;retu
 function trade(p,i,q){const s=S.stk[i];if(q>0){q=Math.min(q,Math.floor((p.cash+p.bank)/s.p/100)*100);if(q<=0)return;take(p,q*s.p);p.st[i]+=q}else{q=Math.min(-q,p.st[i]);p.st[i]-=q;p.bank+=Math.round(q*s.p)}}
 async function stocks(){const p=P();let v;for(;;){v=await open(_`<h2>槟城股市</h2><p>可用 ${RM(p.cash+p.bank)}，每手 100 股。卖出的钱进存款，月底派息 2%。公司都是虚构的。</p><div class="ls">${S.stk.map((s,i)=>{const c=(s.p/s.h[s.h.length-2]-1)*100||0;return _`<div style="flex-wrap:wrap"><span>${STOCKS[i]}<small>持有 ${p.st[i]} 股</small></span>${spark(s.h)}<b class="${c>=0?'up':'dn'}">${s.p.toFixed(2)}<small class="${c>=0?'up':'dn'}">${c>=0?'+':''}${c.toFixed(1)}%</small></b><div style="display:flex;gap:6px;width:100%"><button class="sm" style="flex:1" data-r="${i},100" ${p.cash+p.bank<s.p*100?'disabled':''}>买 1 手</button><button class="sm" style="flex:1" data-r="${i},500" ${p.cash+p.bank<s.p*100?'disabled':''}>买 5 手</button><button class="sm w" style="flex:1" data-r="${i},-999999" ${p.st[i]?'':'disabled'}>全部卖出</button></div></div>`}).join('')}</div>`,back);if(typeof v!=='string')return;const y=sheet.scrollTop,[i,q]=v.split(',').map(Number);trade(p,i,q);sfx.coin();hud();requestAnimationFrame(()=>sheet.scrollTop=y)}}
 async function menu(){const v=await open(_('<h2>菜单</h2>'),[[_('景点图鉴'),'g','alt'],[_('美食图鉴'),'f','alt'],[_('物价行情'),'p','alt'],[tell?_('关掉自动介绍'):_('打开自动介绍'),'t','alt'],[_('怎么玩'),'h','alt'],[_('最近发生的事'),'l','alt'],[sound?_('关掉声音'):_('打开声音'),'s','alt'],[_('回到标题'),'q','alt'],[_`${'语言'}: ${LN.find(l=>l[0]===LANG)[1]}`,'x','alt'],[_('继续玩'),0]]);if(v==='x'){const l=await open(_('<h2>语言</h2>'),LN.map(([k,t])=>[t,k,k===LANG?'':'alt']));if(l)setLang(l)}if(v==='h')await help();if(v==='g')await guide();if(v==='f')await foods();if(v==='p')await prices();if(v==='t'){tell=!tell;keep()}if(v==='l')await open(_`<h2>最近发生的事</h2><div class="ls">${S.log.slice(0,24).map(t=>_`<div><span>${t}</span></div>`).join('')}</div>`,back);if(v==='s')sound=!sound;if(v==='q'&&await open(_('<h2>回到标题？</h2><p>进度已经存在这台设备，可以从标题继续。</p>'),[[_('留下'),0,'alt'],[_('回到标题'),1]]))location.reload()}
-const help=()=>open(_`<h2>怎么玩</h2><p><b>目标：</b>让对手破产，或者时间到时总资产最高。</p><p><b>走路：</b>掷骰子前进。光大、峇六拜、大山脚有岔路，可以自己选。开局骑摩多，最多掷两粒；换国产车能掷三粒。</p><p><b>地产：</b>停在空地可以买，再停一次，或经过光大时，可以付费加盖，最高五层。同区地越多，收得越多。</p><p><b>点券：</b>到卡片行换卡片和车。每回合掷骰前都能用卡片。</p><p><b>地段用途：</b>商业过路费稳定；住宅加盖便宜，每月收租；酒店过路费最高；工厂每月生产赚钱；公园拉高同区其他地段的过路费，来玩的人运气会变好。</p><p><b>物价：</b>每月初，东西、过桥费、薪水和地价都会调整。各区涨幅不同，盖的楼越多涨得越快，新闻也会影响。早买地、买对区，资产就会升值。左上角可以看行情。</p><p><b>美食：</b>地图上有七个美食站，每区菜色不同。吃了可能加运气、多走几步、过路费减半、得点券或赶走坏神明。吃过的菜收在美食图鉴里。</p><p><b>运气：</b>机会和命运都有好有坏，机会好事较多，命运比较难料。运气越高，越容易抽到好事。上香、好神明、答对小考会加运气，坏神明和地雷会减。倒霉过后运气会回升，每月也会慢慢回到平平。</p><p><b>神明：</b>路上的小神明碰到就会附身，有好有坏。</p><p><b>景点：</b>真人第一次停在一个地方，会看到景点介绍并得 15 点券。集满一区再得 60 点券，全部收在图鉴里。</p><p><b>看地图：</b>单指拖动，双指缩放，点任何一格看资料。</p>`,back);
+const help=()=>open(_`<h2>怎么玩</h2><p><b>目标：</b>让对手破产，或者时间到时总资产最高。</p><p><b>走路：</b>掷骰子前进。光大、峇六拜、大山脚有岔路，可以自己选。开局骑摩多，最多掷两粒；换国产车能掷三粒。</p><p><b>地产：</b>停在空地可以买，再停一次，或经过光大时，可以付费加盖，最高五层。同区地越多，收得越多。</p><p><b>点券：</b>到卡片行换卡片和车。每回合掷骰前都能用卡片。</p><p><b>地段用途：</b>商业过路费稳定；住宅加盖便宜，每月收租；酒店过路费最高；工厂每月生产赚钱；公园拉高同区其他地段的过路费，来玩的人运气会变好。</p><p><b>渡轮：</b>经过槟岛码头或北海时可以买票上船，过海到对岸，或转火车去大山脚。雷雨会停航。</p><p><b>日期和天气：</b>每回合是 5 天，节日照日历发生。天气会影响步数和过路费，九月十月雨水最多。点左上角的日期可以看日历、下回合天气和天灾警报。</p><p><b>天灾：</b>水灾、滑坡和风暴会先有警报，火灾和地震没有。可以在日历里买保险，警报期间保费较贵。</p><p><b>物价：</b>每月初，东西、过桥费、薪水和地价都会调整。各区涨幅不同，盖的楼越多涨得越快，新闻也会影响。早买地、买对区，资产就会升值。左上角可以看行情。</p><p><b>美食：</b>地图上有七个美食站，每区菜色不同。吃了可能加运气、多走几步、过路费减半、得点券或赶走坏神明。吃过的菜收在美食图鉴里。</p><p><b>运气：</b>机会和命运都有好有坏，机会好事较多，命运比较难料。运气越高，越容易抽到好事。上香、好神明、答对小考会加运气，坏神明和地雷会减。倒霉过后运气会回升，每月也会慢慢回到平平。</p><p><b>神明：</b>路上的小神明碰到就会附身，有好有坏。</p><p><b>景点：</b>真人第一次停在一个地方，会看到景点介绍并得 15 点券。集满一区再得 60 点券，全部收在图鉴里。</p><p><b>看地图：</b>单指拖动，双指缩放，点任何一格看资料。</p>`,back);
 
 // ---- 金钱 ----
 function take(p,v){v=Math.round(v);const c=Math.min(p.cash,v);p.cash-=c;p.bank-=v-c}
@@ -84,13 +88,23 @@ const addCard=(p,k)=>p.cards.length<8&&p.cards.push(k), gain=(p,v)=>{p.pts+=v;sf
 
 // ---- 走路 ----
 async function choose(p){const n=N[p.pos];if(n.next.length<2)return n.next[0];if(p.ai||W.instant)return pick(n.next);W.ring(n.next);const v=await open(_`<h2>${n.n}路口，走哪边？</h2><div class="ls">${n.next.map((id,i)=>_`<button data-r="${id}"><span>${n.ways[i]}<small>下一站 ${N[id].n}</small></span></button>`).join('')}</div>`);W.ring([]);return+v}
-async function walk(p,k){W.moving(true);for(let i=k;i>0&&!p.dead;i--){const to=await choose(p);sfx.hop();$('date').dataset.k=i;await W.hop(p.i,to,p.veh?190:290);p.pos=to;const n=N[to];
+async function walk(p,k){W.moving(true);for(let i=k;i>0&&!p.dead;i--){const to=await choose(p);sfx.hop();await W.hop(p.i,to,p.veh?190:290);p.pos=to;const n=N[to];
   const g=S.gods.findIndex(q=>q.at===to);if(g>=0){const k=S.gods[g].k;S.gods.splice(g,1);W.setGods(S.gods);await setGod(p,k)}
   if(n.t==='start'){await earn(p,cost(2000));await say(p,_`经过光大，领薪水 ${RM(cost(2000))}。`,600);await bonus(p)}
   if(S.trap[to]==='block'){delete S.trap[to];W.setTrap(to);sfx.bad();await say(p,_('碰到路障，停下来了。'),700);break}
-  if(n.t==='bank'&&i>1)await bank(p)}
+  if(n.t==='bank'&&i>1)await bank(p);
+  if((n.key==='dock'||n.key==='bw')&&await board(p,n))break}
  W.moving(false);await W.settle(p.i,p.pos)}
 async function bonus(p){const a=lands(p).filter(n=>n.t==='land'&&S.land[n.id].l<5).sort((x,y)=>y.p-x.p),f=p.cash+p.bank;if(!a.length)return;let id;if(p.ai||W.instant)id=f-upCost(a[0])>2000*px()?a[0].id:-1;else id=await where(_('加盖一块自己的地？'),a.filter(n=>upCost(n)<=f).map(n=>n.id),i=>_`${lvn(N[i],S.land[i].l)} 变 ${lvn(N[i],S.land[i].l+1)}，${RM(upCost(N[i]))}`);if(id>=0){W.focus(id);await W.wait(350);await build(p,N[id]);await W.wait(450);W.focus(p.pos)}}
+// ---- 渡轮模式 ----
+const TRIP=[['看到乔治市的天际线，拍了好多照片，得 20 点券。',p=>gain(p,20)],['海豚跟着船游，运气升一级！',p=>luck(p,1)],['船上遇到老朋友，请你喝咖啡，下次多走 3 步。',p=>{p.boost=1}],['风平浪静，睡了个好觉。',()=>0],['帮游客指路，得到一张卡片。',p=>addCard(p,pick(Object.keys(CARDS)))]];
+async function board(p,n){const isle=n.key==='dock',hum=!p.ai&&!W.instant,a=cost(50),b=cost(150),id=k=>N.findIndex(m=>m.key===k);
+ if(S.wx==='storm'){if(hum)await say(p,_('雷雨太大，渡轮停航。'),700);return false}let v;
+ if(hum){W.closeup('渡轮',.16);v=await open(_`<h2>${n.n}，要搭渡轮吗？</h2><p>上船后这回合就不再走了，到岸直接处理那一格。船上常有小惊喜。</p><div class="ls">${isle?_`<button data-r="bw" ${p.cash+p.bank<a?'disabled':''}><span>渡轮到北海<small>过海约一首歌的时间</small></span><b>${RM(a)}</b></button><button data-r="bm" ${p.cash+p.bank<b?'disabled':''}><span>渡轮加火车到大山脚<small>在北海中环转火车</small></span><b>${RM(b)}</b></button>`:_`<button data-r="dock" ${p.cash+p.bank<a?'disabled':''}><span>渡轮到槟岛码头<small>直达乔治市</small></span><b>${RM(a)}</b></button>`}</div>`,[[_('不搭，继续走'),0,'alt']]);if(typeof v!=='string'){W.focus(p.pos);return false}}
+ else{if(p.cash+p.bank<3000||R(100)>(isle?18:35))return false;v=isle?pick(['bw','bm']):'dock'}
+ take(p,v==='bm'?b:a);hud();sfx.horn();if(!hum)await say(p,_('搭渡轮去！'),500);$('bar').hidden=true;await W.sail(p.i,isle);
+ const[t,f]=pick(TRIP);p.pos=id(v==='dock'?'dock':'bw');W.place(p.i,p.pos,p.veh);W.focus(p.pos);await say(p,t,1000);await f(p);hud();
+ if(v==='bm'){await say(p,_('到北海中环转火车…'),700);p.pos=id('bm');W.place(p.i,p.pos,p.veh);W.focus(p.pos);await W.wait(700)}return true}
 async function bank(p){if(p.ai||W.instant){const t=p.cash+p.bank;p.cash=Math.min(t,1200+R(1500));p.bank=t-p.cash;return}const all=p.cash+p.bank;await new Promise(async r=>{const pr=open(_`<h2>银行</h2><p>存款每月有 3% 利息，也不怕均富卡；现金不会被查税。</p><div class="kv"><span>身上现金</span><b id="bk1"></b><span>银行存款</span><b id="bk2"></b></div><input id="bk" type="range" min="0" max="100" value="${Math.round(p.bank/(all||1)*100)}" aria-label="存款比例" style="width:100%;height:44px;accent-color:#d8336b">`,[[_('确定'),1]]);const f=()=>{p.bank=Math.round(all*$('bk').value/100);p.cash=all-p.bank;$('bk1').textContent=RM(p.cash);$('bk2').textContent=RM(p.bank);hud()};$('bk').oninput=f;$('bk1').textContent=RM(p.cash);$('bk2').textContent=RM(p.bank);await pr;r()})}
 
 // ---- 停下来 ----
@@ -106,6 +120,7 @@ async function land(p){const n=N[p.pos],id=n.id;if(S.trap[id]==='mine'){delete S
    if(p.god&&p.god.k==='fu'){await say(p,_('福神帮忙，免费加盖！'));return build(p,n,1)}
    const c=upCost(n);if(cash<c)return;const y=hum?await open(head(face(p),_`加盖${n.n}`,_`${lvn(n,d.l)} 变 ${lvn(n,d.l+1)}`,ch(p).c)+_`<div class="kv"><span>现在过路费</span><b>${RM(rent(n))}</b><span>加盖后</span><b class="on">${RM(rentAt(n,d.l+1,same(n,p.i),p.i))}</b><span>你有</span><b>${RM(cash)}</b></div>`,[[_('先不要'),0,'alt'],[_`加盖 ${RM(c)}`,1]]):cash-c>keep*.7;if(y)await build(p,n);return}
   // 付过路费
+  if(wet(n))return say(p,_`${n.n}淹水停业，不用付过路费。`);
   if(o.stay&&o.stay.left>0)return say(p,_`${ch(o).n}还在${o.stay.w==='hosp'?_('医院'):o.stay.w==='jam'?_('塞车'):_('扣留所')}，不用付过路费！`);
   let r=rent(n);if(p.god){if(p.god.k==='cai')r=Math.round(r/2);if(p.god.k==='shuai')r*=2}
   if(p.half){p.half=0;r=Math.round(r/2);await say(p,_('吃饱好讲价，过路费减半。'),600)}
@@ -196,23 +211,69 @@ async function aiPre(p){let st=0;for(const k of[...p.cards]){if(['free','grab'].
 
 // ---- 回合 ----
 const btn=(id,f)=>$(id).onclick=async()=>{if(!act||busy)return;busy=true;sfx.tap();const r=await f();busy=false;if(act&&r>0){const a=act;act=null;a(-r)}else hud()};
-btn('b-card',cards);btn('b-stock',stocks);btn('b-rich',()=>rich());btn('b-menu',menu);btn('cpi',prices);
+btn('b-card',cards);btn('b-stock',stocks);btn('b-rich',()=>rich());btn('b-menu',menu);btn('cpi',prices);btn('date',()=>cal());btn('wx',()=>cal());
 $('roll').onclick=()=>{if(act&&!busy){const a=act;act=null;a(P().nd||1)}};
 async function turn(p){S.ph=p.i;W.focus(p.pos);hud();save();
  const nh=S.pl.filter(q=>!q.ai&&!q.dead).length;if(!p.ai&&nh>1&&!W.instant)await open(head(face(p),_`轮到${ch(p).n}`,_('把手机交给这位玩家。'),ch(p).c),[[_('准备好了'),1]]);
  if(p.god){if(p.god.k==='cai')await earn(p,300);if(p.god.k==='qiong')await pay(p,250);if(p.dead)return}
  if(p.stay){p.stay.left--;const w=p.stay.w;await say(p,w==='hosp'?_('还在医院休息。'):w==='jam'?_('塞在路上，动不了。'):_('还在扣留所喝茶。'),700);if(p.stay.left<=0)p.stay=null;return wane(p)}
  let k;if(p.ai||W.instant){await W.wait(350);k=-(await aiPre(p))||VEH[p.veh].d}else k=await new Promise(r=>{act=r;hud()});
- act=null;hud();let n;if(p.slow){n=1;p.slow--}else if(k<0)n=-k;else{const d=[...Array(k)].map(()=>1+R(6));sfx.dice();if(!W.instant)await W.dice(d,N[p.pos].x,N[p.pos].z);n=d.reduce((a,b)=>a+b);if(p.boost){p.boost=0;n+=3;await say(p,_('吃饱有力气，多走 3 步！'),500)}}
+ act=null;hud();let n;if(p.slow){n=1;p.slow--}else if(k<0)n=-k;else{const d=[...Array(k)].map(()=>1+R(6));sfx.dice();if(!W.instant)await W.dice(d,N[p.pos].x,N[p.pos].z);n=d.reduce((a,b)=>a+b);const ws=-WX[S.wx].step;if(ws&&n>1){const q=Math.min(ws,n-1);n-=q;await say(p,_`${WX[S.wx].n}，少走 ${q} 步。`,450)}if(p.boost){p.boost=0;n+=3;await say(p,_('吃饱有力气，多走 3 步！'),500)}}
  fl(p.pos,_`走 ${n} 步`,ch(p).c);await walk(p,n);await land(p);if(!p.dead)wane(p)}
 function wane(p){if(p.god&&--p.god.left<=0)p.god=null;hud()}
+// ---- 日期 ----
+const DIM=(y,m)=>new Date(y,m+1,0).getDate(), dates=k=>{const y=2027+Math.floor(k/72),m=Math.floor(k/MONTH)%12,r=k%MONTH;return[new Date(y,m,r*5+1),new Date(y,m,r===5?DIM(y,m):r*5+5)]};
+const fmt=d=>d.toLocaleDateString({zh:'zh-CN',ms:'ms-MY',en:'en-GB'}[LANG],{year:'numeric',month:LANG==='zh'?'long':'short',day:'numeric',weekday:'short'});
+const holDate=(h,y)=>{const s=typeof h.d==='string'?h.d:h.d[y]||h.d[2028],[m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const holsOn=k=>{const[a,b]=dates(k);return HOL.filter(h=>{const d=holDate(h,a.getFullYear());return d>=a&&d<=b})};
+const nextHol=()=>{for(let i=0;i<80;i++){const h=holsOn(S.day+i);if(h.length)return[h[0],i]}return[HOL[0],0]};
+const left=n=>_`剩 ${n} 回合`;
+const ic=(d,x='')=>`<svg class="i" viewBox="0 0 26 26" ${x}>${d}</svg>`, CL='<path d="M7 18a4 4 0 010-8 6 6 0 0111-1.500a4.500 4.500 0 011 9.500z" fill="#dfe8ec"/>';
+const ICON={sun:ic('<circle cx="13" cy="13" r="5" fill="#ffc93c"/><path d="M13 2v3M13 21v3M2 13h3M21 13h3M5 5l2 2M19 19l2 2M5 21l2-2M19 7l2-2"/>','style="color:#d98a00"'),hot:ic('<circle cx="13" cy="13" r="6" fill="#ff7a2f"/><path d="M13 1v4M13 21v4M1 13h4M21 13h4M4 4l3 3M19 19l3 3M4 22l3-3M19 7l3-3"/>','style="color:#d1330c"'),cloud:ic(CL),rain:ic(CL+'<path d="M8 21l-1 3M13 21l-1 3M18 21l-1 3" stroke="#1a8fd1"/>'),storm:ic(CL+'<path d="M14 13l-4 6h4l-2 6" stroke="#e8a10c" fill="none"/>'),haze:ic('<path d="M3 8h14M7 13h16M3 18h13M19 18h4M20 8h3" stroke="#9a8450"/>')};
+async function cal(){let off=0;const cur=dates(S.day);for(;;){const f=new Date(cur[0].getFullYear(),cur[0].getMonth()+off,1),y=f.getFullYear(),m=f.getMonth(),p=P(),fee=cost(S.warn?1500:600);
+  const wd=[...Array(7)].map((q,i)=>new Date(2027,7,1+i).toLocaleDateString({zh:'zh-CN',ms:'ms-MY',en:'en-GB'}[LANG],{weekday:LANG==='zh'?'narrow':'short'})),hs=HOL.map(h=>[h,holDate(h,y)]).filter(q=>q[1].getMonth()===m);
+  const cells=[...Array(f.getDay())].map(()=>'<span></span>').join('')+[...Array(DIM(y,m))].map((q,i)=>{const d=new Date(y,m,i+1),h=hs.find(q=>q[1].getDate()===i+1);return`<span class="${d>=cur[0]&&d<=cur[1]?'now ':''}${h?'hol':''}">${i+1}</span>`}).join('');
+  const up=[];for(let i=0;i<72&&up.length<4;i++)for(const h of holsOn(S.day+i))up.push([h,i]);
+  const w=(t,k)=>_`<div>${ICON[k]}<span><b>${t}：${WX[k].n}</b><small>${WX[k].d}</small></span></div>`;
+  const v=await open(_`<h2>日历与天气</h2>${S.warn?_`<div class="al"><b>天灾警报</b><span>${zn(S.warn.z)}可能有${DIS[S.warn.k].n}</span></div>`:''}<div class="ls">${w(_('现在'),S.wx)}${w(_('下回合'),S.wxn)}</div>
+<div class="cm"><button class="sm w" data-r="-">${_('上个月')}</button><b>${f.toLocaleDateString({zh:'zh-CN',ms:'ms-MY',en:'en-GB'}[LANG],{year:'numeric',month:'long'})}</b><button class="sm w" data-r="+">${_('下个月')}</button></div><div class="cg">${wd.map(q=>`<i>${q}</i>`).join('')}${cells}</div>
+${hs.map(([h,d])=>_`<p><b class="up">${String(d.getDate())}</b> ${h.n}：${h.g}</p>`).join('')}
+<h3>接下来的节日</h3><div class="ls">${up.map(([h,i])=>_`<div><img src="${pic.fest[h.i]}" alt=""><span>${h.n}<small>${h.g}</small></span><b>${i?left2(i):_('现在')}</b></div>`).join('')}</div>
+<h3>天灾保险</h3><p>房屋被天灾损坏时，赔偿加盖费的 1.2 倍。</p>${p.ins?_`<p><b>还有 ${p.ins} 回合有效</b></p>`:`<button class="sm" data-r="i" style="width:100%" ${p.cash+p.bank<fee?'disabled':''}>${_`买 12 回合 ${RM(fee)}`}</button>`}`,back);
+  if(typeof v!=='string')return;if(v==='-')off=Math.max(-12,off-1);if(v==='+')off=Math.min(24,off+1);if(v==='i'){take(p,fee);p.ins=12;sfx.coin();hud()}}}
+const left2=n=>_`${n} 回合后`;
+// ---- 节日 ----
+async function festival(h){const hum=!W.instant&&S.pl.some(p=>!p.ai&&!p.dead);
+ if(!W.instant){sfx.win();for(let i=0;i<7;i++)setTimeout(()=>W.burst(R(N.length),['#ffc93c','#d8336b','#1a8fd1','#5aa02c','#fff'],26),i*160);W.burst(P().pos,['#ffc93c','#d8336b','#fff'],40)}
+ if(hum){S.log.unshift(tr(h.n)+(LANG==='zh'?'：':': ')+tr(h.g));await open(_`<div style="text-align:center"><img src="${pic.fest[h.i]}" alt="" style="width:170px;height:170px"><h2>${h.n}</h2><p>${fmt(holDate(h,dates(S.day)[0].getFullYear()))}</p><p>${h.s}</p><p><b class="up">${h.g}</b></p></div>`,[[_('太好了！'),1]])}
+ for(const p of alive()){if(h.pts)p.pts+=h.pts;if(h.cash)p.cash+=h.cash;if(h.card)addCard(p,pick(Object.keys(CARDS)));if(h.luck)luck(p,1);if(h.clear&&p.god&&!GODS[p.god.k].good)p.god=null;if(h.boost)p.boost=1;if(h.zone)p.cash+=400*lands(p).filter(n=>n.zn==='gt').length}
+ if(h.stk)mv(4,.25);if(h.ghost){S.gods=S.gods.map(g=>({...g,k:pick(['shuai','qiong'])}));W.setGods(S.gods)}hud()}
+// ---- 天气与天灾 ----
+const rollWx=k=>{const m=Math.floor(k/MONTH)%12,w=Math.min(.7,RAIN[m]/600),r=Math.random();if(r<w)return Math.random()<.36?'storm':'rain';if(m>=6&&m<=8&&Math.random()<.16)return'haze';if(m>=1&&m<=4&&Math.random()<.28)return'hot';return Math.random()<.6?'sun':'cloud'};
+async function strike(k,z){const D=DIS[k],pool=N.filter(n=>n.t==='land'&&S.land[n.id]&&S.land[n.id].l>0&&(!z||n.zn===z)).sort(()=>Math.random()-.5).slice(0,D.m),hum=!W.instant&&S.pl.some(p=>!p.ai&&!p.dead);
+ const spot=pool[0]||(z?N.find(n=>n.zn===z):N[P().pos]);if(!W.instant){W.focus(spot.id);sfx.bad();W.shake(k==='quake'?900:500);await W.wait(500)}
+ if(k==='flood'){S.flood={z,left:2};W.flood(z)}
+ if(k==='slide'){const t=N.filter(n=>n.zn===z&&!S.trap[n.id]);if(t.length){const n=pick(t);S.trap[n.id]='block';W.setTrap(n.id,'block');W.burst(n.id,['#7a5530','#a08060','#5a4030'],40)}}
+ if(k==='quake')S.stk.forEach((q,i)=>mv(i,-.06-Math.random()*.05));if(z)shift(z,-.05);
+ const loss={};for(const n of pool){const d=S.land[n.id],q=Math.min(D.l,d.l);d.l-=q;(loss[d.o]=loss[d.o]||[]).push([n,q]);W.burst(n.id,k==='fire'?['#ff5a1f','#ffc93c','#ff8a1f']:k==='flood'?['#48bccb','#bdeef5','#fff']:['#8a5a34','#c8552d','#ddd'],36);W.setLand(n.id,d.l,ch(S.pl[d.o]).c,1)}
+ const pays={};for(const o in loss){const p=S.pl[o];if(p.ins){const v=Math.round(loss[o].reduce((a,[n,q])=>a+upCost(n)*q,0)*1.2/10)*10;p.bank+=v;pays[o]=v}}hud();
+ const t=pool.length?_`受损：${pool.map(n=>tr(n.n)).join(LANG==='zh'?'、':', ')}`:k==='dengue'?'':_('没有房屋受损。');
+ if(hum){S.log.unshift(tr(D.n)+(z?' '+tr(zn(z)):'')+' '+t);await W.wait(700);await open(`<div class="al big"><b>${tr(D.n)}</b>${z?`<span>${tr(zn(z))}</span>`:''}</div>`+_`<p>${D.d}</p>`+(t?`<p><b>${t}</b></p>`:'')+S.pl.filter(p=>!p.ai&&loss[p.i]).map(p=>`<p>${tr(ch(p).n)}: ${pays[p.i]?_`保险赔偿 ${RM(pays[p.i])}。`:_('你没有买保险，要自己承担。')}</p>`).join(''),[[_('知道了'),1]])}
+ if(k==='dengue'){const a=alive().filter(p=>!p.stay);if(a.length)await send(pick(a),'hosp',1)}}
+async function sky(){for(const p of S.pl)if(p.ins)p.ins--;if(S.flood&&--S.flood.left<=0){S.flood=null;W.flood(null)}
+ S.wx=S.wxn;S.wxn=rollWx(S.day+1);W.weather(S.wx);hud();
+ for(const h of holsOn(S.day))await festival(h);
+ if(S.warn){const w=S.warn;S.warn=null;if(Math.random()<.7)await strike(w.k,w.z);else await say(null,_`警报解除，${zn(w.z)}平安无事。`,900)}
+ else if(S.day>4){const fit=q=>Object.keys(DIS).filter(k=>q.includes(k)&&(!DIS[k].w||DIS[k].w.includes(S.wxn)));if(Math.random()<.13){const c=fit(['flood','slide','gale']);if(c.length){const k=pick(c),z=pick(DIS[k].z);S.warn={k,z};sfx.bad();hud();await say(null,_`气象局警报：${zn(z)}下回合可能有${DIS[k].n}。`,1700)}}
+  else if(Math.random()<.05){const c=Object.keys(DIS).filter(k=>['fire','quake','dengue'].includes(k)&&(!DIS[k].w||DIS[k].w.includes(S.wx)));if(c.length)await strike(pick(c),null)}}
+ for(const p of alive())if(p.ai&&!p.ins&&lands(p).filter(n=>n.t==='land'&&S.land[n.id].l>1).length>1&&Math.random()<(S.warn?.12:.08)){const f=cost(S.warn?1500:600);if(p.cash+p.bank>f*5){take(p,f);p.ins=12}}}
 async function newDay(){S.day++;S.stk.forEach((s,i)=>{s.d=clamp(s.d+(Math.random()-.5)*.02,-.02,.024);mv(i,s.d+(Math.random()-.49)*.09);s.h.push(s.p);if(s.h.length>24)s.h.shift()});
  while(S.gods.length<3){const at=R(N.length);if(!S.gods.some(g=>g.at===at)&&!S.pl.some(p=>p.pos===at)&&!S.trap[at])S.gods.push({k:pick(Object.keys(GODS)),at})}W.setGods(S.gods);
- if(S.day%MONTH===0){if(S.months&&S.day>=S.months*MONTH)return;const m=month()%12;await inflate();
+ if(S.day%MONTH===0){if(S.months&&S.day>=S.months*MONTH)return;await inflate();
   for(const p of alive()){p.luck=lk(p)-Math.sign(lk(p));p.bank+=Math.round(p.bank*.03+stockV(p)*.02)}for(const p of alive()){const v=income(p);if(v){p.bank+=v;if(!p.ai)await say(p,_`月初收入：住宅租金和工厂生产共 ${RM(v)}。`,900)}}await say(null,_('月初结算：存款利息 3%，股票派息 2%。'),900);
   const w=1+R(18),q=S.pl.find(p=>!p.dead&&p.lot.includes(w));await say(null,_`幸运号码开出 ${w}，${q?_`${ch(q).n}独得 ${RM(S.pot)}！`:_('没人中，奖池累积。')}`,1200);if(q){q.cash+=S.pot;S.pot=3000;sfx.win()}else S.pot+=1000;S.pl.forEach(p=>p.lot=[]);
-  await say(null,FEST[m],1900);for(const p of alive()){if(m===0)p.pts+=20;if(m===1)p.cash+=888;if(m===2)addCard(p,pick(Object.keys(CARDS)));if(m===4&&p.god&&!GODS[p.god.k].good)p.god=null;if(m===6)p.cash+=400*lands(p).filter(n=>n.zn==='gt').length;if(m===8)p.pts+=30;if(m===9)p.cash+=500;if(m===10)p.slow=Math.max(1,p.slow);if(m===11)p.pts+=40}
-  if(m===3){ZK.forEach(z=>shift(z,.05));tag()}if(m===5)mv(4,.25);if(m===7){S.gods=S.gods.map(g=>({...g,k:pick(['shuai','qiong'])}));W.setGods(S.gods)}}hud()}
+ }
+ await sky();hud()}
 // 旧地图存档换成新地图的格子编号
 const MIG=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,45,37,38,39,40,46,47,48,60,57,52,53,54,55,56,58,59,50,63,51,65,66,71,67,68,69,82,72,74,76,62,75,79,80,81,83,73,86,87,91,85,90,93,94,95,96,97,95];
 const fixOld=s=>{if(s&&s.v===1&&!s.map){const m=o=>Object.fromEntries(Object.entries(o||{}).map(([k,v])=>[MIG[k],v]));s.land=m(s.land);s.trap=m(s.trap);s.gods.forEach(g=>g.at=MIG[g.at]);s.pl.forEach(p=>p.pos=MIG[p.pos]);s.map=2}return s};
@@ -221,10 +282,10 @@ async function run(){for(;;){const p=P();if(!p.dead)await turn(p);if(alive().len
  S.over=1;save();return end()}
 async function end(){const a=[...S.pl].sort((x,y)=>(x.dead||0)-(y.dead||0)||total(y)-total(x));if(W.instant)return a;const w=a[0];W.focus(w.pos);sfx.win();for(let i=0;i<4;i++)setTimeout(()=>W.burst(w.pos,['#ffc93c','#d8336b','#0f7f80','#fff'],40),i*350);W.mood(w.i,true);await say(w,ch(w).q.win,1600);
  await open(head(pic.full[w.ch],_`${ch(w).n}成为槟威大亨！`,_`总资产 ${RM(total(w))}`,ch(w).c)+_`<div class="ls">${a.map((p,i)=>_`<div><b>${i+1}</b><img src="${face(p)}" alt=""><span>${ch(p).n}<small>${p.dead?_('破产'):_`地产 ${lands(p).length} 处`}</small></span><b>${p.dead?'RM0':RM(total(p))}</b></div>`).join('')}</div>`,[[_('再玩一局'),1]]);location.reload()}
-const withPrice=s=>{if(s&&!s.zi){const v=1+Math.floor(s.day/MONTH)*.05;s.cpi=v;s.ch=[1,v];s.zi=Object.fromEntries(ZK.map(z=>[z,v]));s.zh=Object.fromEntries(ZK.map(z=>[z,[1,v]]))}return s};
+const withPrice=s=>{if(s&&!s.wx){s.wx=s.day?rollWx(s.day):'sun';s.wxn=rollWx(s.day+1);s.flood=null;s.warn=null}if(s&&!s.zi){const v=1+Math.floor(s.day/MONTH)*.05;s.cpi=v;s.ch=[1,v];s.zi=Object.fromEntries(ZK.map(z=>[z,v]));s.zh=Object.fromEntries(ZK.map(z=>[z,[1,v]]))}return s};
 function make(sel,months,cash){return withPrice({v:1,map:2,day:0,ti:0,months,hum:sel.some(x=>x.r==='me')?1:0,land:{},trap:{},gods:[],pot:5000,log:[],stk:STOCKS.map(()=>{const p=8+R(40);return{p,h:[p,p],d:.004}}),pl:sel.map((x,i)=>({i,ch:x.c,ai:x.r==='ai'?1:0,cash:cash/2,bank:cash/2,pts:80,pos:START,veh:1,cards:[pick(Object.keys(CARDS)),'dice'],god:null,stay:null,slow:0,st:Array(8).fill(0),lot:[]}))})}
 function stage(){W.clear();S.pl.forEach(p=>{W.pawn(p.i,p.ch);W.place(p.i,p.pos,p.veh,!!p.dead)});for(const id in S.land)W.setLand(+id,S.land[id].l,ch(S.pl[S.land[id].o]).c);for(const id in S.trap)W.setTrap(+id,S.trap[id]);W.setGods(S.gods)}
-async function begin(s){S=withPrice(s);W.price=price;W.relabel();$('title').hidden=true;$('hud').hidden=false;if(!S.gods.length)while(S.gods.length<3)S.gods.push({k:pick(Object.keys(GODS)),at:4+R(N.length-4)});stage();W.focus(P().pos);hud();W.onTap(id=>{if(act&&!busy&&veil.hidden)info(id)});if(S.day===0&&S.ti===0)await say(null,_('欢迎来到槟城！大家从光大出发。'),900);return run()}
+async function begin(s){S=withPrice(s);W.price=price;W.relabel();W.weather(S.wx);W.flood(S.flood?S.flood.z:null);$('title').hidden=true;$('hud').hidden=false;if(!S.gods.length)while(S.gods.length<3)S.gods.push({k:pick(Object.keys(GODS)),at:4+R(N.length-4)});stage();W.focus(P().pos);hud();W.onTap(id=>{if(act&&!busy&&veil.hidden)info(id)});if(S.day===0&&S.ti===0)await say(null,_('欢迎来到槟城！大家从光大出发。'),900);return run()}
 
 // ---- 标题 ----
 const pk=['me','ai','ai','ai','',''];let len=8,cash=20000;
@@ -244,6 +305,6 @@ $('album').onclick=()=>{audio();sfx.tap();guide()};
 const boot=d=>{d=fixOld(d);W.init($('c'));pic=W.portraits();W.title();W.snap();menuUI();applyLang();$('load').remove();const sv=(d&&d.v===1&&!d.over)?d:load();if(sv){$('cont').hidden=false;$('cont').onclick=()=>begin(sv)}
  $('start').onclick=()=>begin(make(pk.map((r,c)=>({r,c})).filter(x=>x.r).sort((a,b)=>(a.r==='ai')-(b.r==='ai')),len,cash))};
 window.claude?.hot?.snapshot(()=>{return memo?JSON.parse(memo):load()||{}});
-window.BW={sim(months,cash,n=4){W.instant=true;const o={sel:CHARS.slice(0,n).map((u_,c)=>({c,r:'ai'}))};S=make(o.sel,months,cash);stage();return run().then(a=>({day:S.day,dead:S.pl.filter(p=>p.dead).length,top:Math.round(total(a[0])),tot:a.map(p=>Math.round(total(p))),land:Object.keys(S.land).length,lv:Math.max(0,...Object.values(S.land).map(d=>d.l))}))},wheel:()=>wheel(P()),get S(){return S}};
+window.BW={sim(months,cash,n=4){W.instant=true;const o={sel:CHARS.slice(0,n).map((u_,c)=>({c,r:'ai'}))};S=make(o.sel,months,cash);stage();return run().then(a=>({day:S.day,dead:S.pl.filter(p=>p.dead).length,top:Math.round(total(a[0])),tot:a.map(p=>Math.round(total(p))),land:Object.keys(S.land).length,lv:Math.max(0,...Object.values(S.land).map(d=>d.l))}))},wheel:()=>wheel(P()),board:k=>board(P(),N.find(n=>n.key===k)),photo:k=>photo(k),strike:(k,z)=>strike(k,z),festival:i=>festival(HOL[i]),get S(){return S}};
 setTimeout(()=>{const h=window.claude?.hot;h?.ready?h.ready(boot):boot(h?.data)},30);
 }

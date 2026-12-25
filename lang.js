@@ -31,7 +31,6 @@ RM4 万|RM40,000|RM40,000
 菜单|Menu|Menu
 掷骰子|Baling|Roll
 破产|Muflis|Bankrupt
-，剩 {0} 回合|, {0} pusingan lagi|, {0} rounds left
 第 {0} 年 {1} 月 {2} 日{3}|Tahun {0}, {2}/{1}{3}|Year {0}, {2}/{1}{3}
 乌龟：走 1 步|Kura-kura: 1 langkah|Turtle: 1 step
 {0}，{1} 粒|{0}, {1} dadu|{0}, {1} dice
@@ -655,6 +654,138 @@ HTML 管结构，CSS 管外观，JavaScript 管互动。|HTML untuk struktur, CS
 物价：|Harga:|Prices:
 每月初，东西、过桥费、薪水和地价都会调整。各区涨幅不同，盖的楼越多涨得越快，新闻也会影响。早买地、买对区，资产就会升值。左上角可以看行情。|Setiap awal bulan, harga barang, tol, gaji dan tanah dilaras. Setiap daerah berbeza, lebih banyak bangunan lebih cepat naik, dan berita turut memberi kesan. Beli awal di daerah yang betul untuk untung. Lihat harga di kiri atas.|At the start of each month, goods, tolls, salary and land are repriced. Districts differ, rising faster the more is built, and news matters too. Buy early in the right district and your assets grow. Check prices at the top left.
 开局 {0}|asal {0}|was {0}
+元旦|Tahun Baharu|New Year's Day
+全岛放烟花迎接新年。|Bunga api menyambut tahun baharu.|Fireworks welcome the new year across the island.
+每人得 20 点券|Semua dapat 20 mata|Everyone gets 20 points
+大宝森节|Thaipusam|Thaipusam
+信徒抬着卡瓦迪，走上瀑布区的山顶神庙，沿路有人派水派食物。|Penganut memikul kavadi ke kuil di atas bukit Waterfall, dengan minuman dan makanan percuma di sepanjang jalan.|Devotees carry kavadi up to the hilltop Waterfall temple, with free drinks and food along the way.
+每人运气升一级|Tuah semua orang naik satu tahap|Everyone's luck goes up one level
+农历新年|Tahun Baru Cina|Chinese New Year
+舞狮、贺年糕点和团圆饭，极乐寺整夜亮灯。|Tarian singa, kuih raya dan makan besar. Kek Lok Si bercahaya sepanjang malam.|Lion dances, festive cookies and reunion dinners. Kek Lok Si glows all night.
+每人收到红包 RM888|Semua dapat ang pau RM888|Everyone gets a RM888 ang pow
+天公诞|Hari Jadi Maharaja Jed|Jade Emperor's Birthday
+福建人的大日子。姓周桥摆出长长的供桌，午夜一起拜天公。|Hari besar masyarakat Hokkien. Jeti Chew dipenuhi meja persembahan menjelang tengah malam.|A big night for the Hokkien community. Long offering tables line Chew Jetty at midnight.
+元宵节|Chap Goh Meh|Chap Goh Meh
+单身男女到关仔角海边抛柑，祈求好姻缘。|Orang bujang membaling limau ke laut di Padang Kota Lama untuk mencari jodoh.|Singles toss oranges into the sea at the Esplanade, wishing for a good match.
+开斋节|Hari Raya Aidilfitri|Hari Raya Aidilfitri
+斋戒月结束，家家户户开放门户，请大家吃马来粽和仁当。|Selepas Ramadan, rumah terbuka menjamu ketupat dan rendang.|Ramadan ends and homes open their doors with ketupat and rendang.
+每人得一张卡片|Semua dapat satu kad|Everyone gets a card
+哈芝节|Hari Raya Aidiladha|Hari Raya Haji
+清真寺举行祈祷和宰牲仪式，把肉分给有需要的人。|Solat dan ibadah korban di masjid, daging diagihkan kepada yang memerlukan.|Prayers and sacrifice at the mosques, with meat shared among those in need.
+每人得 RM300|Semua dapat RM300|Everyone gets RM300
+卫塞节|Hari Wesak|Wesak Day
+纪念佛陀诞生、成道和涅槃，晚上有花车游行。|Memperingati kelahiran, pencerahan dan kemangkatan Buddha, dengan perarakan kereta berhias.|Marks the Buddha's birth, enlightenment and passing, with a float procession at night.
+所有坏神明离开|Semua dewa malang pergi|All bad spirits leave
+端午节|Pesta Duanwu|Dragon Boat Festival
+家家户户包粽子，娘惹粽加了蓝花，特别香。|Semua keluarga membuat bak chang. Versi Nyonya diwarnakan dengan bunga telang.|Families wrap rice dumplings. The Nyonya version is tinted with blue pea flower.
+吃饱粽子，每人下次多走 3 步|Kenyang, semua dapat 3 langkah tambahan|Well fed, everyone gets 3 extra steps
+榴梿季|Musim durian|Durian season
+山背榴梿开始掉落，路边摊摆满猫山王和红虾。|Durian Balik Pulau mula gugur, gerai tepi jalan penuh dengan Musang King dan Ang Heh.|Balik Pulau durians start to drop, and stalls fill with Musang King and Ang Heh.
+榴梿国际股价大涨|Saham Durian Antarabangsa naik|Durian International shares jump
+乔治市入遗日|Hari Warisan George Town|George Town Heritage Day
+2008 年 7 月 7 日，乔治市列入世界文化遗产，老街有表演和导览。|George Town disenaraikan sebagai Tapak Warisan Dunia pada 7 Julai 2008. Ada persembahan dan lawatan.|George Town joined the World Heritage List on 7 July 2008. Expect shows and guided walks.
+乔治市地主每块地得 RM400|Pemilik tanah George Town dapat RM400 setiap lot|George Town owners get RM400 per lot
+中元节|Pesta Hantu Lapar|Hungry Ghost Festival
+大山脚的大士爷很有名，街上搭棚做戏，请好兄弟看。|Patung Tai Su Yeah di Bukit Mertajam terkenal, dengan pentas opera di tepi jalan.|Bukit Mertajam is known for its giant Tai Su Yeah figure, with street opera for the wandering spirits.
+路上的神明都变成坏神明|Semua dewa di jalan jadi dewa malang|Every spirit on the road turns bad
+国庆日|Hari Kebangsaan|National Day
+纪念 1957 年马来亚独立，大家高喊 Merdeka。|Memperingati kemerdekaan Malaya pada 1957. Merdeka!|Marks Malaya's independence in 1957, with cries of Merdeka.
+每人得 RM500|Semua dapat RM500|Everyone gets RM500
+中秋节|Pesta Tanglung|Mid-Autumn Festival
+小朋友提灯笼，大人吃月饼赏月。|Kanak-kanak membawa tanglung, orang dewasa menikmati kuih bulan.|Children carry lanterns while the grown-ups enjoy mooncakes under the moon.
+每人得 30 点券|Semua dapat 30 mata|Everyone gets 30 points
+马来西亚日|Hari Malaysia|Malaysia Day
+纪念 1963 年马来西亚成立。|Memperingati penubuhan Malaysia pada 1963.|Marks the formation of Malaysia in 1963.
+每人得 16 点券|Semua dapat 16 mata|Everyone gets 16 points
+九皇爷诞|Pesta Dewa Sembilan Maharaja|Nine Emperor Gods Festival
+连续九天吃素，北海斗母宫香火鼎盛，街上插满黄旗。|Sembilan hari makan sayur. Tokong Tow Boo Kong di Butterworth penuh, jalan dihiasi bendera kuning.|Nine days of vegetarian food. Tow Boo Kong in Butterworth is packed and yellow flags line the streets.
+屠妖节|Deepavali|Deepavali
+点起油灯，门口画上彩色米粉图案，小印度特别热闹。|Pelita dinyalakan dan kolam berwarna dihias di pintu rumah. Little India sangat meriah.|Oil lamps are lit and colourful kolam decorate the doorsteps. Little India is at its liveliest.
+大桥马拉松|Maraton Jambatan|Penang Bridge Marathon
+凌晨封桥开跑，在海峡中央看日出。|Jambatan ditutup awal pagi untuk larian, matahari terbit di tengah selat.|The bridge closes before dawn for the race, with sunrise over the strait.
+热身完毕，每人下次多走 3 步|Sudah panas badan, semua dapat 3 langkah tambahan|All warmed up, everyone gets 3 extra steps
+圣诞节|Krismas|Christmas
+商场挂满灯饰，教堂唱圣诗，朋友互相串门。|Pusat beli-belah berhias lampu, nyanyian di gereja dan rumah terbuka.|Malls sparkle, churches ring with carols and friends visit one another.
+每人得 40 点券|Semua dapat 40 mata|Everyone gets 40 points
+晴天|Cerah|Sunny
+多云|Mendung|Cloudy
+下雨|Hujan|Rain
+雷雨|Ribut petir|Thunderstorm
+烟霾|Jerebu|Haze
+酷热|Panas terik|Heatwave
+游客多，酒店和公园过路费较高。|Ramai pelancong, sewa hotel dan taman lebih tinggi.|Plenty of visitors. Hotels and parks charge more.
+天气平稳，没有影响。|Cuaca tenang, tiada kesan.|Calm weather, no effect.
+路滑，少走 1 步，公园人少。|Jalan licin, kurang 1 langkah, taman lengang.|Slippery roads, 1 step fewer, and parks are quiet.
+少走 2 步，公园和酒店生意差。|Kurang 2 langkah, taman dan hotel lengang.|2 steps fewer. Parks and hotels suffer.
+空气差，公园和酒店没什么人。|Udara tercemar, taman dan hotel lengang.|Poor air. Parks and hotels are nearly empty.
+大家躲进商店吹冷气，商业地段过路费较高。|Semua orang cari penghawa dingin di kedai, sewa perniagaan naik.|Everyone hides in air-conditioned shops, so shop rent rises.
+水灾|Banjir|Flood
+山体滑坡|Tanah runtuh|Landslide
+强风暴|Ribut kuat|Severe storm
+火灾|Kebakaran|Fire
+地震余波|Gegaran gempa|Earth tremor
+骨痛热症|Demam denggi|Dengue fever
+低洼地区淹水，停业 2 回合，部分房屋受损。|Kawasan rendah ditenggelami air, tutup 2 pusingan, sebahagian bangunan rosak.|Low-lying areas are under water. Closed for 2 rounds, with some buildings damaged.
+山路被泥石堵住，附近房屋受损。|Jalan bukit ditutup lumpur, bangunan berdekatan rosak.|Mud and rock block the hill road and damage nearby buildings.
+狂风吹倒大树，掀掉屋顶。|Angin kencang menumbangkan pokok dan menerbangkan bumbung.|Fierce winds topple trees and tear off roofs.
+一场大火烧掉两层楼。|Kebakaran memusnahkan dua tahap bangunan.|A blaze destroys two levels of a building.
+邻国地震传来摇晃，楼有裂缝，股市下跌。|Gempa di negara jiran terasa di sini, bangunan retak dan saham jatuh.|A quake in a neighbouring country is felt here. Buildings crack and stocks fall.
+蚊子肆虐，有人病倒要住院 1 回合。|Nyamuk merebak, seorang pemain masuk hospital 1 pusingan.|Mosquitoes spread and one player spends a round in hospital.
+，剩 {0} 回合|, {0} pusingan lagi|, {0} rounds left
+{0}还有 {1} 回合|{0} dalam {1} pusingan|{0} in {1} rounds
+今天是{0}|Hari ini {0}|Today is {0}
+气象局警报：{0}下回合可能有{1}。|Amaran cuaca: {1} mungkin melanda {0} pusingan depan.|Weather warning: {1} possible in {0} next round.
+警报解除，{0}平安无事。|Amaran ditamatkan, {0} selamat.|Warning lifted, {0} is safe.
+{0}：{1}|{0}: {1}|{0}: {1}
+{0}（{1}）|{0} ({1})|{0} ({1})
+受损：{0}|Rosak: {0}|Damaged: {0}
+没有房屋受损。|Tiada bangunan rosak.|No buildings were damaged.
+保险赔偿 {0}。|Pampasan insurans {0}.|Insurance pays {0}.
+你没有买保险，要自己承担。|Anda tiada insurans, kena tanggung sendiri.|You have no insurance, so the loss is yours.
+{0}淹水停业，不用付过路费。|{0} ditutup kerana banjir, tak perlu bayar sewa.|{0} is closed by the flood, no rent to pay.
+{0}，少走 {1} 步。|{0}, kurang {1} langkah.|{0}, {1} steps fewer.
+现在|Sekarang|Now
+下回合|Pusingan depan|Next round
+日历与天气|Kalendar dan cuaca|Calendar and weather
+天灾警报|Amaran bencana|Disaster warning
+{0}可能有{1}|{1} mungkin melanda {0}|{1} possible in {0}
+天灾保险|Insurans bencana|Disaster insurance
+房屋被天灾损坏时，赔偿加盖费的 1.2 倍。|Bayar pampasan 1.2 kali kos naik taraf jika bangunan rosak akibat bencana.|Pays 1.2 times the upgrade cost when a disaster damages your buildings.
+还有 {0} 回合有效|Sah untuk {0} pusingan lagi|Valid for {0} more rounds
+买 12 回合 {0}|Beli 12 pusingan {0}|Buy 12 rounds {0}
+接下来的节日|Perayaan akan datang|Coming festivals
+上个月|Bulan lepas|Previous
+下个月|Bulan depan|Next
+太好了！|Bagus!|Lovely!
+过节快乐：{0}|Selamat menyambut {0}|Celebrating {0}
+日期和天气：|Tarikh dan cuaca:|Dates and weather:
+每回合是 5 天，节日照日历发生。天气会影响步数和过路费，九月十月雨水最多。点左上角的日期可以看日历、下回合天气和天灾警报。|Setiap pusingan ialah 5 hari dan perayaan ikut kalendar. Cuaca memberi kesan kepada langkah dan sewa, paling banyak hujan pada September dan Oktober. Ketik tarikh di kiri atas untuk kalendar, ramalan dan amaran.|Each round is 5 days and festivals follow the calendar. Weather affects steps and rent, with the most rain in September and October. Tap the date at the top left for the calendar, forecast and warnings.
+天灾：|Bencana:|Disasters:
+水灾、滑坡和风暴会先有警报，火灾和地震没有。可以在日历里买保险，警报期间保费较贵。|Banjir, tanah runtuh dan ribut ada amaran awal, kebakaran dan gempa tiada. Beli insurans dalam kalendar, harganya lebih mahal semasa amaran.|Floods, landslides and storms come with a warning, fires and tremors do not. Buy insurance from the calendar. It costs more during a warning.
+剩 {0} 回合|{0} pusingan lagi|{0} rounds left
+{0} 回合后|{0} pusingan lagi|in {0} rounds
+{0} {1}：{2}|{0} {1}: {2}|{0} {1}: {2}
+看特写|Lihat dekat|Close-up
+拖动旋转，双指缩放|Seret untuk pusing, cubit untuk zum|Drag to turn, pinch to zoom
+看到乔治市的天际线，拍了好多照片，得 20 点券。|Ambil banyak gambar pemandangan George Town, dapat 20 mata.|Snapped the George Town skyline, 20 points.
+海豚跟着船游，运气升一级！|Ikan lumba-lumba mengiringi feri, tuah naik!|Dolphins swim alongside, luck goes up!
+船上遇到老朋友，请你喝咖啡，下次多走 3 步。|Terjumpa kawan lama yang belanja kopi, 3 langkah lagi pusingan depan.|An old friend on board buys you coffee, 3 extra steps next roll.
+风平浪静，睡了个好觉。|Laut tenang, sempat tidur lena.|Calm seas and a good nap.
+帮游客指路，得到一张卡片。|Bantu pelancong, dapat satu kad.|Helped a tourist and got a card.
+雷雨太大，渡轮停航。|Ribut petir, feri dihentikan.|Thunderstorm, no ferries running.
+{0}，要搭渡轮吗？|{0}, naik feri?|{0}, take the ferry?
+上船后这回合就不再走了，到岸直接处理那一格。船上常有小惊喜。|Pergerakan tamat apabila naik feri, dan petak di seberang terus dikira. Selalu ada kejutan kecil di atas feri.|Boarding ends your move and you land on the tile across the water. Small surprises often happen on board.
+渡轮到北海|Feri ke Butterworth|Ferry to Butterworth
+过海约一首歌的时间|Perjalanan singkat merentas selat|A short trip across the strait
+渡轮加火车到大山脚|Feri dan kereta api ke Bukit Mertajam|Ferry and train to Bukit Mertajam
+在北海中环转火车|Tukar kereta api di Penang Sentral|Change to the train at Penang Sentral
+渡轮到槟岛码头|Feri ke Pengkalan Weld|Ferry to Weld Quay
+直达乔治市|Terus ke George Town|Straight to George Town
+不搭，继续走|Tidak, teruskan perjalanan|No, keep going
+搭渡轮去！|Naik feri!|Taking the ferry!
+到北海中环转火车…|Tukar kereta api di Penang Sentral…|Changing trains at Penang Sentral…
+渡轮：|Feri:|Ferry:
+经过槟岛码头或北海时可以买票上船，过海到对岸，或转火车去大山脚。雷雨会停航。|Beli tiket semasa lalu Pengkalan Weld atau Butterworth untuk menyeberang, atau sambung kereta api ke Bukit Mertajam. Feri berhenti ketika ribut petir.|Buy a ticket as you pass Weld Quay or Butterworth to cross over, or connect by train to Bukit Mertajam. Ferries stop in thunderstorms.
 `;
 // 景点：格子名|标题|介绍|推荐
 const SPOT_MS=`
