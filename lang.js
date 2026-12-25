@@ -786,9 +786,123 @@ HTML 管结构，CSS 管外观，JavaScript 管互动。|HTML untuk struktur, CS
 到北海中环转火车…|Tukar kereta api di Penang Sentral…|Changing trains at Penang Sentral…
 渡轮：|Feri:|Ferry:
 经过槟岛码头或北海时可以买票上船，过海到对岸，或转火车去大山脚。雷雨会停航。|Beli tiket semasa lalu Pengkalan Weld atau Butterworth untuk menyeberang, atau sambung kereta api ke Bukit Mertajam. Feri berhenti ketika ribut petir.|Buy a ticket as you pass Weld Quay or Butterworth to cross over, or connect by train to Bukit Mertajam. Ferries stop in thunderstorms.
+大山脚火车站|Stesen KTM Bukit Mertajam|Bukit Mertajam Station
+窗外是绿油油的稻田，拍了好多照片，得 20 点券。|Sawah menghijau di luar tingkap, banyak gambar diambil, dapat 20 mata.|Green paddy fields outside the window, lots of photos, 20 points.
+邻座阿姨请你吃咸煎饼，运气升一级！|Mak cik sebelah belanja ham chim peng, tuah naik!|The auntie beside you shares her ham chim peng, luck goes up!
+火车准时到站，心情好，下次多走 3 步。|Kereta api tiba tepat masa, 3 langkah lagi pusingan depan.|Right on time! 3 extra steps next roll.
+冷气太强，打了个喷嚏，运气降一级。|Penyaman udara terlalu sejuk, bersin, tuah turun.|The air-con is freezing. Achoo! Luck goes down.
+捡到乘客的钱包，交给站长，得到一张卡片。|Terjumpa dompet dan serahkan kepada ketua stesen, dapat satu kad.|Handed a lost wallet to the station master and got a card.
+{0}，要搭火车吗？|{0}, naik kereta api?|{0}, take the train?
+这是你的车站，免费搭！|Ini stesen anda, naik percuma!|This is your station, ride for free!
+上车后这回合就不再走了，到站直接处理那一格。|Pergerakan tamat apabila naik, dan petak di destinasi terus dikira.|Boarding ends your move and you land on the tile at your stop.
+水灾，火车不停|Banjir, kereta api tidak berhenti|Flooded, no stop
+免费|Percuma|Free
+停驶|Tiada|Closed
+搭火车去{0}！|Naik kereta api ke {0}!|Taking the train to {0}!
+火车：|Kereta api:|Train:
+经过大山脚火车站，或停在北海中环时，可以搭火车到北海中环、打昔汝莪、新邦安拔或高渊。买下车站就能免费搭，还能收别人的车费。|Semasa lalu Stesen Bukit Mertajam atau berhenti di Penang Sentral, naik kereta api ke Penang Sentral, Tasek Gelugor, Simpang Ampat atau Nibong Tebal. Jika stesen itu milik anda, naik percuma dan kutip tambang pemain lain.|Pass Bukit Mertajam Station or stop at Penang Sentral to ride to Penang Sentral, Tasek Gelugor, Simpang Ampat or Nibong Tebal. Own the station to ride free and collect fares from others.
+明德正校|SJK(C) Beng Teik|SJK(C) Beng Teik
+合您广场|Gurney Plaza|Gurney Plaza
+皇后湾广场|Queensbay Mall|Queensbay Mall
+双威嘉年华广场|Sunway Carnival Mall|Sunway Carnival Mall
+葛尼道的老牌广场|Pusat beli-belah ikonik Persiaran Gurney|Gurney Drive's classic mall
+2001 年落成，楼高九层，就在新关仔角海边，从服装、书店到电影院都有。|Siap pada 2001 dengan sembilan tingkat di tepi laut Persiaran Gurney, ada pakaian, kedai buku dan pawagam.|Completed in 2001, nine floors by the Gurney seafront with fashion, books and a cinema.
+逛完走去小贩中心吃晚餐|Selepas itu, makan malam di medan selera berdekatan|Walk over to the hawker centre for dinner
+东南岛最大的广场|Pusat beli-belah terbesar di tenggara pulau|The southeast island's biggest mall
+2006 年开幕，有四百多间店，走出去就是海边，对面是木蔻山岛。|Dibuka pada 2006 dengan lebih 400 kedai. Laut di depan pintu, menghadap Pulau Jerejak.|Opened in 2006 with over 400 shops. The sea is right outside, facing Jerejak island.
+傍晚到海边看一桥|Lihat Jambatan Pertama dari tepi laut waktu senja|See the First Bridge from the shore at dusk
+槟城新海滨广场|Pusat beli-belah tepi laut baharu|Penang's new waterfront mall
+2026 年 10 月 29 日试营业，在牛汝莪海边的 The Light City，外面有 750 米长的海滨步道。|Pembukaan awal pada 29 Oktober 2026 di The Light City, Gelugor, dengan laluan tepi laut sepanjang 750 meter.|Soft-opened on 29 October 2026 at The Light City in Gelugor, with a 750-metre seafront promenade.
+买杯饮料到步道吹海风|Beli minuman dan nikmati angin laut|Grab a drink and enjoy the sea breeze
+威省人的周末去处|Destinasi hujung minggu Seberang Perai|The mainland's weekend spot
+2007 年开幕，在诗布朗再也市中心，是威省人气很旺的广场。|Dibuka pada 2007 di pusat Seberang Jaya, antara pusat beli-belah paling popular di tanah besar.|Opened in 2007 in the heart of Seberang Jaya, and one of the mainland's busiest malls.
+不用过桥，也能逛一整天|Seharian membeli-belah tanpa perlu menyeberang|A full day of shopping without crossing the bridge
+露天名牌折扣村|Kampung jualan jenama terbuka|Open-air outlet village
+2016 年开幕，在峇都交湾，是绿树环绕的露天折扣城，靠近二桥。|Dibuka pada 2016 di Batu Kawan, pusat jualan jenama terbuka di celah pokok hijau dekat Jambatan Kedua.|Opened in 2016 in Batu Kawan, an open-air outlet mall among trees near the Second Bridge.
+天气好时来逛，记得带帽子|Datang ketika cuaca baik dan bawa topi|Come in good weather and bring a hat
+渡海重生的华小|Sekolah yang menyeberang laut dan bangkit semula|The school that crossed the sea
+1945 年由惠安人在槟岛创办，是战后槟城第一所新办的华小。1998 年只剩 89 名学生，经过 13 年努力，迁到大山脚百利镇，2012 年新校舍启用，如今学生超过一千两百人。|Diasaskan di pulau pada 1945 oleh komuniti Hui Ann, sekolah rendah Cina pertama yang ditubuhkan di Pulau Pinang selepas perang. Pada 1998 hanya tinggal 89 murid. Selepas 13 tahun usaha, sekolah berpindah ke Bukit Mertajam, bangunan baharu dibuka pada 2012, dan kini ada lebih 1,200 murid.|Founded on the island in 1945 by the Hui Ann community, the first new Chinese primary school in Penang after the war. By 1998 only 89 pupils remained. After 13 years of effort it moved to Bukit Mertajam, opened its new building in 2012, and now has over 1,200 pupils.
+校名取自《大学》：明德新民，止于至善|Namanya daripada kitab klasik "Pembelajaran Agung"|Its name comes from the classic "Great Learning"
+看电影|Tonton wayang|Watch a movie
+心情大好，运气升一级|Hati gembira, tuah naik satu tahap|Good mood, luck goes up one level
+运动鞋|Kasut sukan|Running shoes
+新衣服|Baju baharu|New clothes
+得 30 点券|Dapat 30 mata|Get 30 points
+新手机|Telefon baharu|New phone
+得 40 点券和两张卡片|Dapat 40 mata dan dua kad|Get 40 points and two cards
+名牌包包|Beg berjenama|Designer bag
+得 90 点券|Dapat 90 mata|Get 90 points
+盲盒公仔|Kotak kejutan|Blind box toy
+运气好得 60 点券，不好得 5 点券|60 mata jika bertuah, 5 jika tidak|60 points if lucky, 5 if not
+办日用品|Barang dapur|Groceries
+保健品|Makanan kesihatan|Health supplements
+赶走坏神明，运气升一级|Halau dewa malang, tuah naik satu tahap|Drives off a bad spirit, luck up one level
+雨伞|Payung|Umbrella
+6 回合内不怕下雨减步|Hujan tidak melambatkan anda selama 6 pusingan|Rain won't slow you for 6 rounds
+手信礼盒|Kotak ole-ole|Souvenir box
+得一张卡片|Dapat satu kad|Get a card
+{0}，要买什么？|{0}, nak beli apa?|{0}, what will you buy?
+来到广场就要消费，每样都有好处。|Datang ke sini mesti berbelanja, setiap barang ada kelebihan.|You came to spend. Everything has its perk.
+节日大减价，全场五折！|Jualan perayaan, semua separuh harga!|Festive sale, everything half price!
+只逛不买，停车费 {0}|Cuci mata sahaja, parkir {0}|Just looking, parking {0}
+逛{0}，买了{1}。{2}！|Beli {1} di {0}. {2}!|Bought {1} at {0}. {2}!
+{0}好好逛，什么都没买。|Cuci mata di {0}, tak beli apa-apa.|Window shopping at {0}, bought nothing.
+花钱消费，每样东西都有好处。节日期间全场五折。|Belanja untuk pelbagai kelebihan. Separuh harga semasa perayaan.|Spend money for perks. Half price during festivals.
+参观校园，或捐款帮助学校。|Lawat sekolah, atau derma untuk membantunya.|Tour the school, or donate to help it.
+明德新民，止于至善。你想做什么？|Budi pekerti mulia, sentiasa memperbaiki diri. Apa anda mahu buat?|Bright virtue, always improving. What would you like to do?
+参观校园|Lawat sekolah|Tour the school
+看学生表演，得 15 点券|Tonton persembahan murid, dapat 15 mata|Watch the pupils perform, get 15 points
+捐款支持学校|Derma kepada sekolah|Donate to the school
+运气升两级，再得一张卡片|Tuah naik dua tahap dan dapat satu kad|Luck goes up two levels, plus a card
+捐款给明德正校，全校师生鼓掌！|Menderma kepada SJK(C) Beng Teik, semua bertepuk tangan!|Donated to SJK(C) Beng Teik, and the whole school applauds!
+参观明德正校，看了学生的精彩表演。|Melawat SJK(C) Beng Teik dan menonton persembahan murid.|Toured SJK(C) Beng Teik and enjoyed the pupils' show.
+选这个|Pilih|Choose
+广场：|Pusat beli-belah:|Malls:
+地图上有五座广场，停下来就要消费，每样东西都有好处，节日期间全场五折。大山脚的明德正校可以参观或捐款。|Ada lima pusat beli-belah di peta. Berhenti untuk berbelanja, setiap barang ada kelebihan, dan separuh harga semasa perayaan. Di Bukit Mertajam, lawat atau derma kepada SJK(C) Beng Teik.|There are five malls on the map. Stop and spend, everything has a perk, and it is half price during festivals. In Bukit Mertajam you can tour SJK(C) Beng Teik or donate.
+一台相机|Sebuah kamera|A camera
+朱振荣小时候，妈妈送他一台相机，让他爱上摄影。这也成了日后「让机器看世界」的种子。|Semasa kecil, Chu Jenn Weng menerima sebuah kamera daripada ibunya dan jatuh cinta dengan fotografi. Itulah benih idea "mesin yang melihat".|As a boy, Chu Jenn Weng was given a camera by his mother and fell in love with photography. It planted the seed of machines that see.
+实习时大开眼界|Terpegun semasa latihan industri|An eye-opening internship
+在惠普实习时，他看到相机连着机器，引导机械臂在一瞬间夹起细小的零件，准确放到另一个位置。|Semasa latihan industri di Hewlett-Packard, dia melihat kamera memandu lengan robot mengambil komponen kecil dan meletakkannya dengan tepat dalam sekelip mata.|Interning at Hewlett-Packard, he saw a camera guide a robot arm to pick up a tiny part and place it precisely in a split second.
+车库的启发|Ilham dari garaj|Inspired by a garage
+他参观了惠普起家的车库。两位工程毕业生能从车库走向世界，他相信马来西亚的工程毕业生也做得到。|Dia melawat garaj tempat HP bermula. Jika dua graduan kejuruteraan boleh bermula di situ, dia yakin graduan Malaysia juga mampu.|He visited the garage where HP began. If two engineering graduates could start there, he believed Malaysian graduates could do it too.
+睡房里的公司|Syarikat di dalam bilik tidur|A company in a bedroom
+1998 年，他和大学同学兼同事萧国栋，在槟城 Sungai Dua 一间约一百平方英尺的租来睡房起步。本钱两万令吉，向亲友借来，电脑只有一台。|Pada 1998, dia dan rakan universiti serta sekerja, Steven Siaw Kok Tong, bermula di bilik tidur sewa kira-kira 100 kaki persegi di Sungai Dua, Pulau Pinang, dengan RM20,000 yang dipinjam daripada keluarga dan kawan, serta sebuah komputer.|In 1998, he and Steven Siaw Kok Tong, his university mate and colleague, started in a rented bedroom of about 100 square feet in Sungai Dua, Penang, with RM20,000 borrowed from family and friends, and one computer.
+三个人，六个月|Tiga orang, enam bulan|Three people, six months
+曾在惠普实习的杨学宏加入，成为第一名员工。三人在睡房里日夜钻研，六个月做出第一个产品，再到工厂连装三天三夜。|Yeoh Shih Hoong, bekas pelatih HP, menyertai sebagai pekerja pertama. Mereka bertiga bekerja siang malam dan menyiapkan produk pertama dalam enam bulan, kemudian memasangnya di kilang selama tiga hari tiga malam.|Yeoh Shih Hoong, a former HP intern, joined as the first employee. The three worked day and night, built their first product in six months, then spent three days and nights installing it at the factory.
+从睡房到「眼睛」大楼|Dari bilik tidur ke bangunan "mata"|From bedroom to the "eye"
+2000 年，ViTrox 正式成立，2005 年上市，2018 年搬进峇都交湾的 Campus 2.0。从空中看，大楼就像一只眼睛。|ViTrox ditubuhkan secara rasmi pada 2000, disenaraikan pada 2005, dan berpindah ke Campus 2.0 di Batu Kawan pada 2018. Dari udara, bangunannya seperti sebiji mata.|ViTrox was formally founded in 2000, listed in 2005 and moved to Campus 2.0 in Batu Kawan in 2018. From above, the building looks like an eye.
+把机会传下去|Mewariskan peluang|Passing it on
+公司每年拨出净利的 1% 用在教育和慈善，2020 年起办教育，后来有了 ViTrox College。下一个从睡房起步的人，也许就是你。|Syarikat memperuntukkan 1% keuntungan bersih untuk pendidikan dan kebajikan, dan mula menawarkan pendidikan pada 2020, yang kemudian menjadi ViTrox College. Mungkin anda yang seterusnya bermula dari bilik tidur.|The company sets aside 1% of net profit for education and charity. It moved into education in 2020, which led to ViTrox College. The next person to start in a bedroom might be you.
+ViTrox 创办故事|Kisah pengasas ViTrox|The ViTrox founders' story
+看创办故事|Baca kisah pengasas|Read the founders' story
+第 {0} 幕，共 {1} 幕|Babak {0} daripada {1}|Part {0} of {1}
+下一幕|Seterusnya|Next
+上一幕|Sebelumnya|Back
+说完了|Tamat|The end
+资料来自 ViTrox 官网和公开报道。|Sumber: laman web ViTrox dan laporan media.|Sources: the ViTrox website and press reports.
+听完创办故事，深受鼓舞！得 30 点券，运气升一级。|Terinspirasi oleh kisah pengasas! 30 mata dan tuah naik.|Inspired by the founders' story! 30 points and luck goes up.
+ViTrox 最早是在哪里起步的？|Di manakah ViTrox bermula?|Where did ViTrox start out?
+一间租来的睡房|Bilik tidur sewa|A rented bedroom
+一座大工厂|Sebuah kilang besar|A big factory
+一间购物广场|Sebuah pusat beli-belah|A shopping mall
+一艘渡轮|Sebuah feri|A ferry
+1998 年，从 Sungai Dua 一间约一百平方英尺的睡房开始。|Bermula pada 1998 di bilik tidur kira-kira 100 kaki persegi di Sungai Dua.|It began in 1998 in a bedroom of about 100 square feet in Sungai Dua.
+ViTrox 的创业本钱是多少？|Berapakah modal permulaan ViTrox?|How much money did ViTrox start with?
+两万令吉|RM20,000|RM20,000
+两百万令吉|RM2 juta|RM2 million
+两千万令吉|RM20 juta|RM20 million
+两令吉|RM2|RM2
+这笔钱是向家人和朋友借来的。|Wang itu dipinjam daripada keluarga dan kawan.|It was borrowed from family and friends.
+是什么启发朱振荣想到机器视觉？|Apakah yang mengilhamkan Chu Jenn Weng tentang penglihatan mesin?|What inspired Chu Jenn Weng towards machine vision?
+相机引导机械臂|Kamera memandu lengan robot|A camera guiding a robot arm
+会唱歌的玩具|Mainan yang menyanyi|A singing toy
+自动售卖机|Mesin layan diri|A vending machine
+电风扇|Kipas angin|An electric fan
+他在惠普实习时看到这个技术，十分震撼。|Dia melihatnya semasa latihan industri di HP dan sangat kagum.|He saw it as an intern at HP and was amazed.
 `;
 // 景点：格子名|标题|介绍|推荐
 const SPOT_MS=`
+大山脚火车站|Persimpangan rel Seberang Perai|Landasan dari Perai ke Bukit Mertajam dibuka pada 1899. Kini dua laluan Komuter Utara, ke Padang Besar dan ke Ipoh, bertemu di sini. ETS juga berhenti di stesen ini.|Perjalanan singkat ke barat sampai ke Butterworth untuk menaiki feri
 光大|Menara KOMTAR|Menara bulat lebih 60 tingkat, mercu tanda George Town yang paling ketara. Pernah menjadi bangunan tertinggi negara apabila siap pada 1980-an. Dinamakan sempena Tun Abdul Razak, Perdana Menteri kedua.|Naik ke laluan kaca di puncak untuk melihat selat
 槟岛码头|Pengkalan Weld dan feri|Tempat pertama yang anda lihat apabila naik feri dari Butterworth. Di sebelahnya ialah perkampungan jeti klan yang berusia seabad.|Boleh berjalan kaki ke jeti klan dan kawasan warisan
 姓周桥|Perkampungan jeti klan|Pada akhir abad ke-19, pendatang dari Fujian membina rumah kayu di atas laut. Setiap jeti didiami satu marga. Jeti Chew ialah yang terbesar yang masih ada.|Berjalan ke hujung jeti waktu senja, dan hormati penduduk
@@ -846,6 +960,7 @@ ViTrox College|Kolej di dalam taman perindustrian|Kolej swasta yang ditubuhkan o
 峇眼阿占|Tepi laut Butterworth|Kawasan lama di utara Butterworth dengan pemandangan George Town di seberang laut.|Matahari terbenam di Pantai Bersih
 `;
 const SPOT_EN=`
+大山脚火车站|Where the mainland's lines meet|The railway from Prai to Bukit Mertajam opened in 1899. Today the two northern Komuter lines, to Padang Besar and to Ipoh, meet here, and ETS trains stop too.|It is a short ride west to Butterworth, where you can change to the ferry
 光大|KOMTAR Tower|A round tower of over 60 floors and George Town's most visible landmark. It was the tallest in the country when finished in the 1980s, and is named after Tun Abdul Razak, the second prime minister.|Walk the glass skywalk at the top for views of the strait
 槟岛码头|Weld Quay and the ferry|The first thing you see arriving by ferry from Butterworth. Next door are the clan jetties, water villages over a century old.|The clan jetties and heritage streets are within walking distance
 姓周桥|The clan jetties|In the late 19th century, migrants from Fujian built wooden homes over the sea, one surname to each jetty. Chew Jetty is the largest that remains.|Walk to the end at dusk, and respect the residents
