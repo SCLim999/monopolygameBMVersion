@@ -30,6 +30,12 @@
 | 天灾 | 水灾、山体滑坡、强风暴、火灾、地震余波、骨痛热症，部分有警报，可以买保险 |
 | 渡轮 | 在槟岛码头和北海买票过海，也能转火车到大山脚，雷雨停航 |
 | 火车 | 从大山脚火车站或北海中环，搭到打昔汝莪、新邦安拔、高渊等站；买下车站可以免费搭，还能收车费 |
+| 每局不同 | 开局抽一条特别规则，共 9 条；也可以选「经典」。电脑对手有四种性格 |
+| 突发事件 | 猴子抢卡、大风吹、劫富济贫、空投宝箱等 8 种；地底还埋了宝箱 |
+| 小游戏 | 抢红包雨、接榴梿、夜市转盘、碰面猜拳 |
+| 日夜交替 | 每回合换一个时段，会影响过路费 |
+| 隐藏角色 | 玩完 1 局解锁阿吉，赢 2 局解锁维维 |
+| 结局 | 领奖台、输家反应和本局精彩回顾 |
 | 交通工具 | 步行、脚车、摩多、国产车各有功能，在卡片行更换；掷骰前也能叫 Grab 车、Rapid On-Demand 或德士 |
 | 世界旅客 | 停在槟城机场，迎接 20 个城市的旅客，带旺其中一区的过路费 3 回合 |
 | 资产总结 | 每月初公布资产排名，每人开一份神秘礼物，成长最快的「本月之星」有特写表扬 |
@@ -42,6 +48,8 @@
 | 其他 | 16 种卡片、8 只虚构股票、神明附身、银行、幸运号码、夜市转盘、接榴梿 |
 
 ![火车、明德正校、广场和 ViTrox 创办故事](docs/new.jpg)
+
+![2.0：特别规则、夜景、猜拳和领奖台](docs/v2.jpg)
 
 ![世界旅客、资产总结、本月之星和叫车](docs/more.jpg)
 
@@ -64,6 +72,8 @@
 - **改小考题目：** 编辑 `data.js` 的 `QUIZ`。每题的第一个选项是正确答案，游戏会自动打乱顺序。
 - **改文字：** 中文写在 `data.js` 或 `game.js`，翻译在 `lang.js`，每行格式是 `中文|Bahasa Melayu|English`。改了中文，`lang.js` 里对应的中文也要一起改，否则那一句不会翻译。
 - **改创办故事：** 编辑 `data.js` 的 `STORY`，翻译在 `lang.js`。
+- **改特别规则、性格、突发事件：** 说明在 `data.js` 的 `RULES`、`TYPES`、`SURP`，效果在 `game.js`。
+- **改日夜的过路费：** 编辑 `data.js` 的 `TOD`。
 - **改交通工具：** 编辑 `data.js` 的 `VEH`（自己的车）和 `CAB`（叫车起价和每格收费）。
 - **改世界旅客：** 编辑 `data.js` 的 `WORLD`（城市和问候语）和 `WISH`（心愿和适合的区）。
 - **改神秘礼物：** 编辑 `game.js` 的 `GIFT`。
@@ -88,11 +98,11 @@
 
 ## Bahasa Melayu
 
-Permainan papan 3D gaya Monopoly dengan peta Pulau Pinang dan Seberang Perai. Beli tanah, bina kediaman, hotel, kilang dan taman, cuba 21 hidangan tempatan, kenali 62 tempat menarik, sambut 19 perayaan, tempuhi cuaca dan bencana, dan naik feri serta kereta api. Pilih basikal, motosikal atau kereta, panggil Grab, Rapid On-Demand atau teksi, sambut pelawat dunia di lapangan terbang, dan buka hadiah misteri setiap bulan. Untuk 2 hingga 4 pemain, menentang komputer atau berkongsi satu telefon. Buka `index.html` dalam pelayar dan pilih bahasa di skrin utama.
+Permainan papan 3D gaya Monopoly dengan peta Pulau Pinang dan Seberang Perai. Beli tanah, bina kediaman, hotel, kilang dan taman, cuba 21 hidangan tempatan, kenali 62 tempat menarik, sambut 19 perayaan, tempuhi cuaca dan bencana, dan naik feri serta kereta api. Pilih basikal, motosikal atau kereta, panggil Grab, Rapid On-Demand atau teksi, sambut pelawat dunia di lapangan terbang, dan buka hadiah misteri setiap bulan. Setiap permainan ada peraturan khas dan kejadian mengejut. Untuk 2 hingga 4 pemain, menentang komputer atau berkongsi satu telefon. Buka `index.html` dalam pelayar dan pilih bahasa di skrin utama.
 
 ## English
 
-A 3D Monopoly-style board game set on a map of Penang Island and Seberang Perai. Buy land, build homes, hotels, factories and parks, taste 21 local dishes, discover 62 places, celebrate 19 festivals, face the weather and disasters, and ride the ferry and the train. Choose a bicycle, motorbike or car, call a Grab, Rapid On-Demand van or taxi, greet world visitors at the airport, and open a mystery gift every month. For 2 to 4 players, against the computer or sharing one phone. Open `index.html` in a browser and pick your language on the title screen.
+A 3D Monopoly-style board game set on a map of Penang Island and Seberang Perai. Buy land, build homes, hotels, factories and parks, taste 21 local dishes, discover 62 places, celebrate 19 festivals, face the weather and disasters, and ride the ferry and the train. Choose a bicycle, motorbike or car, call a Grab, Rapid On-Demand van or taxi, greet world visitors at the airport, and open a mystery gift every month. Every game draws a special rule and has its own surprises. For 2 to 4 players, against the computer or sharing one phone. Open `index.html` in a browser and pick your language on the title screen.
 
 ---
 

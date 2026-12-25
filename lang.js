@@ -922,6 +922,129 @@ Grab 车|Kereta Grab|Grab car
 掷到 {0} 步，要多踩几步？|Dapat {0} langkah, tambah berapa?|You rolled {0}. Pedal how many more?
 交通工具：|Pengangkutan:|Transport:
 步行、脚车、摩多和国产车各有好处，到卡片行更换。掷骰前也可以叫车：Grab 车去前方 10 格内任何一格，Rapid On-Demand 在同一区内最便宜，德士全槟城都到。|Berjalan, basikal, motosikal dan kereta ada kelebihan masing-masing, tukar di Kedai Kad. Sebelum baling dadu, anda juga boleh panggil kereta: Grab untuk 10 petak di hadapan, Rapid On-Demand paling murah dalam zon yang sama, teksi ke seluruh Pulau Pinang.|Walking, bicycles, motorbikes and cars each have their perks, swap at the Card Shop. Before rolling you can also get a ride: Grab for any of the next 10 tiles, Rapid On-Demand for the cheapest trip within a district, or a taxi to anywhere in Penang.
+本局规则|Peraturan kali ini|This game's rule
+每局不同：|Setiap permainan berbeza:|Every game is different:
+开局会抽一条特别规则，电脑对手也各有性格。中途会有突发事件，地上和地底都有宝箱。|Satu peraturan khas dicabut pada permulaan dan setiap lawan komputer ada perangai sendiri. Akan ada kejadian mengejut, serta peti harta di atas dan di bawah tanah.|A special rule is drawn at the start and each computer rival has a personality. Expect surprises along the way, plus treasure chests above and below ground.
+日夜：|Siang dan malam:|Day and night:
+每回合换一个时段。傍晚商业地段过路费较高，夜晚酒店和商业较高，工厂和公园较低。|Waktu berubah setiap pusingan. Sewa kedai naik pada waktu senja. Pada waktu malam sewa hotel dan kedai naik, kilang dan taman turun.|The time of day changes every round. Shop rents rise at dusk. At night hotels and shops earn more, factories and parks less.
+碰面：|Bertembung:|Meeting up:
+停在同一格会遇到对方，可以猜拳，输的给钱。|Jika berhenti di petak yang sama, anda boleh main batu, gunting, kertas. Yang kalah membayar.|Land on the same tile as a rival and you can play rock, paper, scissors. The loser pays.
+捡到宝箱！|Jumpa peti harta!|You found a chest!
+脚下有东西，挖到宝箱！|Ada sesuatu di bawah kaki, peti harta!|Something underfoot. You dug up a chest!
+宝箱里有 {0}！|Dalam peti ada {0}!|There is {0} inside!
+宝箱里有 60 点券！|Dalam peti ada 60 mata!|There are 60 points inside!
+宝箱里有两张卡片！|Dalam peti ada dua kad!|There are two cards inside!
+宝箱里跳出一只猫，跟你回家。运气升两级！|Seekor kucing melompat keluar dan ikut anda pulang. Tuah naik dua tahap!|A cat jumps out and follows you home. Luck goes up two levels!
+突发事件|Kejadian mengejut|Surprise
+看看会怎样|Tengok apa jadi|See what happens
+突发事件：{0}|Kejadian mengejut: {0}|Surprise: {0}
+怎么跑到{0}来了？我和{1}对调了！|Eh, kenapa saya di {0}? Saya bertukar tempat dengan {1}!|How did I get to {0}? I swapped places with {1}!
+{0}请客，我收到 {1}！|{0} belanja, saya dapat {1}!|{0} is paying. I got {1}!
+猴子抢走我的{0}，送给了{1}！|Monyet rampas {0} saya dan beri kepada {1}!|The monkey stole my {0} and gave it to {1}!
+风停了，大家都换了地方。|Angin reda, semua orang sudah bertukar tempat.|The wind drops. Everyone is somewhere new.
+宝箱掉在{0}附近！|Peti jatuh berhampiran {0}!|Chests landed near {0}!
+抢到 {0} 分红包，得 {1}！|{0} mata ang pau, dapat {1}!|{0} ang pow points, worth {1}!
+空地半价，把握机会！|Tanah kosong separuh harga, rebut peluang!|Empty lots are half price. Don't miss out!
+全城一起跳！每人得 40 点券。|Semua menari! Setiap orang dapat 40 mata.|The whole city is dancing! 40 points each.
+红包雨|Hujan ang pau|Ang pow rain
+{0}准备！10 秒内点红包，金的 3 分，红的 1 分，鞭炮扣 2 分。|{0}, sedia! Ketik ang pau dalam 10 saat. Emas 3 mata, merah 1 mata, mercun tolak 2 mata.|Get ready, {0}! Tap ang pows for 10 seconds. Gold is 3 points, red is 1, firecrackers cost 2.
+石头|batu|rock
+剪刀|gunting|scissors
+布|kertas|paper
+{0}碰到{1}！|{0} bertembung {1}!|{0} bumps into {1}!
+猜拳决胜负，输的给对方 {0}。{1}出什么？|Batu, gunting, kertas. Yang kalah bayar {0}. {1} pilih apa?|Rock, paper, scissors. The loser pays {0}. What does {1} play?
+挥挥手就好|Lambai sahaja|Just wave
+下次再玩！|Lain kali kita main!|Next time, then!
+{0}，吃饱了没？两人各得 10 点券。|{0}, sudah makan? Kedua-duanya dapat 10 mata.|{0}, have you eaten? 10 points each.
+{0}出{1}，{2}出{3}。|{0}: {1}. {2}: {3}. |{0}: {1}. {2}: {3}. 
+平手，各得 10 点券！|Seri, 10 mata setiap orang!|A tie, 10 points each!
+我赢了！|Saya menang!|I win!
+槟城冷知识：{0}，{1}。|Tahukah anda? {0}: {1}.|Did you know? {0}: {1}.
+猜猜这是什么美食？|Teka makanan apa ini?|Guess the food!
+猜猜这是哪里？|Teka di mana ini?|Guess the place!
+{0}来猜，答对得 40 点券，答错也没关系。|Giliran {0} meneka. Betul dapat 40 mata, salah pun tidak mengapa.|{0} is guessing. 40 points if right, no harm if wrong.
+答对了，是{0}！得 40 点券。|Betul, {0}! Dapat 40 mata.|Right, it's {0}! 40 points.
+原来是{0}，安慰奖 5 点券。|Rupanya {0}. Hadiah saguhati 5 mata.|It was {0}. 5 points for trying.
+卡片狂欢，每人送一张卡片！|Pesta kad, satu kad untuk setiap orang!|Card carnival, a card for everyone!
+有新角色！|Watak baharu!|New character!
+解锁隐藏角色：{0}|Watak tersembunyi dibuka: {0}|Hidden character unlocked: {0}
+{0}。下一局可以选他上场。|{0}. Boleh dipilih dalam permainan seterusnya.|{0}. Pick them in your next game.
+最痛的一次|Bayaran paling pedih|Most painful payment
+{0}在{1}付了 {2} 给{3}|{0} di {1}, bayar {2} kepada {3}|{0} at {1}, paid {2} to {3}
+最值钱的地|Tanah paling berharga|Top earning lot
+{0}，过路费 {1}|{0}, sewa {1}|{0}, rent {1}
+猜拳王|Raja batu gunting kertas|Rock paper scissors champ
+{0}，赢了 {1} 次|{0}, menang {1} kali|{0}, {1} wins
+寻宝王|Raja harta karun|Treasure hunter
+{0}，开了 {1} 个宝箱|{0}, buka {1} peti|{0}, chests opened: {1}
+飞上天的人|Yang terbang ke langit|Blasted into the sky
+本局精彩回顾|Detik menarik permainan ini|Highlights
+对手性格|Perangai lawan|Your rivals
+开始！|Mula!|Start!
+玩法|Mod|Mode
+每局不同|Kejutan|Surprise rules
+经典|Klasik|Classic
+2 个月|2 bulan|2 months
+大旺年|Tahun Makmur|Boom Year
+经过光大，薪水加倍。|Gaji berganda setiap kali lalu KOMTAR.|Double pay every time you pass KOMTAR.
+过路费大战|Perang Sewa|Rent War
+全部过路费多五成，小心踩别人的地。|Semua sewa naik separuh. Berhati-hati di tanah lawan.|All rents are up by half. Watch where you land.
+建筑半价|Bina Separuh Harga|Half-Price Building
+加盖和升级只要一半价钱，快起高楼！|Bina dan naik taraf pada separuh harga!|Build and upgrade for half the price!
+神明满街|Dewa di Merata Tempat|Gods Everywhere
+街上的神明多一倍，好的坏的都有。|Dua kali ganda dewa di jalan, yang baik dan yang nakal.|Twice as many gods on the streets, good and bad.
+卡片狂欢|Pesta Kad|Card Carnival
+开局多三张卡片，每 3 回合再送一张。|Tiga kad tambahan pada permulaan, satu lagi setiap 3 pusingan.|Three extra cards to start, and one more every 3 rounds.
+开局送地|Tanah Percuma|Free Land
+每人一开始就有三块地。|Setiap pemain bermula dengan tiga bidang tanah.|Everyone starts with three lots.
+旅游旺年|Tahun Melawat|Tourist Boom
+世界旅客常常来，过路费涨不停。|Pelawat dunia kerap datang, sewa terus naik.|World visitors keep coming and rents keep rising.
+藏宝局|Buru Harta|Treasure Hunt
+地底埋了十个宝箱，停对地方就挖得到。|Sepuluh peti tersembunyi di bawah tanah. Berhenti di tempat yang betul untuk menggalinya.|Ten chests are buried. Stop in the right spot to dig one up.
+热闹过头|Riuh Rendah|Total Chaos
+突发事件多一倍，什么事都可能发生。|Kejadian mengejut dua kali ganda, apa-apa pun boleh berlaku.|Twice the surprises. Anything can happen.
+没有特别规则，靠真本事。|Tiada peraturan khas, bergantung pada kemahiran.|No special rule, just skill.
+买地狂|Kaki tanah|Land grabber
+看到空地就想买，常常花到没钱。|Nampak tanah terus beli, selalu kehabisan wang.|Buys any empty lot, and often runs out of cash.
+存钱派|Kaki simpan|Saver
+钱包看得很紧，慢慢来。|Berjimat cermat dan tidak tergesa-gesa.|Guards the wallet and takes it slow.
+股票迷|Kaki saham|Stock fan
+有钱就丢进股市。|Semua wang masuk pasaran saham.|Throws spare cash into stocks.
+捣蛋鬼|Kaki usik|Prankster
+最爱用卡片作弄人。|Suka mengusik orang dengan kad.|Loves playing cards on people.
+大搬风|Tukar Tempat|Big Switch
+一阵怪风，两位玩家交换了位置！|Angin pelik bertiup, dua pemain bertukar tempat!|A strange gust makes two players swap places!
+劫富济贫|Si Kaya Belanja|Rich Pay Poor
+最有钱的人，请最穷的人吃饭。|Yang paling kaya belanja yang paling miskin.|The richest player treats the poorest.
+猴子抢卡|Monyet Curi Kad|Monkey Heist
+植物园的猴子跑出来，抢走一张卡片送给别人！|Monyet dari Taman Botani merampas sekeping kad lalu memberikannya kepada orang lain!|A monkey from the Botanic Gardens grabs a card and gives it to someone else!
+大风吹|Angin Kencang|Blown Away
+大风吹，吹到哪里算哪里！全部人换地方。|Semua orang ditiup ke tempat lain!|Everyone gets blown somewhere new!
+空投宝箱|Peti dari Langit|Chest Drop
+三个宝箱掉在地图上，经过就能捡！|Tiga peti jatuh di atas peta. Lalu sahaja untuk mengutipnya!|Three chests fall onto the map. Pass by to grab one!
+天上掉红包，快抢！|Ang pau jatuh dari langit, cepat rebut!|Ang pows are falling from the sky. Grab them!
+地皮大减价|Jualan Tanah|Land Sale
+两回合内，空地买价打对折。|Tanah kosong separuh harga selama dua pusingan.|Empty lots are half price for two rounds.
+全城派对|Pesta Kota|City Party
+大家一起跳舞，每人得 40 点券。|Semua menari bersama, 40 mata setiap orang.|Everyone dances and gets 40 points.
+早晨|pagi|morning
+中午|tengah hari|noon
+傍晚|senja|dusk
+夜晚|malam|night
+玩完 1 局|Main 1 kali|Play 1 game
+赢 2 局|Menang 2 kali|Win 2 games
+阿吉|Aji|Aji
+植物园小猴|Monyet Taman Botani|Botanic Gardens monkey
+吱吱！这棵树我要了！|Cit cit! Pokok ini milik saya!|Eek eek! This tree is mine!
+我的香蕉钱！|Duit pisang saya!|My banana money!
+香蕉大丰收！|Banyaknya pisang!|A bumper banana harvest!
+回树上睡觉去…|Balik tidur atas pokok…|Back up the tree for a nap…
+维维|Vivi|Vivi
+看图机器人|Robot penglihatan|Vision robot
+扫描完成，买！|Imbasan selesai, beli!|Scan complete. Buy!
+警告：钱包电量不足。|Amaran: dompet kehabisan bateri.|Warning: wallet battery low.
+胜率计算正确！|Pengiraan tepat!|Win rate calculated correctly!
+自动关机，晚安。|Tutup sendiri, selamat malam.|Shutting down. Good night.
 明德正校|SJK(C) Beng Teik|SJK(C) Beng Teik
 合您广场|Gurney Plaza|Gurney Plaza
 皇后湾广场|Queensbay Mall|Queensbay Mall
