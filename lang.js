@@ -79,6 +79,7 @@ RM4 万|RM40,000|RM40,000
 现金|Tunai|Cash
 存款|Simpanan|Savings
 股票|Saham|Stocks
+地产|Hartanah|Property
 点券|Mata|Points
 交通工具|Kenderaan|Vehicle
 地产 {0} 处|{0} hartanah|{0} properties
@@ -801,6 +802,126 @@ HTML 管结构，CSS 管外观，JavaScript 管互动。|HTML untuk struktur, CS
 搭火车去{0}！|Naik kereta api ke {0}!|Taking the train to {0}!
 火车：|Kereta api:|Train:
 经过大山脚火车站，或停在北海中环时，可以搭火车到北海中环、打昔汝莪、新邦安拔或高渊。买下车站就能免费搭，还能收别人的车费。|Semasa lalu Stesen Bukit Mertajam atau berhenti di Penang Sentral, naik kereta api ke Penang Sentral, Tasek Gelugor, Simpang Ampat atau Nibong Tebal. Jika stesen itu milik anda, naik percuma dan kutip tambang pemain lain.|Pass Bukit Mertajam Station or stop at Penang Sentral to ride to Penang Sentral, Tasek Gelugor, Simpang Ampat or Nibong Tebal. Own the station to ride free and collect fares from others.
+东京|Tokyo|Tokyo
+首尔|Seoul|Seoul
+台北|Taipei|Taipei
+香港|Hong Kong|Hong Kong
+上海|Shanghai|Shanghai
+曼谷|Bangkok|Bangkok
+新加坡|Singapura|Singapore
+雅加达|Jakarta|Jakarta
+胡志明市|Bandar Ho Chi Minh|Ho Chi Minh City
+金奈|Chennai|Chennai
+迪拜|Dubai|Dubai
+伊斯坦布尔|Istanbul|Istanbul
+伦敦|London|London
+巴黎|Paris|Paris
+柏林|Berlin|Berlin
+开罗|Kaherah|Cairo
+内罗毕|Nairobi|Nairobi
+悉尼|Sydney|Sydney
+纽约|New York|New York
+圣保罗|São Paulo|São Paulo
+想看老街和壁画|mahu melihat jalan lama dan mural|want to see old streets and murals
+想踏浪晒太阳|mahu ke pantai|want sun and waves
+想上山吹凉风|mahu menikmati udara bukit|want cool hill air
+想到果园吃榴梿|mahu makan durian di dusun|want durian straight from the orchard
+想逛商场买手信|mahu membeli-belah dan cenderamata|want to shop for souvenirs
+想看红树林和萤火虫|mahu melihat paya bakau dan kelip-kelip|want to see mangroves and fireflies
+想拜访老教堂和老庙|mahu melawat gereja dan tokong lama|want to visit old churches and temples
+想看稻田风光|mahu melihat sawah padi|want to see the paddy fields
+世界旅客|Pelawat dunia|World visitors
+雷雨，航班延误。|Ribut petir, penerbangan lewat.|Thunderstorm, flights delayed.
+{0}的旅客到槟城了！他们{1}。|Pelawat dari {0} tiba di Pulau Pinang! Mereka {1}.|Visitors from {0} have landed in Penang! They {1}.
+第一次遇见，得 15 点券。世界旅客 {0}/{1}|Pertama kali bertemu, dapat 15 mata. Pelawat dunia {0}/{1}|First meeting, 15 points. World visitors {0}/{1}
+欢迎光临！|Selamat datang!|Welcome!
+带他们去哪一区？|Bawa mereka ke zon mana?|Where will you take them?
+旅客会玩 3 回合，那一区的过路费上涨。对手的地也会涨，选对自己有利的。|Mereka tinggal 3 pusingan dan sewa di zon itu naik, termasuk tanah lawan. Pilih yang menguntungkan anda.|They stay 3 rounds and rents rise in that district, rivals' land included. Pick what suits you.
+你有 {0} 块，对手有 {1} 块|Anda {0}, lawan {1}|You own {0}, rivals {1}
+最想去 +100%|Pilihan utama +100%|Top wish +100%
+{0}的旅客去{1}玩，那里过路费涨 {2}%，我得小费 {3}。|Pelawat dari {0} ke {1}, sewa di sana naik {2}%. Saya dapat tip {3}.|Visitors from {0} head to {1}, rents there rise {2}%. I got a {3} tip.
+机场收到降落费 {0}。|Lapangan terbang menerima bayaran pendaratan {0}.|The airport collects a {0} landing fee.
+世界旅客回家了，过路费恢复正常。|Pelawat dunia sudah pulang, sewa kembali biasa.|The visitors have gone home, rents are back to normal.
+{0}的航班抵达槟城！旅客{1}，{2}过路费涨 100%。|Penerbangan dari {0} tiba! Pelawat {1}, sewa {2} naik 100%.|A flight from {0} has landed! Visitors {1}, {2} rents up 100%.
+停在槟城机场就能迎接他们。已遇见 {0}/{1}，全部遇见再得 100 点券。|Berhenti di Lapangan Terbang untuk menyambut mereka. Sudah bertemu {0}/{1}, jumpa semua untuk 100 mata lagi.|Stop at Penang Airport to greet them. Met {0}/{1}, meet them all for 100 more points.
+还没遇见|Belum bertemu|Not met yet
+{0}的旅客在这一区玩，过路费涨 {1}%，还有 {2} 回合。|Pelawat dari {0} di zon ini, sewa naik {1}%, {2} pusingan lagi.|Visitors from {0} are here, rents up {1}%, {2} rounds left.
+世界旅客：|Pelawat dunia:|World visitors:
+停在槟城机场，会有世界各地的旅客到访。你决定带他们去哪一区，那里的过路费会涨 3 回合。机场主人每班飞机都能收降落费，雷雨时航班延误。|Berhenti di Lapangan Terbang untuk menyambut pelawat dari seluruh dunia. Pilih zon untuk mereka dan sewa di situ naik selama 3 pusingan. Pemilik lapangan terbang menerima bayaran bagi setiap pendaratan. Ribut petir melewatkan penerbangan.|Stop at Penang Airport to greet visitors from around the world. You choose their district and rents there rise for 3 rounds. The airport's owner earns a fee for every landing. Thunderstorms delay flights.
+地产大王|Raja Hartanah|Property King
+地产最多，眼光独到！|Paling banyak hartanah, pandai memilih!|The most property, with a sharp eye!
+建筑高手|Jaguh Pembinaan|Master Builder
+楼盖得最高，槟城因你更漂亮！|Paling banyak membina, Pulau Pinang makin cantik!|You built the most, and Penang looks better for it!
+股市高手|Jaguh Saham|Stock Star
+股票赚得最多，出手又快又准！|Saham paling bernilai, pantas dan tepat!|The biggest share portfolio, quick and sharp!
+点券达人|Juara Mata|Points Champion
+点券最多，四处都有好收获！|Paling banyak mata, untung di mana-mana!|The most points, a win at every stop!
+理财高手|Pakar Kewangan|Money Manager
+存款最多，稳稳当当！|Simpanan paling banyak, mantap!|The biggest savings, steady and safe!
+进步之星|Bintang Harapan|Rising Star
+每一步都算数，继续加油！|Setiap langkah bermakna, teruskan!|Every step counts, keep going!
+第 {0} 名|No. {0}|No. {0}
+大红包|Ang pau besar|Big ang pow
+一笔现金直接进口袋。|Wang tunai terus ke poket.|Cash straight into your pocket.
+点券大礼|Hadiah mata|Points bonus
+80 点券，去卡片行尽情换。|80 mata untuk ditukar di Kedai Kad.|80 points to spend at the Card Shop.
+神奇卡包|Pek kad ajaib|Magic card pack
+三张随机卡片。|Tiga kad rawak.|Three random cards.
+幸运星|Bintang tuah|Lucky star
+运气升到最高，大吉大利！|Tuah naik ke tahap tertinggi!|Your luck jumps to the very top!
+国产车钥匙|Kunci kereta nasional|Car keys
+全新国产车，马上能掷三粒骰子。|Kereta baharu, terus boleh baling tiga dadu.|A brand new car, so you can roll three dice.
+建筑队|Pasukan pembinaan|Building crew
+自己的一块地免费加盖一层。|Satu tingkat percuma di tanah anda.|One free level on a lot you own.
+神秘地契|Geran tanah misteri|Mystery land title
+一块没有主人的地，免费送给你！|Sebidang tanah tanpa pemilik, percuma untuk anda!|An unowned lot, yours for free!
+{0}是我的了！|{0} milik saya!|{0} is mine!
+本月之星加送一份！|Satu lagi untuk Bintang Bulan Ini!|One more for the Star of the Month!
+{0}的神秘礼物|Hadiah misteri {0}|{0}'s mystery gift
+神秘礼物|Hadiah misteri|Mystery gift
+三个盒子，选一个打开。|Pilih satu daripada tiga kotak.|Three boxes. Pick one to open.
+收下|Terima|Take it
+打开神秘礼物，得到{0}！|Buka hadiah misteri dan dapat {0}!|Opened a mystery gift: {0}!
+上个月资产总结|Ringkasan aset bulan lepas|Last month's assets
+看看谁是本月之星|Siapa Bintang Bulan Ini?|Who is Star of the Month?
+本月之星：{0}|Bintang Bulan Ini: {0}|Star of the Month: {0}
+{0}这个月资产成长最快，现在有 {1}。|{0} Aset paling pantas berkembang, kini {1}.|{0} Fastest growing assets, now {1}.
+这个月资产成长最快，现在有 {0}。| Aset paling pantas berkembang, kini {0}.| Fastest growing assets, now {0}.
+掌声鼓励！|Tepukan gemuruh!|A round of applause!
+看资产总结|Lihat ringkasan aset|See the summary
+最后资产总结|Ringkasan aset akhir|Final asset summary
+总资产 {0}，{1}|Jumlah aset {0}. {1}|Total assets {0}. {1}
+资产总结：|Ringkasan aset:|Asset summary:
+每个月初公布大家的资产。每人都能打开一份神秘礼物，资产成长最快的是本月之星，有特写表扬，礼物加倍。|Aset semua pemain diumumkan setiap awal bulan. Setiap pemain membuka hadiah misteri. Pemain yang asetnya paling pantas berkembang menjadi Bintang Bulan Ini, diraikan dan mendapat dua hadiah.|Everyone's assets are announced at the start of each month. Every player opens a mystery gift. The fastest grower becomes Star of the Month, with a close-up cheer and a second gift.
+脚车|Basikal|Bicycle
+1 粒骰子。边走边逛，每回合得 5 点券。|1 dadu. Bersiar-siar, 5 mata setiap pusingan.|1 die. Stroll along for 5 points a turn.
+最多 2 粒骰子。会钻车缝，塞车只停 1 回合。|Sehingga 2 dadu. Mencelah trafik, sesak hanya 1 pusingan.|Up to 2 dice. Slips through traffic, so a jam costs 1 turn only.
+最多 3 粒骰子。下雨不减步数，不过会塞车。|Sehingga 3 dadu. Hujan tidak mengurangkan langkah, tetapi boleh tersangkut trafik.|Up to 3 dice. Rain never slows it, but it can get stuck in a jam.
+1 粒骰子，掷完可以多踩 0 到 3 步。不怕塞车，每回合得 5 点券。|1 dadu, kemudian tambah 0 hingga 3 langkah. Bebas sesak, 5 mata setiap pusingan.|1 die, then pedal 0 to 3 extra steps. Never jammed, 5 points a turn.
+Grab 车|Kereta Grab|Grab car
+前方 10 格内，想停哪里就停哪里。下雨会加价。|Berhenti di mana-mana dalam 10 petak di hadapan. Harga naik ketika hujan.|Stop anywhere within 10 tiles ahead. Prices surge in the rain.
+共乘小巴，同一区内随你选，最便宜。有时要先送别的乘客。|Van kongsi, pilih mana-mana dalam zon yang sama, paling murah. Kadang-kadang singgah untuk penumpang lain.|A shared van to anywhere in the same district, and the cheapest. It may stop for other riders first.
+德士|Teksi|Taxi
+全槟城哪里都到，按路程收费，下雨不加价。|Ke seluruh Pulau Pinang, bayar ikut jarak, harga tetap ketika hujan.|Goes anywhere in Penang, priced by distance, no rain surge.
+叫车|Panggil kereta|Get a ride
+叫车（{0} 回合后）|Kereta ({0} pusingan lagi)|Ride (in {0} rounds)
+这回合不掷骰子，直接坐车去目的地。坐完要等 3 回合才能再叫。|Tiada dadu pusingan ini, terus ke destinasi. Tunggu 3 pusingan sebelum panggil lagi.|No dice this turn, ride straight there. Then wait 3 rounds before the next ride.
+{0} 起|dari {0}|from {0}
+没有服务|Tiada servis|No service
+不叫了|Batal|Never mind
+去哪里？|Ke mana?|Where to?
+去哪里？下雨加价 {0} 倍|Ke mana? Harga hujan {0} kali ganda|Where to? Rain surge {0}x
+自己的|Milik anda|Yours
+{0}的，过路费 {1}|Milik {0}, sewa {1}|{0}'s, rent {1}
+空地，售价 {0}|Tiada pemilik, harga {0}|Unowned, price {0}
+司机要先送别的乘客，在前一站下车。|Van singgah untuk penumpang lain, anda turun di hentian itu.|The van drops off other riders first, so you get off there.
+搭{0}去{1}，车费 {2}。|Naik {0} ke {1}, tambang {2}.|{0} to {1}, fare {2}.
+自己的车到卡片行用点券换。叫车每回合都能用，坐完等 3 回合。|Tukar kenderaan sendiri dengan mata di Kedai Kad. Selepas memanggil kereta, tunggu 3 pusingan.|Swap points for your own wheels at the Card Shop. After calling a ride, wait 3 rounds.
+渡轮和火车|Feri dan kereta api|Ferry and train
+码头、北海和火车站才有，经过时可以买票。|Di jeti, Butterworth dan stesen sahaja, beli tiket semasa lalu.|Only at the piers and stations, buy a ticket as you pass.
+掷到 {0} 步，要多踩几步？|Dapat {0} langkah, tambah berapa?|You rolled {0}. Pedal how many more?
+交通工具：|Pengangkutan:|Transport:
+步行、脚车、摩多和国产车各有好处，到卡片行更换。掷骰前也可以叫车：Grab 车去前方 10 格内任何一格，Rapid On-Demand 在同一区内最便宜，德士全槟城都到。|Berjalan, basikal, motosikal dan kereta ada kelebihan masing-masing, tukar di Kedai Kad. Sebelum baling dadu, anda juga boleh panggil kereta: Grab untuk 10 petak di hadapan, Rapid On-Demand paling murah dalam zon yang sama, teksi ke seluruh Pulau Pinang.|Walking, bicycles, motorbikes and cars each have their perks, swap at the Card Shop. Before rolling you can also get a ride: Grab for any of the next 10 tiles, Rapid On-Demand for the cheapest trip within a district, or a taxi to anywhere in Penang.
 明德正校|SJK(C) Beng Teik|SJK(C) Beng Teik
 合您广场|Gurney Plaza|Gurney Plaza
 皇后湾广场|Queensbay Mall|Queensbay Mall
