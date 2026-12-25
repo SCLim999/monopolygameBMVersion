@@ -1,0 +1,785 @@
+'use strict';
+// ===== 三语文字。每行：中文|Bahasa Melayu|English。{0} {1} 是会变的数字或名字 =====
+const WORDS=`
+槟威大亨|Taikun Pulau Pinang|Penang Tycoon
+从槟岛一路买到威省|Dari pulau ke Seberang Perai|From the island to the mainland
+点人物切换：真人、电脑、不上场。最多 4 位，真人可以轮流用同一台手机。|Ketik watak untuk tukar: pemain, AI atau rehat. Maksimum 4. Pemain boleh berkongsi satu telefon.|Tap a character to switch: player, AI or sitting out. Up to 4. Players can share one phone.
+真人|Pemain|Player
+电脑|AI|AI
+休息|Rehat|Out
+长度|Tempoh|Length
+4 个月|4 bulan|4 months
+8 个月|8 bulan|8 months
+12 个月|12 bulan|12 months
+打到破产|Sampai muflis|Last standing
+本钱|Modal|Cash
+RM1 万|RM10,000|RM10,000
+RM2 万|RM20,000|RM20,000
+RM4 万|RM40,000|RM40,000
+景点图鉴|Album tempat|Places album
+继续上局|Sambung|Resume
+开始游戏|Mula main|Start game
+正在铺路、种树、起楼…|Sedang membina Pulau Pinang…|Building Penang…
+槟城和威省的 3D 棋盘|Papan permainan 3D Pulau Pinang dan Seberang Perai|3D board of Penang Island and Seberang Perai
+看全图|Lihat seluruh peta|Show whole map
+拉近|Zum masuk|Zoom in
+拉远|Zum keluar|Zoom out
+速度|Kelajuan|Speed
+卡片|Kad|Cards
+股市|Saham|Stocks
+资产|Aset|Assets
+菜单|Menu|Menu
+掷骰子|Baling|Roll
+破产|Muflis|Bankrupt
+，剩 {0} 回合|, {0} pusingan lagi|, {0} rounds left
+第 {0} 年 {1} 月 {2} 日{3}|Tahun {0}, {2}/{1}{3}|Year {0}, {2}/{1}{3}
+乌龟：走 1 步|Kura-kura: 1 langkah|Turtle: 1 step
+{0}，{1} 粒|{0}, {1} dadu|{0}, {1} dice
+{0} 粒骰子|{0} dadu|{0} dice
+关闭|Tutup|Close
+，{0}区|, daerah {0}|, {0} district
+{0}区|Daerah {0}|{0} district
+，交通与景点企业|, perniagaan pengangkutan & tarikan|, transport & landmark business
+交通与景点企业|Perniagaan pengangkutan & tarikan|Transport & landmark business
+地主：{0}{1}，过路费|Pemilik: {0}{1}, sewa|Owner: {0}{1}, rent
+还没有地主，售价|Belum dimiliki, harga|Unowned, price
+经过领 RM2,000 薪水，还能选一块自己的地付费加盖。|Lalu di sini untuk gaji RM2,000, dan bayar untuk menaik taraf satu tanah anda.|Pass here for RM2,000 salary, and pay to upgrade one of your lots.
+发生影响全体的大新闻。|Berita besar yang memberi kesan kepada semua.|Big news that affects everyone.
+用点券买卡片和交通工具。|Beli kad dan kenderaan dengan mata.|Buy cards and vehicles with points.
+经过或停留都能存取现金，每月有 3% 利息。|Simpan atau keluarkan tunai semasa lalu atau berhenti. Faedah 3% sebulan.|Deposit or withdraw when you pass or stop. 3% interest a month.
+受伤的人在这里休息。|Pemain yang cedera berehat di sini.|Injured players rest here.
+被扣留的人在这里喝茶。|Pemain yang ditahan duduk di sini.|Detained players wait here.
+上香，可能请到好神明，也能送走坏神明。|Berdoa untuk dapat dewa baik atau halau dewa malang.|Pray to gain a good spirit or drive off a bad one.
+拿到点券。|Dapat mata.|Collect points.
+缴过桥费 RM200。|Bayar tol RM200.|Pay a RM200 toll.
+转夜市转盘。|Putar roda pasar malam.|Spin the night market wheel.
+接榴梿换点券和现金。|Tangkap durian untuk mata dan tunai.|Catch durians for points and cash.
+买一张幸运号码，月底开奖。|Pilih nombor bertuah, cabutan hujung bulan.|Pick a lucky number, drawn at month end.
+上一堂课，答对问题得 50 点券和一张卡片。|Hadiri kelas. Jawab betul untuk 50 mata dan satu kad.|Take a class. Answer correctly for 50 points and a card.
+推荐：{0}|Cadangan: {0}|Tip: {0}
+盖到{0}的景点章，得 15 点券。|Dapat cap {0}, 15 mata.|Stamped {0}, 15 points.
+。集满{0}，再得 60 点券！|. Set {0} lengkap, 60 mata lagi!|. {0} set complete, 60 more points!
+到此一游|Dah sampai|I was here
+第一次来，得 15 点券。图鉴 {0}/{1}{2}|Kali pertama di sini, dapat 15 mata. Album {0}/{1}{2}|First visit, 15 points. Album {0}/{1}{2}
+以后不自动介绍|Jangan papar lagi|Stop showing these
+继续|Teruskan|Continue
+已盖章|Dicap|Stamped
+槟城景点图鉴|Album tempat Pulau Pinang|Penang places album
+已盖章 {0}/{1}。没去过的也可以先看，点一个地方就带你飞过去。|{0}/{1} dicap. Ketik mana-mana tempat untuk terbang ke sana.|{0}/{1} stamped. Tap any place to fly there.
+回图鉴|Ke album|Back to album
+同一地主有 {0} 家|{0} perniagaan dimiliki|{0} owned by same player
+{0}过路费|Sewa {0}|{0} rent
+每加盖一层|Kos naik taraf|Upgrade cost
+同区每多一块自己的地，过路费加两成半。|Setiap tanah tambahan di daerah sama menaikkan sewa 25%.|Each extra lot you own in the district adds 25% rent.
+，{0}附身 {1} 回合|, {0} bersama anda, {1} pusingan|, {0} with you for {1} rounds
+，第 {0} 名|, tempat ke-{0}|, rank {0}
+企业|Perniagaan|Business
+还没有|Belum ada|None yet
+总资产 {0}|Jumlah aset {0}|Total assets {0}
+总资产{0}|Jumlah aset{0}|Total assets{0}
+现金|Tunai|Cash
+存款|Simpanan|Savings
+股票|Saham|Stocks
+点券|Mata|Points
+交通工具|Kenderaan|Vehicle
+地产 {0} 处|{0} hartanah|{0} properties
+槟城股市|Pasaran saham|Stock market
+可用 {0}，每手 100 股。卖出的钱进存款，月底派息 2%。公司都是虚构的。|Ada {0}. Satu lot 100 saham. Hasil jualan masuk simpanan, dividen 2% sebulan. Semua syarikat rekaan.|{0} available. One lot is 100 shares. Sales go to savings, 2% monthly dividend. All companies are fictional.
+持有 {0} 股|Pegang {0} saham|Holding {0} shares
+买 1 手|Beli 1 lot|Buy 1 lot
+买 5 手|Beli 5 lot|Buy 5 lots
+全部卖出|Jual semua|Sell all
+关掉自动介绍|Tutup info automatik|Turn off place info
+打开自动介绍|Buka info automatik|Turn on place info
+怎么玩|Cara main|How to play
+最近发生的事|Peristiwa terkini|Recent events
+关掉声音|Tutup bunyi|Sound off
+打开声音|Buka bunyi|Sound on
+回到标题|Ke skrin utama|Title screen
+继续玩|Teruskan|Keep playing
+语言|Bahasa|Language
+回到标题？|Kembali ke skrin utama?|Go to the title screen?
+进度已经存在这台设备，可以从标题继续。|Kemajuan disimpan pada peranti ini. Anda boleh sambung kemudian.|Your progress is saved on this device. You can resume later.
+留下|Kekal|Stay
+目标：|Matlamat:|Goal:
+让对手破产，或者时间到时总资产最高。|Muflisi lawan, atau miliki aset tertinggi apabila masa tamat.|Bankrupt your rivals, or have the most assets when time runs out.
+走路：|Bergerak:|Moving:
+掷骰子前进。光大、峇六拜、大山脚有岔路，可以自己选。开局骑摩多，最多掷两粒；换国产车能掷三粒。|Baling dadu untuk bergerak. Pilih laluan di KOMTAR, Bayan Lepas dan Bukit Mertajam. Mula dengan motosikal (2 dadu), kereta boleh 3 dadu.|Roll to move. Choose your route at KOMTAR, Bayan Lepas and Bukit Mertajam. You start with a motorbike (2 dice), a car rolls 3.
+地产：|Hartanah:|Property:
+停在空地可以买，再停一次，或经过光大时，可以付费加盖，最高五层。同区地越多，收得越多。|Beli tanah kosong tempat anda berhenti. Berhenti lagi atau lalu KOMTAR untuk naik taraf, hingga tahap 5. Lebih banyak tanah sedaerah, lebih tinggi sewa.|Buy empty lots you stop on. Stop again, or pass KOMTAR, to upgrade up to level 5. More lots in a district means higher rent.
+点券：|Mata:|Points:
+到卡片行换卡片和车。每回合掷骰前都能用卡片。|Tukar dengan kad dan kenderaan di Kedai Kad. Guna kad sebelum membaling dadu.|Trade for cards and vehicles at the Card Shop. Use cards before you roll.
+神明：|Dewa:|Spirits:
+路上的小神明碰到就会附身，有好有坏。|Dewa kecil di jalan akan mengikut anda. Ada yang baik, ada yang malang.|Little spirits on the road will follow you. Some are lucky, some are not.
+景点：|Tempat:|Places:
+真人第一次停在一个地方，会看到景点介绍并得 15 点券。集满一区再得 60 点券，全部收在图鉴里。|Kali pertama berhenti di sesuatu tempat, anda dapat info dan 15 mata. Lengkapkan satu daerah untuk 60 mata lagi.|Your first stop at a place shows its story and gives 15 points. Complete a district for 60 more.
+看地图：|Peta:|Map:
+单指拖动，双指缩放，点任何一格看资料。|Seret dengan satu jari, zum dengan dua jari, ketik petak untuk maklumat.|Drag with one finger, pinch to zoom, tap any tile for details.
+周转不灵，六折卖掉{0}。|Kurang tunai, jual {0} pada harga 60%.|Short of cash, sold {0} at 60%.
+破产了！{0}|Muflis! {0}|Bankrupt! {0}
+{0}附身|{0} mengikut anda|{0} joins you
+{0}，维持 7 回合。|{0}, selama 7 pusingan.|{0}, for 7 rounds.
+知道了|Faham|Got it
+{0}附身，{1}。|{0} mengikut saya. {1}.|{0} joins me. {1}.
++{0} 点券|+{0} mata|+{0} points
+下一站 {0}|Seterusnya {0}|Next: {0}
+{0}路口，走哪边？|Simpang {0}, ke mana?|{0} junction, which way?
+经过光大，领薪水 RM2,000。|Lalu KOMTAR, terima gaji RM2,000.|Passed KOMTAR, collected RM2,000 salary.
+碰到路障，停下来了。|Terkena sekatan jalan, berhenti.|Hit a roadblock and stopped.
+加盖一块自己的地？|Naik taraf satu tanah anda?|Upgrade one of your lots?
+{0} 变 {1}，{2}|{0} ke {1}, {2}|{0} to {1}, {2}
+{0} 变 {1}|{0} ke {1}|{0} to {1}
+银行|Bank|Bank
+存款每月有 3% 利息，也不怕均富卡；现金不会被查税。|Simpanan dapat faedah 3% sebulan dan selamat daripada Kad Sama Rata. Tunai tidak dicukai.|Savings earn 3% a month and are safe from the Share Card. Cash is never taxed.
+身上现金|Tunai di tangan|Cash in hand
+银行存款|Simpanan bank|Bank savings
+确定|Sahkan|Confirm
+踩到地雷！车没了，人进医院。|Terpijak periuk api! Kenderaan musnah, masuk hospital.|Stepped on a mine! Vehicle gone, off to hospital.
+大伯公保佑，{0}免费归我！|Berkat Tua Pek Kong, {0} jadi milik saya percuma!|Blessed by Tua Pek Kong, {0} is mine for free!
+{0}要 {1}，钱不够。|{0} berharga {1}, tak cukup wang.|{0} costs {1}, not enough money.
+，同区已有 {0} 块|, {0} tanah di daerah ini|, {0} lots in this district
+售价|Harga|Price
+，你有 {0}{1}。|, anda ada {0}{1}.|, you have {0}{1}.
+不买|Tak beli|Don't buy
+买下 {0}|Beli {0}|Buy {0}
+巡视自己的企业，得 20 点券。|Melawat perniagaan sendiri, dapat 20 mata.|Visited my own business, 20 points.
+{0}已经是地标大楼了。|{0} sudah jadi mercu tanda.|{0} is already a landmark tower.
+福神帮忙，免费加盖！|Dewa Tuah bantu, naik taraf percuma!|Lucky Spirit helps, free upgrade!
+加盖{0}|Naik taraf {0}|Upgrade {0}
+现在过路费|Sewa sekarang|Rent now
+加盖后|Selepas naik taraf|After upgrade
+你有|Anda ada|You have
+先不要|Bukan sekarang|Not now
+加盖 {0}|Naik taraf {0}|Upgrade {0}
+塞车|kesesakan jalan|a traffic jam
+{0}还在{1}，不用付过路费！|{0} masih di {1}, tak perlu bayar sewa!|{0} is stuck at {1}, no rent to pay!
+强购{0}？|Beli paksa {0}?|Force-buy {0}?
+付 {0} 给{1}，这里就是你的。|Bayar {0} kepada {1}, dan tempat ini milik anda.|Pay {0} to {1} and this place is yours.
+不用|Tidak|No
+使用强购卡|Guna kad|Use card
+强购{0}，现在是我的了！|{0} dibeli paksa, kini milik saya!|Force-bought {0}, now it's mine!
+用免租卡，省下 {0}！|Guna Kad Bebas Sewa, jimat {0}!|Used a Free Rent Card, saved {0}!
+{0}是{1}的，过路费 {2}。{3}|{0} milik {1}, sewa {2}. {3}|{0} belongs to {1}, rent {2}. {3}
+搭渡轮吹海风|Naik feri, angin laut nyaman|Sea breeze on the ferry
+过大桥看海景|Pemandangan laut dari jambatan|Sea views from the bridge
+捡到点券|Jumpa mata|Found some points
+{0}，得 {1} 点。|{0}, dapat {1} mata.|{0}, {1} points.
+正好停在光大，多领 RM1,000！|Berhenti tepat di KOMTAR, tambahan RM1,000!|Landed right on KOMTAR, RM1,000 extra!
+到银行办事。|Ada urusan di bank.|Banking errands.
+来医院探病，顺便吃碗粥。|Melawat hospital, sempat makan bubur.|Visiting the hospital, had some porridge.
+路过扣留所，快走快走。|Lalu depan lokap, cepat jalan.|Passing the lock-up, keep walking.
+到极乐寺上香，坏神明走了。|Berdoa di Kek Lok Si, dewa malang pergi.|Prayed at Kek Lok Si, the bad spirit left.
+在极乐寺放生池喂乌龟，心情平静，得 30 点券。|Beri kura-kura makan di Kek Lok Si, hati tenang, 30 mata.|Fed the turtles at Kek Lok Si, feeling calm, 30 points.
+好|OK|OK
+槟城快讯：{0}|Berita Pulau Pinang: {0}|Penang news: {0}
+到卡片行买了点好东西。|Beli barang bagus di Kedai Kad.|Bought something nice at the Card Shop.
+最多掷 {0} 粒骰子|Sehingga {0} dadu|Up to {0} dice
+{0} 点|{0} mata|{0} pts
+点券，卡片 {0}/8 张。|mata, {0}/8 kad.|points, {0}/8 cards.
+离开|Keluar|Leave
+ViTrox College 小考|Kuiz ViTrox College|ViTrox College quiz
+答对了！|Betul!|Correct!
+差一点|Hampir betul|Not quite
+得 50 点券和一张卡片。|Dapat 50 mata dan satu kad.|You get 50 points and a card.
+认真上课也有 10 点券。|10 mata kerana hadir ke kelas.|10 points for attending class.
+答案是：|Jawapan:|Answer:
+在 ViTrox College 学到新技能！|Belajar kemahiran baharu di ViTrox College!|Learned a new skill at ViTrox College!
+下次再来 ViTrox College 上课。|Akan datang lagi ke ViTrox College.|I'll be back at ViTrox College.
+幸运号码|Nombor bertuah|Lucky number
+奖池|Hadiah terkumpul|Jackpot
+，月底开奖。一张 RM200。|, cabutan hujung bulan. RM200 setiap nombor.|, drawn at month end. RM200 each.
+选了幸运号码 {0}。|Pilih nombor bertuah {0}.|Picked lucky number {0}.
+20 点|20 mata|20 pts
+60 点|60 mata|60 pts
+再来过|Cuba lagi|Try again
+神明|Dewa|Spirit
+夜市转盘|Roda pasar malam|Night market wheel
+老板说，每个人都有奖。|Kata tauke, semua orang boleh menang.|The boss says everyone gets a spin.
+转！|Putar!|Spin!
+夜市转盘转到：{0}。|Roda berhenti di: {0}.|The wheel landed on: {0}.
+接榴梿|Tangkap durian|Durian catch
+左右拖动篮子，15 秒内接越多越好。金榴梿 30 分，椰子扣 15 分。|Seret bakul ke kiri dan kanan. Tangkap sebanyak mungkin dalam 15 saat. Durian emas 30, kelapa tolak 15.|Drag the basket left and right. Catch as many as you can in 15 seconds. Golden durian 30, coconut minus 15.
+开始|Mula|Start
+{0} 分|{0}|{0}
+{0} 秒|{0}s|{0}s
+接榴梿 {0} 分，得 {1} 点券和 {2}。|Markah durian {0}, dapat {1} mata dan {2}.|Durian score {0}, got {1} points and {2}.
+选一个对手|Pilih lawan|Choose a rival
+取消|Batal|Cancel
+要走几步？|Berapa langkah?|How many steps?
+{0}放在哪里？|Letak {0} di mana?|Where to place the {0}?
+没有可以加盖的地。|Tiada tanah untuk dinaik taraf.|No lot to upgrade.
+加盖哪一块？|Naik taraf yang mana?|Upgrade which lot?
+对手还没有盖房子。|Lawan belum ada bangunan.|Rivals have no buildings yet.
+拆哪一块？|Robohkan yang mana?|Demolish which one?
+大塞车，动不了啦！|Jalan sesak, tak boleh bergerak!|Traffic jam, can't move!
+怎么突然走得像乌龟？|Kenapa tiba-tiba lambat macam kura-kura?|Why am I suddenly slow as a turtle?
+均富！每人现金变成 {0}。|Sama rata! Tunai semua orang jadi {0}.|Share it out! Everyone now has {0} cash.
+被查税，缴了 {0}。|Kena audit cukai, bayar {0}.|Audited, paid {0} tax.
+对手都没有卡片。|Lawan tiada kad.|Rivals have no cards.
+从{0}那里拿到{1}。|Dapat {1} daripada {0}.|Took a {1} from {0}.
+身上没有神明。|Tiada dewa bersama anda.|No spirit is with you.
+你持有 {0} 股|Anda pegang {0} saham|You hold {0} shares
+{0}用在哪只股？|Guna {0} pada saham mana?|Use the {0} on which stock?
+大涨| naik| up
+大跌| turun| down
+{0}{1} 25%！|{0}{1} 25%!|{0}{1} 25%!
+走到对手地上时会问你要不要用。|Anda akan ditanya apabila berhenti di tanah lawan.|You'll be asked when you land on a rival's lot.
+付过路费时会自动使用。|Diguna automatik semasa bayar sewa.|Used automatically when you pay rent.
+使用|Guna|Use
+还没有卡片|Belum ada kad|No cards yet
+我的卡片|Kad saya|My cards
+点券 {0}，到卡片行可以买。|{0} mata. Beli kad di Kedai Kad.|{0} points. Buy cards at the Card Shop.
+你有|Anda ada|You have
+使用{0}！|Guna {0}!|Using {0}!
+轮到{0}|Giliran {0}|{0}'s turn
+把手机交给这位玩家。|Serahkan telefon kepada pemain ini.|Pass the phone to this player.
+准备好了|Sedia|Ready
+还在医院休息。|Masih berehat di hospital.|Still resting in hospital.
+塞在路上，动不了。|Tersangkut dalam kesesakan.|Stuck in traffic.
+还在扣留所喝茶。|Masih di lokap.|Still in the lock-up.
+走 {0} 步|{0} langkah|{0} steps
+月初结算：存款利息 3%，股票派息 2%。|Awal bulan: faedah simpanan 3%, dividen saham 2%.|New month: 3% interest on savings, 2% stock dividend.
+{0}独得 {1}！|{0} menang {1}!|{0} wins {1}!
+没人中，奖池累积。|tiada pemenang, hadiah terkumpul.|no winner, the jackpot grows.
+幸运号码开出 {0}，{1}|Nombor bertuah {0}, {1}|Lucky number is {0}, {1}
+地价跟着上涨。|Harga tanah naik.|Land prices rise.
+{0}成为槟威大亨！|{0} ialah Taikun Pulau Pinang!|{0} is the Penang Tycoon!
+再玩一局|Main lagi|Play again
+欢迎来到槟城！大家从光大出发。|Selamat datang ke Pulau Pinang! Kita mula dari KOMTAR.|Welcome to Penang! Everyone starts at KOMTAR.
+乔治市|George Town|George Town
+北海滩|Pantai Utara|North Coast
+山区|Kawasan Bukit|Hills
+东南岛|Tenggara Pulau|Southeast Island
+威南|SP Selatan|South Mainland
+威中|SP Tengah|Central Mainland
+威北|SP Utara|North Mainland
+过海|Selat|The Strait
+吉打|KEDAH|KEDAH
+霹雳|PERAK|PERAK
+居林|Kulim|Kulim
+槟威海峡|Selat Pulau Pinang|Penang Strait
+空地|Tanah kosong|Empty lot
+小贩档|Gerai|Hawker stall
+老店屋|Rumah kedai|Shophouse
+娘惹大宅|Rumah agam Nyonya|Nyonya mansion
+高层公寓|Pangsapuri|Apartment
+地标大楼|Menara|Landmark tower
+步行|Jalan kaki|On foot
+摩多|Motosikal|Motorbike
+国产车|Kereta nasional|Local car
+财神|Dewa Rezeki|God of Wealth
+每回合得 RM300，过路费减半|RM300 setiap pusingan, sewa separuh harga|RM300 every round, half rent
+大伯公|Tua Pek Kong|Tua Pek Kong
+踩到无主空地，免费送给你|Tanah tanpa pemilik jadi milik anda percuma|Unowned lots you land on are free
+福神|Dewa Tuah|Lucky Spirit
+踩到自己的地，免费加盖|Naik taraf percuma di tanah sendiri|Free upgrades on your own lots
+衰神|Dewa Malang|Unlucky Spirit
+过路费加倍|Sewa dua kali ganda|Double rent
+穷神|Dewa Miskin|Poverty Spirit
+每回合掉 RM250|Hilang RM250 setiap pusingan|Lose RM250 every round
+遥控骰子|Dadu Kawalan|Remote Dice
+自己决定走 1 到 6 步|Pilih sendiri 1 hingga 6 langkah|Choose 1 to 6 steps
+路障|Sekatan Jalan|Roadblock
+放在前方，经过的人都要停下|Letak di hadapan, sesiapa yang lalu mesti berhenti|Place it ahead, anyone passing must stop
+地雷|Periuk Api|Mine
+停在上面的人送医院 3 回合|Sesiapa yang berhenti di atasnya masuk hospital 3 pusingan|Whoever stops on it goes to hospital for 3 rounds
+加盖卡|Kad Bina|Build Card
+自己一块地加盖一层|Naik taraf satu tanah anda|Upgrade one of your lots
+拆屋卡|Kad Roboh|Wrecking Card
+对手一块地拆掉两层|Turunkan bangunan lawan dua tahap|Knock two levels off a rival's lot
+强购卡|Kad Beli Paksa|Takeover Card
+站在对手地上时，照价买下|Beli tanah lawan yang anda pijak|Buy the rival lot you are standing on
+塞车卡|Kad Jalan Sesak|Traffic Card
+让对手在桥头塞车 2 回合|Lawan tersangkut 2 pusingan|A rival is stuck for 2 rounds
+乌龟卡|Kad Kura-kura|Turtle Card
+对手 3 回合内每次只走 1 步|Lawan hanya 1 langkah selama 3 pusingan|A rival moves 1 step for 3 rounds
+免租卡|Kad Bebas Sewa|Free Rent Card
+过路费超过 RM500 时自动抵销|Batalkan sewa melebihi RM500 secara automatik|Cancels rent above RM500 automatically
+均富卡|Kad Sama Rata|Share Card
+所有人的现金平均分|Tunai semua orang dibahagi sama rata|Everyone's cash is split evenly
+查税卡|Kad Cukai|Tax Card
+对手存款上缴两成|Lawan bayar 20% simpanan|A rival pays 20% of savings
+妙手卡|Kad Curi|Sneaky Card
+抽走对手一张卡片|Ambil satu kad lawan|Take a card from a rival
+请神卡|Kad Jemput Dewa|Summon Card
+请一位好神明附身 7 回合|Jemput dewa baik selama 7 pusingan|A good spirit joins you for 7 rounds
+送神卡|Kad Hantar Dewa|Send-off Card
+把身上的神明送给对手|Hantar dewa anda kepada lawan|Send your spirit to a rival
+利好卡|Kad Berita Baik|Good News Card
+一只股票大涨|Satu saham melonjak|One stock jumps
+利空卡|Kad Berita Buruk|Bad News Card
+一只股票大跌|Satu saham jatuh|One stock falls
+槟岛芯片|Cip Pulau|Island Chips
+海峡渡轮|Feri Selat|Strait Ferries
+豆蔻食品|Makanan Pala|Nutmeg Foods
+白咖啡控股|Kopi Putih Holdings|White Coffee Holdings
+榴梿国际|Durian Antarabangsa|Durian International
+大桥建设|Binaan Jambatan|Bridge Builders
+北海港务|Pelabuhan Butterworth|Butterworth Ports
+升旗山旅游|Pelancongan Bukit Bendera|Penang Hill Tours
+新年新气象，全岛放烟花，每人得 20 点券。|Tahun baharu, bunga api di seluruh pulau. Semua dapat 20 mata.|New Year fireworks across the island. Everyone gets 20 points.
+农历新年！长辈派红包，每人 RM888。|Tahun Baru Cina! Semua dapat ang pau RM888.|Chinese New Year! Everyone gets a RM888 ang pow.
+开斋节 Open House，每人获得一张卡片。|Rumah terbuka Hari Raya Aidilfitri. Semua dapat satu kad.|Hari Raya Aidilfitri open house. Everyone gets a card.
+清明时节，房地产交投旺，地价上涨。|Musim Qing Ming, pasaran hartanah rancak.|Qing Ming season, the property market is busy.
+卫塞节花车游行，身上的坏神明都走了。|Perarakan Hari Wesak, semua dewa malang pergi.|Wesak Day procession, all bad spirits leave.
+榴梿季开跑，榴梿国际大涨。|Musim durian bermula, Durian Antarabangsa melonjak.|Durian season begins, Durian International jumps.
+乔治市艺术节，乔治市地主每块地得 RM400。|Festival George Town. Pemilik tanah George Town dapat RM400 setiap lot.|George Town Festival. George Town owners get RM400 per lot.
+中元盂兰胜会，坏神明满街走。|Pesta Hantu Lapar, dewa malang merata-rata.|Hungry Ghost Festival, bad spirits roam the streets.
+中秋提灯会，每人得 30 点券。|Pesta Tanglung, semua dapat 30 mata.|Mid-Autumn lanterns, everyone gets 30 points.
+屠妖节万家灯火，每人 RM500。|Deepavali yang bercahaya, semua dapat RM500.|Deepavali lights, everyone gets RM500.
+年中大塞车，全体下一步只走 1 格。|Kesesakan teruk, semua hanya 1 langkah pada giliran seterusnya.|Massive jam, everyone moves only 1 step next turn.
+圣诞年终大促，点券加倍送，每人 40 点。|Jualan Krismas, semua dapat 40 mata.|Christmas sale, everyone gets 40 points.
+在汕头街帮游客带路，获得小费。|Tunjuk jalan kepada pelancong di Lebuh Kimberley, dapat tip.|Guided tourists on Kimberley Street and got a tip.
+你画的壁画被游客疯传，收到打赏。|Mural anda tular, ramai memberi sumbangan.|Your mural went viral and donations came in.
+关仔角放风筝比赛冠军！|Juara pertandingan layang-layang di Padang Kota Lama!|Kite contest champion at the Esplanade!
+榴梿大丰收，猫山王全部卖完。|Durian lebat, Musang King habis dijual.|Bumper durian harvest, Musang King sold out.
+搭错巴士，直接到了浮罗山背。|Tersalah naik bas, terus sampai Balik Pulau.|Wrong bus, straight to Balik Pulau.
+朋友顺路载你回光大。|Kawan tumpangkan anda balik ke KOMTAR.|A friend gives you a lift back to KOMTAR.
+抽中一辆二手摩多！|Menang motosikal terpakai!|Won a second-hand motorbike!
+排队买煎蕊，捡到一叠点券。|Beratur beli cendol, terjumpa mata.|Found points while queueing for cendol.
+升旗山看日出，心情大好，福神跟着你下山。|Tengok matahari terbit di Bukit Bendera, Dewa Tuah ikut turun.|Sunrise on Penang Hill, and the Lucky Spirit follows you down.
+老街坊送你一张卡片。|Jiran lama beri anda satu kad.|An old neighbour gives you a card.
+市政厅修路，顺便帮你加盖一层。|Majlis bandaraya baiki jalan dan naik taraf bangunan anda.|The council fixes the road and upgrades your building too.
+亚依淡路边摊推荐码奖励。|Ganjaran kod gerai di Air Itam.|Referral reward from an Air Itam stall.
+罚单！停在双黄线上。|Saman! Letak kereta di garisan kuning berkembar.|Fined! Parked on double yellow lines.
+大桥塞车，迟到被扣钱。|Jambatan sesak, lambat dan dipotong gaji.|Bridge jam, late and docked pay.
+吃太多亚参叻沙，肚子痛，进医院。|Terlalu banyak asam laksa, sakit perut, masuk hospital.|Too much asam laksa, stomach ache, off to hospital.
+误闯封路区，进扣留所喝茶。|Tersesat ke kawasan ditutup, masuk lokap.|Wandered into a closed road, taken to the lock-up.
+水灾！清理店面要花钱。|Banjir! Kena bayar kos membersihkan kedai.|Flood! Cleaning the shop costs money.
+猴子抢走你的钱包。|Monyet rampas dompet anda.|A monkey grabbed your wallet.
+榴梿砸中车顶，车报销了。|Durian jatuh atas kenderaan, rosak teruk.|A durian hit your vehicle. It's a write-off.
+白蚁入侵，一间房子降了一层。|Anai-anai menyerang, satu bangunan turun satu tahap.|Termites! One building drops a level.
+衰神在路口等你。|Dewa Malang menunggu di simpang.|The Unlucky Spirit is waiting at the corner.
+穷神借你家住几天。|Dewa Miskin menumpang di rumah anda.|The Poverty Spirit moves in for a few days.
+屋顶漏水，按地产数量付维修费。|Bumbung bocor, bayar baik pulih ikut jumlah hartanah.|Leaky roofs, pay repairs for each property.
+旧存折找回来了。|Jumpa semula buku bank lama.|Found your old bank book.
+乔治市入遗周年庆，全体地主得奖金。|Ulang tahun Warisan Dunia George Town, semua pemilik dapat bonus.|George Town heritage anniversary, all owners get a bonus.
+国际芯片大厂到峇都交湾设厂，科技股大涨。|Syarikat cip antarabangsa buka kilang di Batu Kawan, saham teknologi naik.|A global chipmaker opens in Batu Kawan, tech stocks jump.
+大桥维修，建筑股受惠。|Jambatan dibaiki, saham pembinaan naik.|Bridge repairs lift construction stocks.
+榴梿出口破纪录！|Eksport durian pecah rekod!|Durian exports hit a record!
+榴梿滞销，满山没人捡。|Durian berlebihan, tiada orang kutip.|Durian glut, nobody is picking them up.
+渡轮停航检修。|Feri berhenti untuk penyelenggaraan.|Ferries stop for maintenance.
+旅游旺季，升旗山大排长龙。|Musim cuti, barisan panjang di Bukit Bendera.|Peak season, long queues at Penang Hill.
+股市恐慌，全线下跌。|Pasaran panik, semua saham jatuh.|Market panic, everything falls.
+外资涌入，全线上涨。|Dana asing masuk, semua saham naik.|Foreign funds pour in, everything rises.
+派糖！政府发每人 RM500。|Bantuan kerajaan, RM500 setiap orang.|Government handout, RM500 each.
+门牌税调整，每人缴存款 5%。|Cukai pintu diubah, semua bayar 5% simpanan.|Assessment tax change, everyone pays 5% of savings.
+首富乐捐日：最有钱的人捐 RM1000 给最穷的人。|Hari derma: pemain terkaya beri RM1000 kepada yang termiskin.|Charity day: the richest player gives RM1000 to the poorest.
+往北海滩|Ke pantai utara|To the north coast
+往亚依淡、升旗山|Ke Air Itam dan Bukit Bendera|To Air Itam and Penang Hill
+走二桥，游威南|Jambatan Kedua, ke SP Selatan|Second Bridge, to the south mainland
+走一桥，直达北赖|Jambatan Pertama, terus ke Perai|First Bridge, straight to Perai
+往北赖|Ke Perai|To Perai
+往威北|Ke SP Utara|To the north mainland
+头家文|Tauke Boon|Towkay Boon
+咖啡店老板|Pemilik kopitiam|Kopitiam owner
+好地点，开分店！|Lokasi bagus, buka cawangan!|Great spot, let's open a branch!
+哎哟，一杯咖啡才两块八…|Aiyo, kopi secawan baru RM2.80…|Aiyo, a coffee is only RM2.80…
+生意兴隆啦！|Bisnes maju!|Business is booming!
+歹势，今天收档。|Maaf, hari ini tutup kedai.|Sorry, closing up for the day.
+娘惹珍|Nyonya Jen|Nyonya Jen
+娘惹糕点师|Pembuat kuih Nyonya|Nyonya kuih maker
+这里卖九层糕最合适。|Sesuai jual kuih lapis di sini.|Perfect place to sell kuih lapis.
+贵到我珠鞋都要当掉。|Mahalnya, kena gadai kasut manik.|So pricey, I'd have to pawn my beaded shoes.
+甜到心里去！|Manis sampai ke hati!|Sweet all the way through!
+唉，糕都蒸焦了。|Alahai, kuih hangus.|Oh dear, burnt the kuih.
+阿兹兰|Azlan|Azlan
+渡轮船长|Kapten feri|Ferry captain
+Jom！靠岸插旗！|Jom! Berlabuh dan pacak bendera!|Jom! Dock and plant the flag!
+Aduh，风浪有点大。|Aduh, ombak besar.|Aduh, rough seas.
+一帆风顺！|Belayar lancar!|Smooth sailing!
+Alamak，搁浅了。|Alamak, terkandas.|Alamak, run aground.
+普莉雅|Priya|Priya
+芯片工程师|Jurutera cip|Chip engineer
+数据说可以买。|Data kata boleh beli.|The data says buy.
+这个 bug 很贵。|Mahal betul pepijat ini.|That's an expensive bug.
+良率百分百！|Hasil 100%!|100% yield!
+需要重新启动…|Perlu mula semula…|Need a reboot…
+榴小弟|Adik Durian|Durian Kid
+山背果园少年|Budak dusun Balik Pulau|Balik Pulau orchard kid
+种一棵先！|Tanam sepokok dulu!|Plant a tree first!
+三粒猫山王没了！|Hilang tiga biji Musang King!|There go three Musang Kings!
+树上熟的最香！|Masak di pokok paling wangi!|Tree-ripened smells best!
+被榴梿砸到头。|Kena durian atas kepala.|Hit on the head by a durian.
+凯凯|Kai Kai|Kai Kai
+街头壁画家|Pelukis mural|Street muralist
+这面墙归我画。|Dinding ini saya lukis.|This wall is mine to paint.
+颜料钱没了啦。|Habis duit cat.|There goes the paint money.
+灵感和钱都来了！|Ilham dan wang datang!|Ideas and money, both here!
+画布破洞了…|Kanvas koyak…|The canvas ripped…
+光大|KOMTAR|KOMTAR
+槟岛码头|Pengkalan Weld|Weld Quay
+姓周桥|Jeti Chew|Chew Jetty
+打铜仔街|Lebuh Armenian|Armenian Street
+汕头街|Lebuh Kimberley|Kimberley Street
+关仔角|Padang Kota Lama|Esplanade
+新关仔角|Persiaran Gurney|Gurney Drive
+极乐寺|Kek Lok Si|Kek Lok Si
+升旗山|Bukit Bendera|Penang Hill
+国家公园|Taman Negara|National Park
+夜市|Pasar Malam|Night Market
+榴梿园|Dusun Durian|Durian Orchard
+槟城机场|Lapangan Terbang|Penang Airport
+机会|Peluang|Chance
+命运|Nasib|Fate
+新闻|Berita|News
+卡片行|Kedai Kad|Card Shop
+医院|Hospital|Hospital
+扣留所|Lokap|Lock-up
+一桥|Jambatan Pertama|First Bridge
+二桥|Jambatan Kedua|Second Bridge
+一桥收费站|Tol Jambatan Pertama|First Bridge Toll
+二桥收费站|Tol Jambatan Kedua|Second Bridge Toll
+渡轮|Feri|Ferry
+北海中环|Penang Sentral|Penang Sentral
+稻田乐园|Sawah Padi|Rice Fields
+机器视觉系统用什么来「看」产品？|Apakah yang digunakan sistem penglihatan mesin untuk "melihat" produk?|What does a machine vision system use to "see" products?
+相机和影像算法|Kamera dan algoritma imej|Cameras and image algorithms
+麦克风和喇叭|Mikrofon dan pembesar suara|Microphones and speakers
+温度计|Termometer|A thermometer
+指南针|Kompas|A compass
+相机拍下影像，再由算法判断有没有瑕疵。|Kamera menangkap imej, kemudian algoritma mengesan kecacatan.|Cameras capture images, then algorithms look for defects.
+电脑最底层用哪两个数字表示资料？|Dua digit apakah yang mewakili data pada tahap paling asas komputer?|Which two digits represent data at a computer's lowest level?
+0 和 1|0 dan 1|0 and 1
+1 和 2|1 dan 2|1 and 2
+5 和 10|5 dan 10|5 and 10
+2 和 8|2 dan 8|2 and 8
+这叫二进制，每一个 0 或 1 是一个位元（bit）。|Ini sistem perduaan. Setiap 0 atau 1 ialah satu bit.|This is binary. Each 0 or 1 is one bit.
+一个字节（byte）通常有几个位元？|Berapa bit dalam satu bait (byte)?|How many bits are usually in one byte?
+8 个|8|8
+4 个|4|4
+10 个|10|10
+100 个|100|100
+8 个位元可以表示 256 种不同的值。|8 bit boleh mewakili 256 nilai berbeza.|8 bits can represent 256 different values.
+想让程式重复做同一件事，应该用什么？|Apakah yang digunakan untuk mengulang arahan dalam atur cara?|What do you use to make a program repeat something?
+循环 loop|Gelung (loop)|A loop
+注释 comment|Komen (comment)|A comment
+常数 constant|Pemalar (constant)|A constant
+标题 title|Tajuk (title)|A title
+for 和 while 都是常见的循环写法。|for dan while ialah gelung yang biasa digunakan.|for and while are common kinds of loop.
+C++ 里，哪个符号用来判断两个值是否相等？|Dalam C++, simbol manakah menguji sama ada dua nilai adalah sama?|In C++, which symbol tests whether two values are equal?
+一个等号是赋值，两个等号才是比较。|Satu tanda = ialah umpukan, dua == ialah perbandingan.|One = assigns a value, two == compares.
+数据库里，用来唯一识别每一笔记录的栏位叫什么？|Apakah medan yang mengenal pasti setiap rekod secara unik dalam pangkalan data?|In a database, which field uniquely identifies each record?
+主键 primary key|Kunci primer (primary key)|Primary key
+备注|Catatan|Remarks
+标题|Tajuk|Title
+颜色|Warna|Colour
+例如学生证号码，每个人都不一样。|Contohnya nombor matrik pelajar, setiap orang berbeza.|For example a student ID, different for everyone.
+AOI 是电子厂常见的检测技术，中间的 O 代表什么？|AOI ialah teknologi pemeriksaan elektronik. Apakah maksud O?|AOI is a common inspection technology in electronics. What does the O stand for?
+Optical 光学|Optical (optik)|Optical
+Orange 橙色|Orange (oren)|Orange
+Online 在线|Online (dalam talian)|Online
+Open 开放|Open (terbuka)|Open
+AOI 是 Automated Optical Inspection，自动光学检测。|AOI ialah Automated Optical Inspection, pemeriksaan optik automatik.|AOI is Automated Optical Inspection.
+WBL 工作本位学习的重点是什么？|Apakah tumpuan utama WBL?|What is the focus of WBL?
+在真实工作环境中学习|Belajar dalam persekitaran kerja sebenar|Learning in a real workplace
+只背课本|Menghafal buku teks sahaja|Only memorising textbooks
+只看影片|Menonton video sahaja|Only watching videos
+不用考核|Tiada penilaian|Having no assessment
+WBL 是 Work-Based Learning，把课堂和职场连在一起。|WBL ialah Work-Based Learning, menghubungkan kelas dengan tempat kerja.|WBL is Work-Based Learning, linking class and workplace.
+网页的内容结构主要用什么写？|Apakah yang digunakan untuk menulis struktur kandungan laman web?|What is used to write the structure of a web page?
+HTML 管结构，CSS 管外观，JavaScript 管互动。|HTML untuk struktur, CSS untuk rupa, JavaScript untuk interaksi.|HTML handles structure, CSS the look, JavaScript the interaction.
+二桥连接峇都交湾和岛上的哪里？|Jambatan Kedua menghubungkan Batu Kawan dengan tempat manakah di pulau?|The Second Bridge links Batu Kawan to which place on the island?
+二桥 2014 年通车，全长 24 公里。|Jambatan Kedua dibuka pada 2014, panjangnya 24 km.|The Second Bridge opened in 2014 and is 24 km long.
+找出并修正程式里的错误，叫做什么？|Apakah nama proses mencari dan membaiki ralat dalam atur cara?|What is finding and fixing errors in a program called?
+除错 debug|Nyahpepijat (debug)|Debugging
+下载 download|Muat turun (download)|Downloading
+登出 logout|Log keluar (logout)|Logging out
+备份 backup|Sandaran (backup)|Backing up
+每个程式员每天都在做这件事。|Setiap pengatur cara melakukannya setiap hari.|Every programmer does it daily.
+乔治市哪一年列入世界文化遗产？|Bilakah George Town disenaraikan sebagai Tapak Warisan Dunia?|When did George Town become a World Heritage Site?
+2008 年|2008|2008
+1957 年|1957|1957
+1985 年|1985|1985
+2020 年|2020|2020
+同一年入选的还有马六甲。|Melaka disenaraikan pada tahun yang sama.|Melaka was listed in the same year.
+听错消息投资失败，亏了一笔。|Tersalah dengar khabar angin, pelaburan rugi.|Bad tip, your investment lost money.
+在夜市买到假名牌，钱白花了。|Terbeli barang tiruan di pasar malam.|Bought a fake at the night market.
+帮朋友做担保，被拖累了。|Jadi penjamin kawan, akhirnya anda yang bayar.|Stood guarantor for a friend and had to pay.
+抄近路转错弯，摩多陷进水沟。|Ambil jalan pintas, kenderaan masuk longkang.|Took a shortcut and drove into a drain.
+赶工加盖出问题，拆掉一层。|Kerja tergesa-gesa bermasalah, satu tahap dirobohkan.|A rushed build went wrong. One level comes down.
+爬山贪快扭伤脚，进医院。|Mendaki terlalu laju, kaki terseliuh, masuk hospital.|Rushed up the hill and sprained an ankle. Off to hospital.
+失散多年的叔公留给你一笔钱。|Datuk saudara yang lama terpisah meninggalkan wang kepada anda.|A long-lost granduncle left you some money.
+大伯公托梦，醒来就附身了。|Bermimpi Tua Pek Kong, bangun-bangun dia mengikut anda.|Tua Pek Kong came to you in a dream, and stayed.
+财神半夜敲门。|Dewa Rezeki mengetuk pintu tengah malam.|The God of Wealth knocks at midnight.
+后院的榴梿树突然结果。|Pokok durian di belakang rumah tiba-tiba berbuah.|The durian tree out back suddenly bears fruit.
+老房子被选为文化遗产，免费翻新。|Rumah lama dipilih sebagai warisan, dibaik pulih percuma.|Your old house is listed as heritage and restored for free.
+算命师说你有贵人，果然收到卡片。|Tukang tilik kata ada orang akan membantu, betul dapat kad.|The fortune teller promised a helper, and a card arrived.
+大雨过后，水沟边捡到一叠点券。|Selepas hujan lebat, terjumpa mata di tepi longkang.|After the rain, you find points by the drain.
+大凶|Sangat malang|Very unlucky
+凶|Malang|Unlucky
+小衰|Kurang bertuah|A bit unlucky
+平平|Biasa|Neutral
+小吉|Agak bertuah|A bit lucky
+吉|Bertuah|Lucky
+大吉|Sangat bertuah|Very lucky
+运气|Tuah|Luck
+运气：{0}|Tuah: {0}|Luck: {0}
+好运|Nasib baik|Good luck
+坏运|Nasib buruk|Bad luck
+运气 +{0}|Tuah +{0}|Luck +{0}
+运气 {0}|Tuah {0}|Luck {0}
+运气：|Tuah:|Luck:
+机会和命运都有好有坏，机会好事较多，命运比较难料。运气越高，越容易抽到好事。上香、好神明、答对小考会加运气，坏神明和地雷会减。倒霉过后运气会回升，每月也会慢慢回到平平。|Peluang dan Nasib ada yang baik dan buruk. Peluang lebih kerap baik, Nasib sukar diduga. Tuah tinggi memudahkan anda dapat yang baik. Berdoa, dewa baik dan jawapan betul menambah tuah, dewa malang dan periuk api mengurangkannya. Tuah pulih selepas malang, dan perlahan-lahan kembali biasa setiap bulan.|Chance and Fate both hold good and bad cards. Chance leans good, Fate is harder to call. Higher luck means better draws. Praying, good spirits and correct quiz answers raise luck, bad spirits and mines lower it. Luck recovers after misfortune and drifts back to neutral each month.
+抽一张机会，好事较多，也有陷阱。|Ambil kad Peluang. Selalunya baik, tetapi ada juga perangkap.|Draw a Chance card. Mostly good, with some traps.
+抽一张命运，好坏难料。|Ambil kad Nasib. Baik atau buruk, sukar diduga.|Draw a Fate card. It could go either way.
+商业|Perniagaan|Shops
+住宅|Kediaman|Homes
+酒店|Hotel|Hotel
+工厂|Kilang|Factory
+公园|Taman|Park
+过路费稳定，没有特别加成。|Sewa stabil, tiada bonus khas.|Steady rent with no special bonus.
+加盖便宜，每月收一点租金。|Murah dinaik taraf, ada sedikit pendapatan bulanan.|Cheap to upgrade, with a small monthly income.
+加盖较贵，过路费最高。|Mahal dinaik taraf, sewa paling tinggi.|Costly to upgrade, highest rent.
+过路费低，每月生产收入高。|Sewa rendah, pendapatan pengeluaran bulanan tinggi.|Low rent, high monthly production income.
+过路费低，但会拉高你在同区其他地段的过路费，每层一成。来玩的人运气会变好。|Sewa rendah, tetapi menaikkan sewa tanah anda yang lain di daerah sama, 10% setiap tahap. Pengunjung mendapat tuah.|Low rent, but it lifts rent on your other lots in the district, 10% per level. Visitors gain luck.
+甘榜屋|Rumah kampung|Kampung house
+排屋|Rumah teres|Terrace houses
+半独立洋房|Rumah berkembar|Semi-detached homes
+公寓|Pangsapuri|Apartments
+豪华公寓|Kondominium mewah|Luxury condo
+民宿|Inap desa|Homestay
+精品旅店|Hotel butik|Boutique hotel
+商务酒店|Hotel bisnes|Business hotel
+度假村|Resort|Resort
+五星酒店|Hotel lima bintang|Five-star hotel
+小工坊|Bengkel kecil|Small workshop
+厂房|Bangunan kilang|Factory hall
+装配厂|Kilang pemasangan|Assembly plant
+自动化工厂|Kilang automatik|Automated plant
+智慧工厂|Kilang pintar|Smart factory
+草坪|Padang rumput|Lawn
+儿童乐园|Taman permainan|Playground
+花园|Taman bunga|Garden
+水上乐园|Taman air|Water park
+主题公园|Taman tema|Theme park
+{0}地段：|Tanah {0}:|{0} lot:
+每月收入|Pendapatan bulanan|Monthly income
+每层每月收入|Pendapatan bulanan setiap tahap|Monthly income per level
+月初收入：住宅租金和工厂生产共 {0}。|Pendapatan awal bulan: kediaman dan kilang {0}.|Monthly income from homes and factories: {0}.
+在自己的公园散步，得 15 点券。|Bersiar-siar di taman sendiri, dapat 15 mata.|A stroll in your own park, 15 points.
+地段用途：|Jenis tanah:|Lot types:
+商业过路费稳定；住宅加盖便宜，每月收租；酒店过路费最高；工厂每月生产赚钱；公园拉高同区其他地段的过路费，来玩的人运气会变好。|Perniagaan memberi sewa stabil. Kediaman murah dinaik taraf dan ada pendapatan bulanan. Hotel mengenakan sewa tertinggi. Kilang menjana pendapatan setiap bulan. Taman menaikkan sewa tanah lain di daerah sama dan memberi tuah kepada pengunjung.|Shops give steady rent. Homes are cheap to upgrade and pay monthly. Hotels charge the highest rent. Factories earn every month. Parks lift rent on your other lots in the district and give visitors luck.
+美食站|Medan Selera|Food Court
+美食图鉴|Album makanan|Food album
+运气升一级|Tuah naik satu tahap|Luck goes up one level
+下次多走 3 步|3 langkah tambahan pusingan depan|3 extra steps next roll
+下次过路费减半|Sewa seterusnya separuh harga|Half off your next rent
+得 25 点券|Dapat 25 mata|Get 25 points
+赶走坏神明，并得 10 点券|Halau dewa malang, dan 10 mata|Drives off a bad spirit, plus 10 points
+亚参叻沙|Asam laksa|Asam laksa
+炒粿条|Char koay teow|Char koay teow
+啰惹|Rojak buah|Fruit rojak
+煎蕊|Cendol|Cendol
+蚝煎|Telur tiram goreng|Oyster omelette
+暹罗叻沙|Laksa Siam|Siam laksa
+豆蔻汁|Jus buah pala|Nutmeg juice
+山背榴梿|Durian Balik Pulau|Balik Pulau durian
+福建虾面|Mi Hokkien udang|Hokkien prawn mee
+亚参鱼|Asam pedas ikan|Asam fish
+沙爹|Satay|Satay
+武吉淡汶螃蟹|Ketam Bukit Tambun|Bukit Tambun crab
+印度煎饼|Roti canai|Roti canai
+咖椰烤面包配咖啡|Roti bakar kaya dan kopi|Kaya toast and coffee
+鸭肉粿条汤|Koay teow th'ng itik|Duck koay teow soup
+咖喱面|Mi kari|Curry mee
+豆沙饼|Tau sar pneah|Tau sar pneah
+椰浆饭|Nasi lemak|Nasi lemak
+嘛嘛炒面|Mi goreng mamak|Mamak mee goreng
+扁担饭|Nasi kandar|Nasi kandar
+娘惹糕|Kuih Nyonya|Nyonya kuih
+甘榜鱼熬汤，加亚参和姜花，酸辣开胃，最后淋一匙虾膏。|Kuah ikan kembung dengan asam dan bunga kantan, masam pedas, ditambah sesudu petis udang.|Mackerel broth with tamarind and torch ginger, sour and spicy, finished with a spoon of prawn paste.
+大火快炒的粿条，有虾、血蚶、豆芽和蛋，讲究的是镬气。|Koay teow digoreng dengan api besar bersama udang, kerang, taugeh dan telur.|Flat noodles fried over fierce heat with prawns, cockles, bean sprouts and egg. It is all about the wok hei.
+青芒果、黄梨、沙葛等水果拌上浓稠虾膏，再撒花生碎。|Mangga muda, nanas dan sengkuang digaul dengan petis udang pekat dan kacang tumbuk.|Green mango, pineapple and jicama tossed in thick prawn paste with crushed peanuts.
+椰奶碎冰配班兰粉条、红豆和椰糖，热天的救星。|Santan dan ais dengan cendol pandan, kacang merah dan gula melaka. Penyelamat pada hari panas.|Coconut milk and ice with pandan jelly, red beans and palm sugar. A lifesaver on hot days.
+鲜蚝加蛋和薯粉浆煎到边缘香脆，蘸辣椒酱吃。|Tiram segar digoreng dengan telur dan bancuhan tepung hingga garing, dicicah sos cili.|Fresh oysters fried with egg and starch batter until crisp at the edges, dipped in chilli sauce.
+浮罗山背的名物，鱼汤里加椰浆和香草，比亚参叻沙更香浓。|Hidangan terkenal Balik Pulau, kuah ikan dengan santan dan herba, lebih lemak daripada asam laksa.|A Balik Pulau favourite. Fish broth with coconut milk and herbs, richer than asam laksa.
+用山背豆蔻果肉做的饮料，酸甜清凉，是槟城才常见的味道。|Minuman daripada isi buah pala Balik Pulau, masam manis dan menyegarkan, memang khas Pulau Pinang.|A drink made from Balik Pulau nutmeg fruit, tangy and cooling, a taste mostly found in Penang.
+树上熟、自然掉落的本地榴梿，苦中带甜。|Durian tempatan yang masak dan gugur sendiri, pahit-pahit manis.|Local durian, ripened on the tree until it drops. Bittersweet.
+槟城人说的福建面是汤面，用虾壳慢熬出红亮汤头。|Di Pulau Pinang, mi Hokkien ialah mi sup dengan kuah merah daripada kulit udang yang direneh lama.|In Penang, Hokkien mee is a soup, its red broth slow-simmered from prawn shells.
+南岸渔村的鲜鱼，用亚参酱汁煮，酸辣下饭。|Ikan segar dari kampung nelayan selatan, dimasak asam pedas, sedap dengan nasi.|Fresh fish from the southern villages cooked in tamarind sauce. Perfect with rice.
+炭火烤的腌肉串，配花生酱、黄瓜和马来粽。|Daging perap dibakar atas arang, dihidang dengan kuah kacang, timun dan ketupat.|Marinated skewers grilled over charcoal, with peanut sauce, cucumber and rice cakes.
+威南海鲜镇的招牌，辣椒、奶油或清蒸都好吃。|Hidangan utama pekan makanan laut di selatan, sedap dimasak cili, mentega atau kukus.|The star of the southern seafood town, good with chilli, butter or simply steamed.
+面团甩薄再煎，外脆内软，撕开蘸咖喱。|Doh ditebar nipis dan digoreng, garing di luar, lembut di dalam, dicicah kari.|Dough flipped thin and griddled, crisp outside and soft inside. Tear and dip in curry.
+炭火烤面包夹咖椰和牛油，再来一杯浓咖啡，老派早餐。|Roti bakar arang dengan kaya dan mentega bersama kopi pekat, sarapan gaya lama.|Charcoal toast with kaya and butter plus strong coffee, an old-school breakfast.
+清甜汤头配滑粿条、鸭肉和鱼丸，大山脚人的早餐。|Sup jernih dengan koay teow licin, daging itik dan bebola ikan, sarapan orang Bukit Mertajam.|Clear sweet broth with silky noodles, duck and fish balls. Breakfast in Bukit Mertajam.
+槟城的咖喱面汤头偏白，辣椒酱另外放，自己调辣度。|Kuah mi kari Pulau Pinang berwarna lebih putih, sambal diletak berasingan supaya boleh dilaras.|Penang curry mee has a pale broth. The chilli paste comes on the side, so you set the heat.
+酥皮包绿豆馅，咸甜都有，是最多人带走的槟城手信。|Biskut rangup berinti kacang hijau, manis atau masin, ole-ole Pulau Pinang yang popular.|Flaky biscuits filled with mung bean, sweet or savoury. A favourite Penang souvenir.
+椰浆煮的香饭，配参巴、江鱼仔、花生和蛋，香蕉叶包着吃。|Nasi santan wangi dengan sambal, ikan bilis, kacang dan telur, dibungkus daun pisang.|Fragrant coconut rice with sambal, anchovies, peanuts and egg, wrapped in banana leaf.
+印度穆斯林摊子的炒面，甜辣带酱香，挤一点酸柑更好吃。|Mi goreng gerai mamak, manis pedas, lebih sedap dengan perahan limau.|Fried noodles from the mamak stall, sweet and spicy, better with a squeeze of lime.
+从前小贩用扁担挑着卖而得名，白饭淋上好几种咖喱汁。|Namanya daripada kayu kandar yang dipikul penjaja dahulu. Nasi disiram pelbagai jenis kuah kari.|Named after the shoulder pole hawkers once used. Rice flooded with several curry gravies.
+椰香糯米和班兰做的彩色糕点，九层糕要一层一层撕着吃。|Kuih berwarna-warni daripada santan, pulut dan pandan. Kuih lapis dimakan selapis demi selapis.|Colourful cakes of coconut, glutinous rice and pandan. Peel kuih lapis one layer at a time.
+品尝当地招牌菜，每道有不同好处。|Cuba hidangan tempatan, setiap satu ada kelebihan.|Try local dishes, each with its own perk.
+美食站，想吃什么？|Medan Selera, nak makan apa?|Food court, what would you like?
+想吃什么？|Nak makan apa?|What would you like?
+每次选一道，第一次吃到的菜再得 10 点券。|Pilih satu hidangan. Hidangan baharu dapat 10 mata lagi.|Pick one dish. New ones earn 10 extra points.
+新|Baharu|New
+不饿|Tak lapar|Not hungry
+好吃！|Sedap!|Delicious!
+第一次吃，再得 10 点券。|Kali pertama cuba, 10 mata lagi.|First taste, 10 more points.
+吃了{0}，{1}。|Makan {0}. {1}.|Had {0}. {1}.
+吃饱有力气，多走 3 步！|Kenyang dan bertenaga, 3 langkah lagi!|Well fed, 3 extra steps!
+吃饱好讲价，过路费减半。|Perut kenyang, pandai tawar. Sewa separuh harga.|Good food, good bargaining. Half rent.
+已尝过 {0}/{1}。到美食站品尝，每道菜有不同好处。|{0}/{1} telah dicuba. Singgah di Medan Selera untuk mencuba.|{0}/{1} tasted. Visit a Food Court to try more.
+已尝过|Dah cuba|Tasted
+回菜单|Ke senarai|Back to list
+美食：|Makanan:|Food:
+地图上有七个美食站，每区菜色不同。吃了可能加运气、多走几步、过路费减半、得点券或赶走坏神明。吃过的菜收在美食图鉴里。|Ada tujuh Medan Selera di peta dengan menu berbeza. Makanan boleh menambah tuah, langkah atau mata, memotong sewa, atau menghalau dewa malang. Semuanya direkod dalam album makanan.|Seven food courts dot the map, each with its own menu. Dishes can raise luck, add steps or points, halve rent or drive off bad spirits. Everything you taste goes into the food album.
+国际芯片大厂到峇都交湾设厂，科技股和威南地价大涨。|Syarikat cip antarabangsa buka kilang di Batu Kawan, saham teknologi dan tanah SP Selatan naik.|A global chipmaker opens in Batu Kawan. Tech stocks and south mainland land jump.
+全球油价上涨，百物涨价。|Harga minyak dunia naik, semua barang jadi mahal.|Global oil prices rise and everything costs more.
+面粉和食油涨价，小贩统统加价。|Tepung dan minyak masak naik harga, semua gerai naikkan harga.|Flour and cooking oil go up, so do hawker prices.
+政府推出平价百货，物价回落。|Kerajaan lancar jualan murah, harga barang turun.|The government launches discount sales, prices ease.
+新轻快铁路线公布，东南岛地价大涨。|Laluan LRT baharu diumumkan, tanah tenggara pulau melonjak.|A new LRT line is announced, southeast island land jumps.
+威北稻田旁要盖新镇，地价上涨。|Bandar baharu dirancang di SP Utara, harga tanah naik.|A new town is planned in the north mainland, land rises.
+浮罗山背民宿爆红，地价上涨。|Inap desa Balik Pulau tular, harga tanah naik.|Balik Pulau homestays go viral, land rises.
+乔治市老屋变成抢手货。|Rumah lama George Town jadi rebutan.|Old George Town houses are in hot demand.
+海滩被水母占领，北海滩地价回落。|Obor-obor memenuhi pantai, harga tanah Pantai Utara turun.|Jellyfish take over the beach, North Coast land dips.
+山坡限制发展，山区地价回落。|Pembangunan lereng bukit dihadkan, harga tanah bukit turun.|Hillside building limits, hill land dips.
+经过领薪水，还能选一块自己的地付费加盖。|Lalu di sini untuk gaji, dan bayar untuk menaik taraf satu tanah anda.|Pass here for your salary, and pay to upgrade one of your lots.
+缴过桥费，会随物价调整。|Bayar tol. Kadarnya ikut harga barang.|Pay the toll. It follows consumer prices.
+，月底开奖。一张 {0}。|, cabutan hujung bulan. {0} setiap nombor.|, drawn at month end. {0} each.
+经过光大，领薪水 {0}。|Lalu KOMTAR, terima gaji {0}.|Passed KOMTAR, collected {0} salary.
+缴过桥费 {0}。|Bayar tol {0}.|Pay a {0} toll.
+地价比开局 {0}|Harga tanah sejak mula {0}|Land price since start {0}
+本月物价 {0}。地价涨最多：{1} {2}，最弱：{3} {4}。|Harga barang bulan ini {0}. Tanah paling naik: {1} {2}, paling lemah: {3} {4}.|Prices this month {0}. Strongest land: {1} {2}, weakest: {3} {4}.
+物价行情|Harga semasa|Price watch
+每月初调整一次。涨跌都是和开局比较。|Dilaras setiap awal bulan. Perubahan dikira sejak permulaan.|Adjusted at the start of each month. Changes are since the game began.
+物价指数|Indeks harga barang|Consumer prices
+食物、过桥费、薪水、加盖费|Makanan, tol, gaji, kos naik taraf|Food, tolls, salary, upgrade costs
+各区地价|Harga tanah mengikut daerah|Land by district
+盖的楼越多，那一区涨得越快。|Lebih banyak bangunan, lebih cepat harga daerah itu naik.|The more that is built, the faster a district rises.
+日常价钱|Harga harian|Everyday prices
+过桥费|Tol jambatan|Bridge toll
+光大薪水|Gaji KOMTAR|KOMTAR salary
+物价 {0}|Harga {0}|Prices {0}
+物价：|Harga:|Prices:
+每月初，东西、过桥费、薪水和地价都会调整。各区涨幅不同，盖的楼越多涨得越快，新闻也会影响。早买地、买对区，资产就会升值。左上角可以看行情。|Setiap awal bulan, harga barang, tol, gaji dan tanah dilaras. Setiap daerah berbeza, lebih banyak bangunan lebih cepat naik, dan berita turut memberi kesan. Beli awal di daerah yang betul untuk untung. Lihat harga di kiri atas.|At the start of each month, goods, tolls, salary and land are repriced. Districts differ, rising faster the more is built, and news matters too. Buy early in the right district and your assets grow. Check prices at the top left.
+开局 {0}|asal {0}|was {0}
+`;
+// 景点：格子名|标题|介绍|推荐
+const SPOT_MS=`
+光大|Menara KOMTAR|Menara bulat lebih 60 tingkat, mercu tanda George Town yang paling ketara. Pernah menjadi bangunan tertinggi negara apabila siap pada 1980-an. Dinamakan sempena Tun Abdul Razak, Perdana Menteri kedua.|Naik ke laluan kaca di puncak untuk melihat selat
+槟岛码头|Pengkalan Weld dan feri|Tempat pertama yang anda lihat apabila naik feri dari Butterworth. Di sebelahnya ialah perkampungan jeti klan yang berusia seabad.|Boleh berjalan kaki ke jeti klan dan kawasan warisan
+姓周桥|Perkampungan jeti klan|Pada akhir abad ke-19, pendatang dari Fujian membina rumah kayu di atas laut. Setiap jeti didiami satu marga. Jeti Chew ialah yang terbesar yang masih ada.|Berjalan ke hujung jeti waktu senja, dan hormati penduduk
+打铜仔街|Jalan warisan dan mural|George Town disenaraikan sebagai Tapak Warisan Dunia UNESCO pada 2008. Pada 2012, pelukis Lithuania Ernest Zacharevic melukis "Kids on Bicycle" di sini.|Pusat Sun Yat Sen Pulau Pinang juga di jalan ini
+汕头街|Jalan makanan Teochew|Siang hari ialah deretan kedai lama. Malamnya gerai dibuka dengan pelbagai makanan Teochew.|Koay chiap, tong sui dan char koay teow
+关仔角|Padang Kota Lama dan Kota Cornwallis|Francis Light mendarat di kawasan ini pada 1786 dan kemudian membina Kota Cornwallis. Di sebelah padang ialah Dewan Bandaraya yang putih.|Ambil angin laut pada petang hari, kemudian makan di medan selera
+新关仔角|Persiaran Gurney|Persiaran tepi laut yang paling terkenal, dengan bangunan tinggi di satu sisi, taman tepi laut dan medan selera di sisi lain.|Asam laksa, rojak dan cendol
+丹绒道光|Tokong Tua Pek Kong Tanjung Tokong|Tokong lama di tepi laut yang memuliakan tiga perintis, Zhang Li, Qiu Zhaojin dan Ma Fuchun. Tempat penting bagi kepercayaan Tua Pek Kong di Asia Tenggara.|Upacara api pada bulan pertama kalendar Cina sangat terkenal
+丹绒武雅|Masjid Terapung|Masjid ini dibina di atas tiang di tepi laut. Ketika air pasang, ia kelihatan terapung.|Paling cantik waktu matahari terbit dan senja, berpakaian sopan
+夜市|Pasar malam Batu Ferringhi|Pada waktu malam, tepi jalan dipenuhi gerai pakaian, cenderamata dan makanan.|Jangan lupa tawar-menawar
+峇都丁宜|Pantai Batu Ferringhi|Pantai paling popular di pulau ini, dengan banyak resort dan sukan air.|Main air pada petang, pasar malam selepas itu
+直落巴巷|Taman rama-rama dan taman rempah|Kampung nelayan lama di barat laut pulau. Berdekatan taman rama-rama, taman rempah tropika dan empangan terbesar di pulau ini.|Sesuai untuk seharian bersama anak-anak
+国家公园|Taman Negara Pulau Pinang|Ditubuhkan pada 2003 dan sering disebut taman negara terkecil di dunia. Ada tasik meromiktik yang jarang ditemui, air tawar di atas dan air masin di bawah tanpa bercampur.|Trek ke Pantai Kerachut untuk melihat tasik dan pusat penyu
+双溪槟榔|Kampung nelayan pantai barat|Bahagian barat pulau lebih tenang, dengan kampung nelayan, sawah dan dusun.|Berbasikal santai di sini
+亚依淡|Pekan Air Itam|Di kaki Bukit Bendera. Kawasan pasar penuh dengan gerai, dan di atas bukit ada Empangan Air Itam.|Asam laksa ialah hidangan utama
+极乐寺|Pagoda Kek Lok Si|Dibina sejak 1890-an, antara tokong Buddha terbesar di Asia Tenggara. Pagoda tujuh tingkat siap pada 1930 dengan tapak gaya Cina, bahagian tengah Thai dan puncak Burma.|Seluruh tokong bercahaya pada malam Tahun Baru Cina
+升旗山|Kereta api Bukit Bendera|Titik tertingginya 833 meter dan udaranya lebih sejuk. Kereta api kabel bermula pada 1923, lebih seabad lalu. Kawasan ini menjadi Rizab Biosfera UNESCO pada 2021.|Naik pada petang untuk matahari terbenam dan pemandangan malam
+浮罗山背|Pekan dusun|Namanya bermaksud "belakang pulau". Ada dusun durian dan pala, sawah serta rumah kedai lama.|Durian ketika musimnya, laksa Balik Pulau pada bila-bila masa
+浮罗勿洞|Kampung nelayan barat daya|Kampung kecil di hujung barat daya pulau. Bot berlabuh di muara dan tidak ramai pelancong.|Matahari terbenam
+榴梿园|Dusun durian Balik Pulau|Durian Pulau Pinang banyak ditanam di lereng bukit dan dibiarkan gugur sendiri. Musim utama kira-kira Mei hingga Ogos.|Cuba Ang Heh, Hor Lor dan Musang King
+直落公芭|Makanan laut pantai selatan|Pantai kampung nelayan di selatan pulau, dengan banyak restoran makanan laut.|Makan malam sambil melihat matahari terbenam
+槟城机场|Lapangan Terbang Antarabangsa Pulau Pinang|Dibuka pada 1935, antara lapangan terbang tertua di Malaysia dan pintu masuk utama ke utara.|Tokong Ular berada berdekatan
+峇六拜|Tokong Ular dan kawasan perindustrian|Tokong Ular dibina pada 1850 untuk Chor Soo Kong, dan ular kapak sering kelihatan di dahan. Sejak 1970-an, kawasan sekitarnya menjadi zon industri yang digelar Silicon Valley Timur.|Lihat sahaja, jangan sentuh ular
+峇都茅|Tapak kaki Sam Poh dan Muzium Perang|Tokong tepi laut ini menyimpan tapak kaki besar pada batu, yang menurut lagenda ditinggalkan oleh Laksamana Cheng Ho. Kubu British di atas bukit kini Muzium Perang.|Jambatan Kedua bermula di sini
+二桥|Jambatan Kedua Pulau Pinang|Panjangnya 24 km, 16.9 km di atas laut, jambatan terpanjang di Malaysia. Dibuka pada Mac 2014, menghubungkan Batu Maung dan Batu Kawan.|Sengaja dibina melengkung supaya pemandu kekal fokus
+峇央峇鲁|Bandar baharu Bayan Baru|Berkembang bersama kawasan perindustrian. Pasar dan medan selera sibuk dari pagi hingga malam.|Sarapan di pasar
+皇后湾|Queensbay dan Pulau Jerejak|Laut di sebelah pusat beli-belah. Pulau Jerejak di seberang pernah menjadi hospital kusta dan kemudian penjara.|Main layang-layang pada petang sambil melihat Jambatan Pertama
+牛汝莪|Universiti Sains Malaysia|USM ditubuhkan pada 1969. Kampus utamanya dahulu berek tentera British dan penuh pokok besar.|Ada muzium di dalam kampus
+一桥|Jambatan Pulau Pinang|Dibuka pada 1985, laluan jalan raya pertama antara pulau dan semenanjung. Panjangnya 13.5 km, 8.4 km di atas laut.|Pemandangan selat terbaik di bahagian tengah
+渡轮|Feri Pulau Pinang|Feri antara Butterworth dan George Town mempunyai sejarah lebih seabad. Sebelum ada jambatan, semua orang bergantung padanya.|Lihat pemandangan George Town dari dek
+北海|Butterworth lama dan Dewa Sembilan Maharaja|Ada lorong mural, Pantai Bersih dan Tokong Tow Boo Kong yang meriah semasa Pesta Dewa Sembilan Maharaja.|Lihat mural, kemudian matahari terbenam di pantai
+北海中环|Hab pengangkutan|Kereta api, bas ekspres dan feri bertemu di sini. Ada kereta api elektrik terus dari Kuala Lumpur.|Turun kereta api dan naik feri, cara klasik masuk ke bandar
+北赖|Sungai Perai dan jambatannya|Kawasan industri lama Seberang Perai dan hujung tanah besar Jambatan Pertama. Ada juga jambatan kabel merentasi Sungai Perai.|Dari sini naik jambatan ke pulau
+诗布朗再也|Taman Burung Pulau Pinang|Lihat burung enggang, kakak tua dan banyak lagi dari dekat. Tempat keluarga yang lama digemari.|Datang pagi, burung lebih aktif
+武吉丁雅|Kawasan makan SP Tengah|Antara Bukit Mertajam dan Perai. Kawasan Juru berdekatan meriah dengan restoran pada waktu malam.|Ajak kawan makan malam
+大山脚|Gereja St Anne dan Tokong Xuan Tian|Gereja St Anne bermula pada 1846 dan menjadi basilika kecil pada 2019. Pestanya setiap Julai menarik ramai penziarah. Tokong di pekan lama ialah pusat kepercayaan masyarakat Cina setempat.|Makanan pekan lama murah dan sedap
+武拉必|Bukit Mertajam dan Cherok Tokun|Bukit setinggi 545 meter ini titik tertinggi di Seberang Perai. Di kakinya ada hutan rekreasi dengan anak sungai dan denai.|Mendaki awal pagi, bawa air dan penghalau nyamuk
+峇东埔|Kawasan universiti|Ada kampus UiTM dan politeknik, jadi ramai pelajar dan banyak makanan murah.|Pasar malam hujung minggu
+打昔汝莪|Bukit Katak (Frog Hill)|Kolam biru kehijauan di bekas lombong, dikelilingi tanah kemerahan seperti di planet lain. Tempat bergambar yang popular.|Pakai kasut tidak licin. Kolamnya dalam, jangan masuk air
+稻田乐园|Sawah padi SP Utara|Bahagian utara Seberang Perai ialah jelapang padi Pulau Pinang. Warnanya bertukar dari hijau ke emas mengikut musim.|Paling cantik keemasan sebelum menuai
+甲抛峇底|Pekan lama SP Utara|Kampung halaman Tun Abdullah Ahmad Badawi, Perdana Menteri kelima. Di luar pekan ialah sawah, dan ada masjid yang dinamakan sempena datuknya.|Lihat sawah dan nikmati masakan Melayu
+槟榔东海|Tepi Sungai Muda|Antara sempadan paling utara Pulau Pinang. Di seberang Sungai Muda ialah Kedah.|Nikmati pemandangan sungai
+峇都交湾|Bandar baharu di pintu Jambatan Kedua|Dahulu dikelilingi sungai dan perlu naik bot untuk keluar masuk, dengan ladang tebu, getah dan kelapa sawit. Kini bandar industri dan perumahan baharu.|Lihat lampu Jambatan Kedua pada waktu malam
+ViTrox|Ibu pejabat ViTrox, Campus 2.0|Diasaskan pada 2000 oleh alumni USM, membina peralatan penglihatan mesin yang mencari kecacatan untuk kilang semikonduktor dan elektronik. Berpindah ke Campus 2.0 pada 2018. Dari udara, bangunannya seperti mata, dengan panel solar di bumbung.|Fikirkan, bagaimana mesin "melihat" cip?
+ViTrox College|Kolej di dalam taman perindustrian|Kolej swasta yang ditubuhkan oleh ViTrox di Batu Kawan. Menawarkan diploma elektronik, mekatronik, sains komputer dan perniagaan, dengan pembelajaran berasaskan kerja (WBL).|Berhenti di sini, jawab satu soalan dan menang mata
+桂花城|Stadium Batu Kawan|Bandar Cassia ialah bandar baharu di Batu Kawan. Stadium Negeri Pulau Pinang berdekatan dibina untuk SUKMA 2000.|Beli-belah pada hujung minggu
+武吉淡汶|Kampung makanan laut|Pekan makanan laut terkenal di selatan. Muaranya penuh dengan bot nelayan.|Ketam, udang dan ikan kukus
+高渊|Kelip-kelip Sungai Kerian|Pekan lama berhampiran Sungai Kerian. Pada waktu malam boleh naik bot melihat kelip-kelip di pokok bakau.|Pilih malam tanpa bulan supaya lebih jelas
+爪夷|Pekan luar bandar SP Selatan|Dahulu kawasan estet, kini masih ada ladang kelapa sawit dan kedai kampung lama.|Singgah minum kopi putih
+双溪峇甲|Pekan gula lama|Pusat tanaman tebu pada abad ke-19. Keluarga Khaw meninggalkan rumah besar dan rumah leluhur di sini.|Lihat rumah lama dan pasar pagi
+新邦安拔|Pekan simpang empat|Namanya bermaksud persimpangan empat jalan. Dekat dengan Lebuhraya Utara-Selatan dan berkembang pesat.|Ada pusat jualan jenama berdekatan
+柔府|Laluan utama SP Tengah|Antara Perai dan Simpang Ampat, penuh dengan kilang dan restoran di tepi Lebuhraya Utara-Selatan.|Makan malam selepas kerja
+孟光|Empangan Mengkuang|Empangan terbesar di Pulau Pinang, dengan laluan pejalan kaki dan latar bukit hijau. Ramai berjoging dan berbasikal pada waktu pagi.|Paling nyaman awal pagi
+柏淡|Bandar baharu SP Utara|Bandar baharu yang berkembang di sebelah Kepala Batas, masih dikelilingi sawah.|Matahari terbenam di sawah
+峇眼阿占|Tepi laut Butterworth|Kawasan lama di utara Butterworth dengan pemandangan George Town di seberang laut.|Matahari terbenam di Pantai Bersih
+`;
+const SPOT_EN=`
+光大|KOMTAR Tower|A round tower of over 60 floors and George Town's most visible landmark. It was the tallest in the country when finished in the 1980s, and is named after Tun Abdul Razak, the second prime minister.|Walk the glass skywalk at the top for views of the strait
+槟岛码头|Weld Quay and the ferry|The first thing you see arriving by ferry from Butterworth. Next door are the clan jetties, water villages over a century old.|The clan jetties and heritage streets are within walking distance
+姓周桥|The clan jetties|In the late 19th century, migrants from Fujian built wooden homes over the sea, one surname to each jetty. Chew Jetty is the largest that remains.|Walk to the end at dusk, and respect the residents
+打铜仔街|Heritage streets and murals|George Town became a UNESCO World Heritage Site in 2008. In 2012, Lithuanian artist Ernest Zacharevic painted "Kids on Bicycle" here and started a mural craze.|The Sun Yat Sen museum is on this street too
+汕头街|Teochew food street|Old shops by day. After dark the stalls light up with Teochew street food.|Koay chiap, sweet soups and char koay teow
+关仔角|Esplanade and Fort Cornwallis|Francis Light landed near here in 1786, and Fort Cornwallis followed. Beside the seafront field stands the white City Hall.|Catch the evening breeze, then eat at the food court
+新关仔角|Gurney Drive|Penang's best-known seafront drive, with towers on one side and a seaside park and hawker centre on the other.|Asam laksa, rojak and cendol
+丹绒道光|Tanjung Tokong Tua Pek Kong Temple|An old seaside temple honouring three pioneers, Zhang Li, Qiu Zhaojin and Ma Fuchun. It is an important home of the Tua Pek Kong faith in Southeast Asia.|Its flame ceremony in the first lunar month is well known
+丹绒武雅|Floating Mosque|The mosque stands on stilts by the shore. At high tide it seems to float on the water.|Best light at sunrise and dusk, dress modestly
+夜市|Batu Ferringhi night market|After dark, the roadside by the beach fills with stalls selling clothes, souvenirs and snacks.|Remember to bargain
+峇都丁宜|Batu Ferringhi beach|The island's most popular beach, lined with resorts and offering parasailing and water sports.|Swim in the afternoon, night market after
+直落巴巷|Butterfly and spice gardens|An old fishing village in the northwest. Nearby are a butterfly park, a tropical spice garden and the island's largest dam.|A good full day out with children
+国家公园|Penang National Park|Set up in 2003 and often called the world's smallest national park. It has a rare layered lake, fresh water above and seawater below, which do not mix.|Hike to Pantai Kerachut for the lake and turtle centre
+双溪槟榔|West coast fishing village|The quieter side of the island, with fishing villages, paddy fields and orchards.|Explore slowly by bicycle
+亚依淡|Air Itam town|At the foot of Penang Hill. Hawkers crowd around the market, and the Air Itam Dam lies uphill.|Asam laksa is the signature dish
+极乐寺|Kek Lok Si pagoda|Begun in the 1890s, it is among Southeast Asia's largest Buddhist temples. The seven-storey pagoda of 1930 has a Chinese base, a Thai middle and a Burmese crown.|The whole temple lights up at Chinese New Year
+升旗山|Penang Hill funicular|The highest point is 833 metres and the air is cooler. The funicular opened in 1923, over a century ago. The area became a UNESCO Biosphere Reserve in 2021.|Go up before sunset and stay for the night view
+浮罗山背|Orchard town|The name means "back of the island". Expect durian and nutmeg orchards, paddy fields and old shophouses.|Durian in season, Balik Pulau laksa any time
+浮罗勿洞|Southwest fishing village|A small village at the island's southwest tip, with boats moored in the river mouth and few tourists.|Come for the sunset
+榴梿园|Balik Pulau durian orchards|Penang durians mostly grow on hillsides and are left to ripen and drop on their own. The main season is roughly May to August.|Try Ang Heh, Hor Lor and Musang King
+直落公芭|South coast seafood|A fishing coast in the south of the island, with plenty of seafood restaurants.|Seafood dinner with a sunset
+槟城机场|Penang International Airport|Opened in 1935, it is one of Malaysia's oldest airports and the main gateway to the north.|The Snake Temple is close by
+峇六拜|Snake Temple and industrial zone|Built in 1850 for the deity Chor Soo Kong, the temple is known for pit vipers resting on its branches. Since the 1970s the area has grown into an industrial zone called the Silicon Valley of the East.|Look, but never touch the snakes
+峇都茅|Sam Poh Footprint and War Museum|A seaside temple keeps a giant footprint in stone, said in legend to be Admiral Zheng He's. The old British fort on the hill is now a war museum.|The Second Bridge starts here
+二桥|Second Penang Bridge|At 24 km, with 16.9 km over water, it is Malaysia's longest bridge. It opened in March 2014 and links Batu Maung with Batu Kawan.|Its curves were designed to keep drivers alert
+峇央峇鲁|Bayan Baru new town|A town that grew with the industrial zone. The market and hawker centre are busy from morning to night.|Have breakfast at the market
+皇后湾|Queensbay and Pulau Jerejak|The sea is right beside the mall. Jerejak island opposite was once a leprosy hospital, and later a prison.|Fly a kite at dusk with a view of the First Bridge
+牛汝莪|Universiti Sains Malaysia|USM was founded in 1969. Its main campus was a British army barracks and is full of old trees.|There is a museum on campus
+一桥|Penang Bridge|Opened in 1985, the first road link between the island and the peninsula. It is 13.5 km long, 8.4 km of it over water.|The cable-stayed middle has the best views
+渡轮|Penang ferry|Ferries between Butterworth and George Town go back more than a century. Before the bridge, everyone relied on them.|Watch the George Town skyline from the deck
+北海|Old Butterworth and the Nine Emperor Gods|Mural lanes, Pantai Bersih beach and the Tow Boo Kong Temple, which comes alive for the Nine Emperor Gods Festival.|Murals first, then a beach sunset
+北海中环|Transport hub|Trains, express buses and ferries meet here. Electric trains run direct from Kuala Lumpur.|Step off the train and take the ferry, the classic way in
+北赖|Perai River and its bridge|Seberang Perai's old industrial area and the mainland end of the First Bridge. A cable-stayed bridge also crosses the Perai River.|Cross to the island from here
+诗布朗再也|Penang Bird Park|See hornbills, parrots and many other birds up close. A long-time favourite for families.|Go in the morning when the birds are active
+武吉丁雅|Central mainland dining|Between Bukit Mertajam and Perai. The Juru area nearby is busy with restaurants at night.|Bring friends for dinner
+大山脚|St Anne's Church and Xuan Tian Temple|St Anne's was founded in 1846 and became a minor basilica in 2019. Its July feast draws many pilgrims. The old town temple is the heart of the local Chinese community.|Old town snacks are cheap and authentic
+武拉必|Bukit Mertajam hill and Cherok Tokun|At 545 metres this is the highest point on the Penang mainland. The forest park below has streams, tall trees and trails.|Climb early, bring water and insect repellent
+峇东埔|University area|Home to a UiTM campus and a polytechnic, so there are many students and plenty of cheap food.|Weekend night market
+打昔汝莪|Frog Hill|Blue-green pools in an abandoned mine, set in red earth like another planet. A popular photo spot.|Wear shoes with grip. The pools are deep, stay out of the water
+稻田乐园|Northern paddy fields|The north of Seberang Perai is Penang's rice bowl. The fields turn from green to gold with the season.|Golden just before harvest
+甲抛峇底|Old northern town|Hometown of the fifth prime minister, Tun Abdullah Ahmad Badawi. Paddy fields surround it, and a mosque bears his grandfather's name.|See the fields and enjoy Malay food
+槟榔东海|By the Muda River|One of Penang's northern edges. Kedah lies across the Muda River.|Enjoy the river view
+峇都交湾|New town at the Second Bridge|Once cut off by rivers and reached by boat, covered in sugar cane, rubber and oil palm. Now it is a new industrial and residential town.|See the Second Bridge lights at night
+ViTrox|ViTrox headquarters, Campus 2.0|Founded in 2000 by USM alumni, ViTrox builds machine vision equipment that finds defects for chip and electronics factories. It moved to Campus 2.0 in 2018. From above the building looks like an eye, with solar panels on the roof.|Think about it, how does a machine "see" a chip?
+ViTrox College|A college inside an industrial park|A private college set up by ViTrox in Batu Kawan. It offers diplomas in electronics, mechatronics, computer science and business, built around work-based learning (WBL).|Stop here to answer a question and win points
+桂花城|Batu Kawan Stadium|Bandar Cassia is Batu Kawan's new township. The Penang State Stadium nearby was built for the 2000 Malaysia Games.|Weekend shopping
+武吉淡汶|Seafood village|A well-known seafood town in the south, its river mouth full of fishing boats.|Crab, prawns and steamed fish
+高渊|Kerian River fireflies|An old town near the Kerian River. At night, boats take you to see fireflies in the mangroves.|Pick a moonless night
+爪夷|Southern countryside|Once plantation country. You can still see oil palm estates and old village shops.|Stop for a white coffee
+双溪峇甲|Old sugar town|A centre of sugar cane planting in the 19th century. The Khaw family left a mansion and an ancestral hall here.|See the old houses and morning market
+新邦安拔|Four-way junction town|The Malay name means "four-way junction". It is close to the North-South Expressway and growing fast.|There is a large outlet mall nearby
+柔府|Central mainland crossroads|Between Perai and Simpang Ampat, packed with factories and restaurants beside the North-South Expressway.|Dinner after work
+孟光|Mengkuang Dam|Penang's largest dam, with a lakeside path backed by green hills. People jog and cycle here in the morning.|Coolest in the early morning
+柏淡|New northern town|A new township beside Kepala Batas, still ringed by paddy fields.|Sunset over the fields
+峇眼阿占|Butterworth seafront|An old seaside district north of Butterworth, looking across to George Town.|Sunset at Pantai Bersih
+`;
+// ---- 查字典 ----
+const DICT={},MISS=new Set();
+for(const l of WORDS.split('\n'))if(l){const[a,b,c]=l.split('|');DICT[a]=[b,c]}
+for(const n of N)if(!DICT[n.n]&&/[\u4e00-\u9fff]/.test(n.n))DICT[n.n]=[n.bm,n.bm];
+[SPOT_MS,SPOT_EN].forEach((s,i)=>{for(const l of s.split('\n'))if(l){const[k,...t]=l.split('|');t.forEach((v,j)=>{(DICT[SPOT[k][j]]=DICT[SPOT[k][j]]||[])[i]=v})}});
+let LANG='zh';try{const l=localStorage.getItem('binwei-lang');if(['zh','ms','en'].includes(l))LANG=l}catch(e){}
+const LI=()=>LANG==='ms'?0:1, tr=v=>typeof v==='string'&&LANG!=='zh'&&DICT[v]?DICT[v][LI()]:v;
+// _`…` 和 _('…')：只翻译标签外的文字，标签里的内容原样保留
+const _=(a,...v)=>{const h=typeof a==='string'?a:a.reduce((s,q,i)=>s+'\u0001'+(i-1)+'\u0002'+q);if(LANG==='zh')return h.replace(/\u0001(\d+)\u0002/g,(x,i)=>v[i]);
+ return h.split(/(<[^>]*>)/).map(t=>{if(t[0]==='<')return t.replace(/\u0001(\d+)\u0002/g,(x,i)=>v[i]);const c=t.trim();if(!c)return t;const ids=[];let k=c.replace(/\u0001(\d+)\u0002/g,(x,i)=>`{${ids.push(+i)-1}}`);
+  if(DICT[k])k=DICT[k][LI()];else{if(/[\u4e00-\u9fff]/.test(k))MISS.add(k);k=k.replace(/，/g,', ').replace(/。/g,'. ').replace(/：/g,': ').replace(/！/g,'!').replace(/？/g,'?')}
+  return t.match(/^\s*/)[0]+k.replace(/\{(\d+)\}/g,(x,i)=>tr(v[ids[i]]))+t.match(/\s*$/)[0]}).join('')};

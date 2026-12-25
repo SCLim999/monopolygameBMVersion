@@ -1,29 +1,73 @@
-# 槟威大亨
+# 槟威大亨 · Taikun Pulau Pinang · Penang Tycoon
 
-以槟岛和威省为棋盘的 3D 大富翁式网页游戏。2 到 4 人，可以对电脑，也可以轮流用同一台手机。
+以槟岛和威省为棋盘的 3D 大富翁式网页游戏。手机和电脑浏览器都能玩，支持中文、Bahasa Melayu 和 English。
 
-## 怎么打开
+![标题画面、棋盘和景点介绍](docs/play.jpg)
 
-- **线上：** 开启 GitHub Pages 后，网址是 https://sclim999.github.io/monopolygameBMVersion/
-- **本机：** 用浏览器打开 `index.html`。需要网络，因为 three.js 和标题字体从 CDN 载入。
+## 开始玩
 
-开启 Pages：仓库 Settings → Pages → Source 选 “Deploy from a branch” → 分支 `main`，文件夹 `/ (root)` → Save。
+- **线上：** <https://sclim999.github.io/monopolygameBMVersion/>（要先开启 GitHub Pages，见下方）
+- **本机：** 下载后用浏览器打开 `index.html`。需要网络，因为 three.js 和标题字体从 CDN 载入。
 
-## 文件
+2 到 4 位玩家，可以对电脑，也可以几个人轮流用同一台手机。让对手破产，或时间到时总资产最高就赢。
+
+## 地图
+
+![槟岛和威省全图](docs/map.jpg)
+
+棋盘按槟城实际地形和地名排列，共 98 格。过海可以走一桥、二桥或渡轮，光大、峇六拜和大山脚有岔路。为了放得下格子，海峡画得比实际宽，南北两端略有压缩。
+
+## 玩法
+
+| 系统 | 内容 |
+| --- | --- |
+| 地段 | 40 块地分成商业、住宅、酒店、工厂、公园五种用途，各有五层建筑和不同的赚钱方式 |
+| 企业 | 码头、升旗山缆车、机场、北海中环和 ViTrox，拥有越多，过路费越高 |
+| 物价 | 每月调整东西和地价，各区涨跌不同，新闻也会影响 |
+| 运气 | 七级运气值，影响机会和命运抽到好事还是坏事 |
+| 美食 | 7 个美食站、21 道地道美食，吃了有不同好处，可以收集图鉴 |
+| 景点 | 55 个地点介绍，第一次到访可以盖章 |
+| ViTrox College | 停下来答一题，共 12 题编程、数据库、机器视觉和槟城常识 |
+| 其他 | 16 种卡片、8 只虚构股票、神明附身、银行、幸运号码、夜市转盘、接榴梿 |
+
+![21 道美食](docs/food.jpg)
+
+## 修改内容
+
+不需要安装或编译，改完文件刷新网页就行。
 
 | 文件 | 内容 |
 | --- | --- |
-| `index.html` | 页面、样式 |
-| `data.js` | 地图、地价、角色、卡片、事件、景点介绍、ViTrox College 小考题目 |
-| `world.js` | 3D 地形、建筑、角色、镜头 |
+| `data.js` | 地图、地价、地段用途、角色、卡片、事件、景点、美食、小考题目 |
+| `lang.js` | 马来文和英文翻译 |
+| `world.js` | 3D 地形、建筑、角色、食物模型、镜头 |
 | `game.js` | 规则、界面、电脑对手 |
+| `index.html` | 页面和样式 |
 
-不需要安装或编译。改文字、地价或题目，只要改 `data.js`。`QUIZ` 里每一题的第一个选项是正确答案，游戏会自动打乱顺序。
+- **改小考题目：** 编辑 `data.js` 的 `QUIZ`。每题的第一个选项是正确答案，游戏会自动打乱顺序。
+- **改文字：** 中文写在 `data.js` 或 `game.js`，翻译在 `lang.js`，每行格式是 `中文|Bahasa Melayu|English`。改了中文，`lang.js` 里对应的中文也要一起改，否则那一句不会翻译。
+- **调物价：** 编辑 `game.js` 的 `inflate`。
+
+## 开启 GitHub Pages
+
+仓库 Settings → Pages → Source 选 “Deploy from a branch” → 分支 `main`，文件夹 `/ (root)` → Save。等一两分钟就能打开上面的网址。
 
 ## 说明
 
-- 进度和景点图鉴存在玩家自己的浏览器里。
-- 角色、美术和音乐为原创；股市里的公司都是虚构的。
-- 景点资料请在正式使用前再核对。
+- 进度、景点图鉴和美食图鉴存在玩家自己的浏览器里，不会上传。
+- 角色、美术和音乐为原创，股市里的公司都是虚构的。
+- 景点、美食介绍和马来文翻译，正式用于教学或宣传前请再核对。
+
+---
+
+## Bahasa Melayu
+
+Permainan papan 3D gaya Monopoly dengan peta Pulau Pinang dan Seberang Perai. Beli tanah, bina kediaman, hotel, kilang dan taman, cuba 21 hidangan tempatan dan kenali 55 tempat menarik. Untuk 2 hingga 4 pemain, menentang komputer atau berkongsi satu telefon. Buka `index.html` dalam pelayar dan pilih bahasa di skrin utama.
+
+## English
+
+A 3D Monopoly-style board game set on a map of Penang Island and Seberang Perai. Buy land, build homes, hotels, factories and parks, taste 21 local dishes and discover 55 places. For 2 to 4 players, against the computer or sharing one phone. Open `index.html` in a browser and pick your language on the title screen.
+
+---
 
 3D 使用 [three.js](https://threejs.org/) r128（MIT 授权）。

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hans"><head><meta charset="utf-8">
 <title>槟威大亨</title>
-<meta name="claude:search" content="槟威大亨是一款 3D 大富翁式桌游，棋盘是槟岛和威省的迷你地图，有一桥、二桥、渡轮、光大、极乐寺和升旗山。玩家掷骰子、买地盖楼、收过路费、用卡片、炒股票、请神明，可单人对电脑或同一台手机轮流玩，还有槟城景点介绍和集章图鉴。A 3D Penang themed property trading board game in Chinese, similar to Monopoly.">
+<meta name="claude:search" content="槟威大亨是一款 3D 大富翁式桌游，棋盘是槟岛和威省的迷你地图，有一桥、二桥、渡轮、光大、极乐寺和升旗山。玩家掷骰子、买地盖楼、收过路费、用卡片、炒股票、请神明，可单人对电脑或同一台手机轮流玩，还有槟城景点介绍、地道美食和集章图鉴。支持中文、马来文和英文。Bahasa Melayu dan English tersedia.A 3D Penang themed property trading board game in Chinese, similar to Monopoly.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap">
 <style>
@@ -22,6 +22,8 @@ h1,h2,.big{font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-weight:400;m
 #title h1{font-size:clamp(60px,18vw,104px);line-height:1;color:#fff;-webkit-text-stroke:10px var(--pink);paint-order:stroke fill;filter:drop-shadow(0 5px 0 #97204a);letter-spacing:.02em}
 #title header{text-align:center}#title header p{margin:10px 0 0;font-weight:700;display:inline-block;background:var(--yolk);border-radius:99px;padding:3px 16px}
 #setup{pointer-events:auto;width:min(100%,560px);background:var(--tile) 0 0/18px 18px repeat-x,var(--paper);border-radius:14px 14px 0 0;padding:28px 16px calc(16px + var(--b))}
+#lang{display:flex;gap:6px;margin-bottom:8px}#lang button{flex:1;min-height:44px;border-radius:10px;background:#f3e7cf;font-size:15px}#lang .on{background:var(--teal);color:#fff;font-weight:700}
+html:not([lang=zh-Hans]) #title h1{font-size:clamp(40px,12vw,84px);-webkit-text-stroke-width:8px;padding:0 10px;text-wrap:balance}html:not([lang=zh-Hans]) .seg b{width:4.4em}html:not([lang=zh-Hans]) .seg button{font-size:13px;line-height:1.2;padding:0 2px}html:not([lang=zh-Hans]) .st i{font-size:15px;padding:4px}html:not([lang=zh-Hans]) #pick button{font-size:12px;line-height:1.2}
 #setup p{margin:0 0 8px;color:var(--soft);font-size:14px}
 #pick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}#pick button{border-radius:12px;background:#f3e7cf;padding:2px 0 5px;font-size:13px;font-weight:700;line-height:1.35;overflow:hidden}
 #pick img{width:100%;display:block;opacity:.5}#pick i{font-style:normal;display:block;font-weight:400;color:var(--soft)}#pick .me{background:var(--pink);color:#fff}#pick .ai{background:var(--teal);color:#fff}#pick .me i,#pick .ai i{color:#fff}#pick .me img,#pick .ai img{opacity:1}
@@ -30,7 +32,7 @@ h1,h2,.big{font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-weight:400;m
 #load{position:absolute;inset:0;background:#7fd3e6;display:grid;place-items:center;font-size:20px;font-weight:700}
 </style>
 <section id="title"><header><h1>槟威大亨</h1><p>从槟岛一路买到威省</p></header>
-<div id="setup"><p>点人物切换：真人、电脑、不上场。最多 4 位，真人可以轮流用同一台手机。</p><div id="pick"></div>
+<div id="setup"><div id="lang" role="group" aria-label="Language"></div><p>点人物切换：真人、电脑、不上场。最多 4 位，真人可以轮流用同一台手机。</p><div id="pick"></div>
 <div class="seg" id="s-len"><b>长度</b></div><div class="seg" id="s-cash"><b>本钱</b></div>
 <div id="go"><button class="btn alt" id="album">景点图鉴</button><button class="btn alt" id="cont" hidden>继续上局</button><button class="btn" id="start">开始游戏</button></div></div></section>
 <style>
@@ -41,6 +43,8 @@ h1,h2,.big{font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-weight:400;m
 #chips em{font-style:normal;color:var(--soft)}
 @media(max-width:560px){#chips button{flex-direction:column;gap:0;text-align:center;padding:0 2px 3px}#chips img{width:44px;height:38px;object-fit:cover;object-position:top}}
 #date{position:absolute;top:calc(104px + var(--t));left:8px;background:var(--teal);color:#fff;border-radius:10px;padding:4px 12px;font-size:14px;font-weight:700}
+#luck{position:absolute;top:calc(138px + var(--t));left:8px;background:var(--paper);border-radius:10px;padding:4px 10px;font-size:14px;font-weight:700}#cpi{position:absolute;top:calc(186px + var(--t));left:8px;background:var(--paper);border-radius:10px;padding:0 12px;min-height:36px;font-size:14px;font-weight:700;box-shadow:0 3px 0 #d9c6a4}#cpi::after{content:'';position:absolute;inset:-4px}#luck i{display:flex;gap:3px;margin-top:3px}#luck u{width:12px;height:7px;border-radius:3px;background:#e6d8bd}#luck .z{width:4px;background:#8a7a70}#luck .g{background:#f0a50c}#luck .b{background:#4a5068}
+.lk{display:inline-block;margin:8px 0 2px;padding:3px 16px;border-radius:99px;font-weight:700;color:#fff}.lk.g{background:#d8336b}.lk.b{background:#4a5068}
 #tools{position:absolute;right:8px;top:calc(104px + var(--t));display:grid;gap:8px}#tools button{width:46px;height:46px;border-radius:14px;background:var(--paper);display:grid;place-items:center;box-shadow:0 3px 0 #d9c6a4}
 svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #say{position:absolute;left:12px;right:12px;bottom:calc(172px + var(--b));margin:auto;max-width:460px;width:fit-content;background:var(--paper);border-radius:18px;padding:8px 18px 8px 8px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 0 #d9c6a4;font-weight:600}#say img{width:58px;height:58px;flex:none;border-radius:14px;background:var(--c)}
@@ -50,7 +54,7 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #dn{position:absolute;bottom:calc(104px + var(--b));left:0;right:0;display:flex;justify-content:center;gap:6px}#dn button{min-height:44px;padding:0 14px;border-radius:99px;background:var(--paper);font-weight:700;font-size:14px}#dn .on{background:var(--yolk)}
 .fl{position:absolute;font:400 26px "ZCOOL KuaiLe","PingFang SC",sans-serif;color:#fff;-webkit-text-stroke:6px var(--c);paint-order:stroke fill;transform:translate(-50%,-50%);animation:fl 1.3s ease-out forwards;white-space:nowrap}@keyframes fl{0%{opacity:0;margin-top:20px}15%{opacity:1}100%{opacity:0;margin-top:-70px}}
 </style>
-<div id="hud" hidden><div id="chips"></div><div id="date"></div>
+<div id="hud" hidden><div id="chips"></div><div id="date"></div><div id="luck"></div><button id="cpi"></button>
 <div id="tools"><button id="t-map" aria-label="看全图"><svg class="i"><path d="M3 6l6-3 8 3 6-3v17l-6 3-8-3-6 3zM9 3v17M17 6v17"/></svg></button><button id="t-in" aria-label="拉近"><svg class="i"><circle cx="11" cy="11" r="7"/><path d="M16 16l6 6M8 11h6M11 8v6"/></svg></button><button id="t-out" aria-label="拉远"><svg class="i"><circle cx="11" cy="11" r="7"/><path d="M16 16l6 6M8 11h6"/></svg></button><button id="t-spd" aria-label="速度"><b>1×</b></button></div>
 <div id="fx"></div><div id="say" class="act" hidden></div><div id="dn"></div>
 <div id="bar"><button class="m" id="b-card"><svg class="i"><rect x="3" y="5" width="12" height="17" rx="2"/><path d="M9 3l11 3-3 15"/></svg>卡片</button><button class="m" id="b-stock"><svg class="i"><path d="M3 3v20h20M7 17l5-6 4 3 6-8"/></svg>股市</button><button id="roll">掷骰子<small></small></button><button class="m" id="b-rich"><svg class="i"><path d="M3 23V11l7-5v17M10 23V3h12v20zM14 8h4M14 13h4M14 18h4"/></svg>资产</button><button class="m" id="b-menu"><svg class="i"><path d="M4 6h18M4 13h18M4 20h18"/></svg>菜单</button></div></div>
@@ -66,11 +70,12 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .num{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}.num button{min-height:50px;border-radius:12px;background:#f3e7cf;font-weight:700;font-size:18px}.num .on{background:var(--yolk)}
 .dot{width:14px;height:14px;border-radius:5px;background:var(--c);flex:none}#sheet canvas{width:100%;display:block;border-radius:14px;touch-action:none}
 .sp{background:#e3f3ef;border-radius:14px;padding:12px 14px;margin:10px 0}.sp b{font-size:18px}.sp p{margin:4px 0 6px!important}.sp small{font-size:14px;color:#0b5f60;font-weight:600}#sheet h3{margin:18px 0 0;font-size:18px}#sheet h3 small{color:var(--soft);font-weight:400}.st{display:flex;justify-content:space-between;align-items:center}.st i{font:400 19px/1.1 'ZCOOL KuaiLe','PingFang SC',sans-serif;color:var(--pink);border:3px solid;border-radius:50%;width:74px;height:74px;display:grid;place-items:center;text-align:center;padding:8px;transform:rotate(-12deg)}
+.fd img{width:64px;height:64px;margin:-6px 0}.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.fg button{background:#f7edd9;border-radius:12px;padding:4px 4px 8px;font-size:13px;line-height:1.25;font-weight:600}.fg img{width:100%;display:block}.fg .no img{filter:grayscale(1);opacity:.45}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tags i{font-style:normal;font-size:13px;background:#fff;border-radius:8px;padding:2px 8px;box-shadow:inset 0 0 0 1px var(--line)}
 </style>
 <div id="veil" hidden><div id="sheet" role="dialog" aria-modal="true"></div></div>
 <div id="load">正在铺路、种树、起楼…</div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="data.js"></script><script src="world.js"></script><script src="game.js"></script>
+<script src="data.js"></script><script src="lang.js"></script><script src="world.js"></script><script src="game.js"></script>
 </body></html>
