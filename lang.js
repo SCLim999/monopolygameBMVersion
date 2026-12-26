@@ -1045,6 +1045,103 @@ Grab 车|Kereta Grab|Grab car
 警告：钱包电量不足。|Amaran: dompet kehabisan bateri.|Warning: wallet battery low.
 胜率计算正确！|Pengiraan tepat!|Win rate calculated correctly!
 自动关机，晚安。|Tutup sendiri, selamat malam.|Shutting down. Good night.
+衣橱|Almari|Wardrobe
+图鉴|Album|Album
+原本的样子|Asal|Original
+穿着|Dipakai|Wearing
+{0}（{1}/{2}）|{0} ({1}/{2})|{0} ({1}/{2})
+，{0}|, {0}|, {0}
+完成|Siap|Done
+衣橱有新服装：{0}|Pakaian baharu dalam almari: {0}|New in your wardrobe: {0}
+手机有点慢，已打开省电画质。可以在菜单里关掉。|Telefon agak perlahan, mod jimat bateri dihidupkan. Boleh dimatikan di menu.|Your phone is running slow, so battery saver graphics are on. Turn them off in the menu.
+关掉省电画质|Matikan grafik jimat|Saver graphics off
+打开省电画质|Hidupkan grafik jimat|Saver graphics on
+峇迪衣|Baju batik|Batik shirt
+玩完 2 局|Main 2 kali|Play 2 games
+舞狮头|Kepala singa|Lion dance head
+赢 1 局|Menang 1 kali|Win 1 game
+小黄雨衣|Baju hujan kuning|Yellow raincoat
+开 5 个宝箱|Buka 5 peti|Open 5 chests
+小贩围裙|Apron penjaja|Hawker apron
+尝过 8 种美食|Rasa 8 makanan|Taste 8 dishes
+海边度假装|Baju pantai|Beach outfit
+遇见 5 个城市的旅客|Jumpa pelawat dari 5 bandar|Meet visitors from 5 cities
+登山装|Baju mendaki|Hiking gear
+盖 15 个景点章|Kumpul 15 cap tempat|Collect 15 place stamps
+拳王装|Baju tinju|Boxer outfit
+猜拳赢 5 次|Menang batu gunting kertas 5 kali|Win rock paper scissors 5 times
+大亨披风|Jubah taikun|Tycoon cape
+赢 5 局|Menang 5 kali|Win 5 games
+小提示：|Petua:|Tip:
+怎样算赢|Cara menang|How to win
+买地、盖楼、收过路费。时间到时，总资产最高的人就是槟威大亨。|Beli tanah, bina bangunan dan kutip sewa. Pemain dengan aset terbanyak apabila masa tamat ialah Taikun Pulau Pinang.|Buy land, build and collect rent. When time is up, whoever has the most assets is the Penang Tycoon.
+点这里前进。停在空地可以买，停在自己的地可以加盖。|Tekan di sini untuk bergerak. Beli tanah kosong, atau bina di tanah sendiri.|Tap here to move. Buy empty lots, or build on your own.
+骰子和叫车|Dadu dan kereta|Dice and rides
+想走远就多用一粒骰子。也可以叫车，直接去想去的地方。|Guna lebih banyak dadu untuk pergi jauh, atau panggil kereta terus ke destinasi.|Use more dice to go further, or get a ride straight to where you want.
+掷骰子前可以用卡片，例如遥控骰子和免租卡。|Guna kad sebelum membaling dadu, contohnya dadu kawalan atau kad bebas sewa.|Play cards before you roll, such as remote dice or a rent-free card.
+看地图|Lihat peta|Look around
+拖动画面可以到处看，点格子能看地价。最下面的按钮调快慢。|Seret skrin untuk melihat peta dan ketik petak untuk harga. Butang paling bawah mengubah kelajuan.|Drag to look around and tap a tile for prices. The bottom button changes the speed.
+日期和天气|Tarikh dan cuaca|Date and weather
+天气、日夜和节日会影响过路费。点一下看月历。|Cuaca, waktu dan perayaan mempengaruhi sewa. Ketik untuk kalendar.|Weather, time of day and festivals change rents. Tap for the calendar.
+跳过|Langkau|Skip
+开始玩|Mula main|Play
+下一个|Seterusnya|Next
+看新手教学|Tutorial|Tutorial
+同一区的地越多，每块收得越多。留一点钱付过路费。|Lebih banyak tanah dalam satu zon, lebih tinggi sewa setiap satu. Simpan sedikit wang untuk membayar sewa.|The more lots you own in a district, the more each one earns. Keep some cash for rent.
+楼越高，过路费涨得越快，最高五层。|Lebih tinggi bangunan, lebih cepat sewa naik. Paling tinggi lima tingkat.|Rent climbs faster the higher you build, up to five levels.
+黄圈标出下一站。不同的路会经过不同的区。|Bulatan kuning menunjukkan hentian seterusnya. Setiap jalan melalui zon berlainan.|Yellow rings mark the next stop. Each road passes different districts.
+低价买，高价卖。每月还会派息。|Beli murah, jual mahal. Ada dividen setiap bulan.|Buy low, sell high. Dividends are paid monthly.
+小考：C++ 题库|Kuiz: C++|Quiz: C++
+小考：一般题库|Kuiz: umum|Quiz: general
+ViTrox College 小考改用 C++ 题库。|Kuiz ViTrox College kini tentang C++.|The ViTrox College quiz now asks about C++.
+ViTrox College 小考改用一般题库。|Kuiz ViTrox College kini tentang pengetahuan umum.|The ViTrox College quiz now asks general questions.
+成绩卡|Kad keputusan|Score card
+长按图片可以保存。|Tekan lama pada gambar untuk menyimpan.|Press and hold the picture to save it.
+分享|Kongsi|Share
+快玩|Pantas|Quick
+本局规则：{0}|Peraturan: {0}|Rule: {0}
+快玩：|Pantas:|Quick game:
+一共 12 回合。每人先有三块盖好一层的地，过路费较高，电脑走得较快。|12 pusingan. Setiap pemain bermula dengan tiga tanah yang sudah dibina satu tingkat, sewa lebih tinggi dan komputer bergerak lebih pantas.|12 rounds. Everyone starts with three lots built to level one, rents are higher and the computer moves faster.
+C++ 里，哪一行会在屏幕上显示 Hello？|Dalam C++, baris mana memaparkan Hello?|Which line prints Hello in C++?
+cout 配 << 是输出，cin 配 >> 是输入。|cout dengan << untuk output, cin dengan >> untuk input.|cout with << is output, cin with >> is input.
+int a = 7 / 2; 之后，a 是多少？|Selepas int a = 7 / 2; berapakah a?|After int a = 7 / 2; what is a?
+两个整数相除，小数部分会直接舍去。|Pembahagian dua integer membuang bahagian perpuluhan.|Dividing two integers drops the decimal part.
+7 % 3 的结果是多少？|Berapakah 7 % 3?|What is 7 % 3?
+% 求的是余数，7 除以 3 余 1。|% memberi baki. 7 bahagi 3 berbaki 1.|% gives the remainder. 7 divided by 3 leaves 1.
+哪种类型最适合存放 3.14？|Jenis data mana paling sesuai untuk 3.14?|Which type best stores 3.14?
+double 可以存小数，int 只能存整数。|double menyimpan nombor perpuluhan, int hanya integer.|double holds decimals, int only whole numbers.
+判断两个数是否相等，用哪个符号？|Simbol mana untuk menguji sama ada dua nombor sama?|Which symbol tests if two numbers are equal?
+== 是比较，单个 = 是赋值，很容易写错。|== untuk perbandingan, satu = untuk umpukan. Mudah tersilap.|== compares, a single = assigns. They are easy to mix up.
+for (int i = 0; i < 5; i++) 会执行几次？|Berapa kali for (int i = 0; i < 5; i++) berjalan?|How many times does for (int i = 0; i < 5; i++) run?
+5 次|5 kali|5 times
+4 次|4 kali|4 times
+6 次|6 kali|6 times
+无限次|Tanpa henti|Forever
+i 从 0 到 4，一共 5 次。|i dari 0 hingga 4, jumlahnya 5 kali.|i goes from 0 to 4, so 5 times.
+int a[5]; 里，最后一个元素是哪个？|Dalam int a[5]; yang mana elemen terakhir?|In int a[5]; which is the last element?
+数组从 0 开始编号，所以最后一个是 a[4]。|Indeks tatasusunan bermula dari 0, jadi yang terakhir ialah a[4].|Arrays count from 0, so the last one is a[4].
+C++ 程序从哪个函数开始执行？|Fungsi mana dijalankan dahulu dalam C++?|Which function does a C++ program start from?
+每个 C++ 程序都要有一个 main 函数。|Setiap program C++ memerlukan fungsi main.|Every C++ program needs a main function.
+C++ 的单行注释用哪个符号开头？|Simbol mana memulakan komen satu baris dalam C++?|What starts a single-line comment in C++?
+// 后面的文字是给人看的，程序不会执行。|Teks selepas // untuk dibaca manusia, tidak dijalankan.|Text after // is for people to read and never runs.
+int x = 5; x++; 之后，x 是多少？|Selepas int x = 5; x++; berapakah x?|After int x = 5; x++; what is x?
+x++ 会把 x 加 1。|x++ menambah 1 kepada x.|x++ adds 1 to x.
+true && false 的结果是什么？|Apakah hasil true && false?|What is true && false?
+&& 表示「而且」，两边都是 true，结果才是 true。|&& bermaksud DAN. Hasilnya true hanya jika kedua-duanya true.|&& means AND. It is true only when both sides are true.
+SQL 用哪个指令查询资料？|Arahan SQL mana untuk mendapatkan data?|Which SQL command reads data?
+例如 SELECT name FROM student; 会列出学生名字。|Contohnya SELECT name FROM student; menyenaraikan nama pelajar.|For example, SELECT name FROM student; lists student names.
+资料表里，用什么唯一识别每一行？|Apakah yang mengenal pasti setiap baris jadual secara unik?|What uniquely identifies each row in a table?
+主键|Kunci utama|Primary key
+外键|Kunci asing|Foreign key
+主键（primary key）不能重复，例如学号。|Kunci utama tidak boleh berulang, contohnya nombor pelajar.|A primary key can't repeat, such as a student ID.
+循环里的 break; 会做什么？|Apakah fungsi break; dalam gelung?|What does break; do inside a loop?
+马上离开循环|Keluar dari gelung serta-merta|Leaves the loop at once
+跳过这一次|Langkau pusingan ini|Skips this pass
+重新开始循环|Mulakan gelung semula|Restarts the loop
+结束整个程序|Tamatkan seluruh program|Ends the whole program
+break 离开循环，continue 才是跳过这一次。|break keluar dari gelung, continue melangkau satu pusingan.|break leaves the loop, continue skips one pass.
+没有返回值的函数，返回类型写什么？|Apakah jenis pulangan bagi fungsi yang tidak memulangkan nilai?|What return type does a function use if it returns nothing?
+void 表示函数做完就好，不交回结果。|void bermaksud fungsi tidak memulangkan hasil.|void means the function returns no result.
 明德正校|SJK(C) Beng Teik|SJK(C) Beng Teik
 合您广场|Gurney Plaza|Gurney Plaza
 皇后湾广场|Queensbay Mall|Queensbay Mall
