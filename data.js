@@ -78,7 +78,6 @@ const N=[]; // 所有节点 {t,n,x,z,next[],px,pz}
   {const A=N.find(n=>n.n==='稻田乐园'),Z=N.find(n=>n.n==='甲抛峇底'),c=cat([[A.x,A.z],...KDP,[Z.x,Z.z]]),l=[0];for(let i=1;i<c.length;i++)l.push(l[i-1]+Math.hypot(c[i][0]-c[i-1][0],c[i][1]-c[i-1][1]));const m=KDT.length+1,f=N.length,tot=l[l.length-1];
    KDT.forEach((t,i)=>{const w=tot*(i+1)/m;let k=1;while(l[k]<w)k++;const r=(w-l[k-1])/(l[k]-l[k-1]);N.push(Object.assign(t,{x:c[k-1][0]+(c[k][0]-c[k-1][0])*r,z:c[k-1][1]+(c[k][1]-c[k-1][1])*r,next:[f+i+1]}))});N[N.length-1].next=[N.indexOf(Z)];
    A.next.push(f);A.ways=['留在威北','北上吉打'];SEGS.push({a:'kd',b:'kd',t:KDT,curve:c,gap:tot/m,ids:[N.indexOf(A),...KDT.map((t,i)=>f+i),N.indexOf(Z)]})}
-  N.forEach((n,i)=>n.id=i);
   // 地块：自动找离道路最远、又在陆地上的一侧
   const has=t=>!['chance','fate','news','pts','toll'].includes(t);
   const road=SEGS.flatMap(s=>s.curve);
@@ -88,6 +87,10 @@ const N=[]; // 所有节点 {t,n,x,z,next[],px,pz}
       const sc=d-(r-2.35)*.12-(z>n.z?.12:0);if(sc>best){best=sc;n.px=x;n.pz=z;n.sc=d}}}
   // 兰卡威的地块都放在路的外侧，中间留给山和跑道
   for(const n of LKT)if(has(n.t)){const u=n.x-LKC[0],v=n.z-LKC[1],l=Math.hypot(u,v);n.px=n.x+u/l*2.45;n.pz=n.z+v/l*2.45;n.sc=2}
+  // 沿海大道：从东岸走回姓周桥，只玩槟岛时也能绕圈
+  {const A=N.find(n=>n.n==='The Waterfront Shoppes'),Z=N.find(n=>n.n==='姓周桥'),c=cat([[A.x,A.z],[-3.4,-.1],[-2.2,-2.5],[-1.5,-5],[Z.x,Z.z]]),f=N.length,l=[0];for(let i=1;i<c.length;i++)l.push(l[i-1]+Math.hypot(c[i][0]-c[i-1][0],c[i][1]-c[i-1][1]));const t=[Object.assign(T('pts','林苍祐大道','Lebuhraya Tun Dr Lim Chong Eu'),{v:20}),ch()];
+   t.forEach((q,i)=>{const k=l.findIndex(v=>v>=l[l.length-1]*(i+1)/3);N.push(Object.assign(q,{x:c[k][0],z:c[k][1],next:[i?N.indexOf(Z):f+1],rg:'is'}))});A.next.push(f);A.ways=['走一桥去威省','沿海边回乔治市'];SEGS.push({a:'coast',b:'gt',t,curve:c,gap:l[l.length-1]/3,ids:[N.indexOf(A),f,f+1,N.indexOf(Z)]})}
+  N.forEach((n,i)=>{n.id=i;n.on=true;n.nx=n.next;n.wy=n.ways;n.rg=n.rg||(LKT.includes(n)?'lk':KDT.includes(n)?'kd':[0,1,2,3].includes(i)||i<36&&i>6||i>65&&i<72?'is':'pg')});
 }
 // 铁路：w 往北海，n 往威北和玻璃市，s 往威南和霹雳。都从大山脚火车站出发
 const RAIL={w:[[28.5,-1.75],[26.6,-1.85],[24.75,-2.3],[23.1,-3.3],[21,-5.4],[19.2,-7.1],[18.6,-8.6]],
@@ -292,6 +295,9 @@ const SPOT={
  '峇眼阿占':['北海海边','北海以北的海边老区，可以隔海望见乔治市。','傍晚到干净海滩看日落'],
  '新邦安拔':['四岔路小镇','马来名 Simpang Ampat 就是「四岔路口」，靠近南北大道，近年住宅发展很快。','附近有大型名牌折扣城']
 };
+// ===== 开局选地图 =====
+const AREA=[{n:'槟岛',r:['is'],d:'只玩槟岛，不过桥。圈子小，最快碰头，适合快玩。'},{n:'槟城',r:['is','pg'],d:'槟岛和威省，有两座桥、渡轮和火车。'},{n:'加吉打',r:['is','pg','kd'],d:'槟城加吉打，火车可以搭到亚罗士打。'},{n:'全图',r:['is','pg','kd','lk'],d:'槟城、吉打和兰卡威都开放，适合玩久一点。'}];
+function setArea(a){const r=AREA[a].r;for(const n of N)n.on=r.includes(n.rg);for(const n of N){const k=n.nx.map((id,i)=>i).filter(i=>!n.on||N[n.nx[i]].on);n.next=k.map(i=>n.nx[i]);n.ways=n.wy&&k.map(i=>n.wy[i])}}
 // ===== 布央谷出土文物：名称、介绍 =====
 const RELIC={
  pot:['陶罐','古时候的人用来装水、装粮食。'],
@@ -431,3 +437,11 @@ const STORY=[
  ['campus','从睡房到「眼睛」大楼','2000 年，ViTrox 正式成立，2005 年上市，2018 年搬进峇都交湾的 Campus 2.0。从空中看，大楼就像一只眼睛。'],
  ['cap','把机会传下去','公司每年拨出净利的 1% 用在教育和慈善，2020 年起办教育，后来有了 ViTrox College。下一个从睡房起步的人，也许就是你。']
 ];
+// ===== 免责声明 =====
+const NOTICE=[
+ ['娱乐用途','这是个人制作的休闲和学习游戏，没有真钱交易，也不能兑换现金。地价、过路费、车费、股票和奖金都是游戏设定，不是投资或理财建议。'],
+ ['名称和商标','地名、学校、公司和品牌只用来介绍本地生活，名称和商标属于各自的所有者。除非另外说明，提到它们不代表对方赞助、认可或参与。本游戏也和 Monopoly、大富翁系列的权利人没有关系。'],
+ ['地图和交通','地图、距离、铁路、船线和建筑都经过简化，不能用来导航或安排行程。出门前请查看官方的班次和收费。'],
+ ['历史和景点介绍','介绍内容整理自公开资料，可能有错漏或过时，只供参考。ViTrox 创办故事根据官网和公开报道改写，不是公司的正式声明。'],
+ ['人物和事件','游戏角色、对话、天灾和突发事件都是虚构的，如有雷同，纯属巧合。ViTrox 创办故事讲的是真实人物。'],
+ ['你的资料','游戏不用注册，进度和收集只存在你的浏览器里，清除浏览器资料就会消失。字体和 3D 程序从 Google Fonts 和 cdnjs 载入，它们可能会记录一般的连线资料。']];

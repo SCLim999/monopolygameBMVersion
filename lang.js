@@ -1199,6 +1199,19 @@ void 表示函数做完就好，不交回结果。|void bermaksud fungsi tidak m
 居林科技园|Kulim Hi-Tech Park|Kulim Hi-Tech Park
 华玲|Baling|Baling
 北方大学|Universiti Utara Malaysia|Universiti Utara Malaysia
+林苍祐大道|Lebuhraya Tun Dr Lim Chong Eu|Tun Dr Lim Chong Eu Expressway
+走一桥去威省|Jambatan Pertama ke Seberang Perai|First Bridge to the mainland
+沿海边回乔治市|Ikut pantai ke George Town|Coast road back to George Town
+槟岛|Pulau|Island
+地图|Peta|Map
+槟城|Pulau Pinang|Penang
+加吉打|+ Kedah|+ Kedah
+全图|Semua|All
+只玩槟岛，不过桥。圈子小，最快碰头，适合快玩。|Pulau Pinang sahaja, tanpa jambatan. Pusingan kecil, sesuai untuk permainan pantas.|Penang Island only, no bridges. A short loop, best for a quick game.
+槟岛和威省，有两座桥、渡轮和火车。|Pulau dan Seberang Perai, dengan dua jambatan, feri dan kereta api.|The island and the mainland, with two bridges, the ferry and trains.
+槟城加吉打，火车可以搭到亚罗士打。|Pulau Pinang dan Kedah, dengan kereta api ke Alor Setar.|Penang and Kedah, with trains to Alor Setar.
+槟城、吉打和兰卡威都开放，适合玩久一点。|Pulau Pinang, Kedah dan Langkawi, sesuai untuk permainan panjang.|Penang, Kedah and Langkawi, best for a longer game.
+这局的地图没有开放这里。开新局时可以选更大的地图。|Tempat ini tiada dalam peta permainan ini. Pilih peta lebih besar pada permainan baharu.|This place is not on this game's map. Pick a bigger map for your next game.
 考古挖宝：挖三个地方，找出土文物。集齐六种有大奖。|Cari artifak: gali tiga tempat. Kumpul keenam-enam jenis untuk hadiah besar.|Dig for relics in three spots. Collect all six kinds for a big prize.
 出土文物 {0}/{1}|Artifak {0}/{1}|Relics {0}/{1}
 布央谷考古|Galian Lembah Bujang|Bujang Valley dig
@@ -1264,6 +1277,19 @@ void 表示函数做完就好，不交回结果。|void bermaksud fungsi tidak m
 要有摩多或国产车。走南北大道，北到亚罗士打，南到高渊。摩多免过路费，只收一半。|Perlu motosikal atau kereta. Ikut Lebuhraya Utara-Selatan, dari Alor Setar hingga Nibong Tebal. Motosikal bebas tol, separuh harga.|Needs your own motorbike or car. Take the North-South Expressway from Alor Setar down to Nibong Tebal. Motorbikes skip the toll and pay half.
 没有车|Tiada kenderaan|No vehicle
 开车上南北大道，去{0}，路费 {1}。|Memandu di Lebuhraya Utara-Selatan ke {0}, kos {1}.|Driving the North-South Expressway to {0}, cost {1}.
+免责声明|Penafian|Disclaimer
+娱乐用途|Untuk hiburan|For fun
+这是个人制作的休闲和学习游戏，没有真钱交易，也不能兑换现金。地价、过路费、车费、股票和奖金都是游戏设定，不是投资或理财建议。|Ini permainan santai dan pembelajaran buatan individu. Tiada wang sebenar terlibat dan hadiah tidak boleh ditukar dengan wang tunai. Harga tanah, sewa, tambang, saham dan hadiah hanyalah rekaan permainan, bukan nasihat pelaburan atau kewangan.|This is a casual, educational game made by an individual. No real money is involved and nothing can be exchanged for cash. Land prices, rents, fares, shares and prizes are made up for the game and are not investment or financial advice.
+名称和商标|Nama dan tanda dagangan|Names and trademarks
+地名、学校、公司和品牌只用来介绍本地生活，名称和商标属于各自的所有者。除非另外说明，提到它们不代表对方赞助、认可或参与。本游戏也和 Monopoly、大富翁系列的权利人没有关系。|Nama tempat, sekolah, syarikat dan jenama digunakan hanya untuk memperkenalkan kehidupan setempat, dan kekal milik pemilik masing-masing. Kecuali dinyatakan, sebutan nama tidak bermaksud mereka menaja, mengesahkan atau terlibat. Permainan ini juga tiada kaitan dengan pemilik hak Monopoly atau siri Richman.|Places, schools, companies and brands are mentioned only to show local life, and their names and trademarks belong to their owners. Unless stated otherwise, a mention does not mean sponsorship, endorsement or involvement. The game is not connected with the rights holders of Monopoly or the Richman series.
+地图和交通|Peta dan pengangkutan|Map and transport
+地图、距离、铁路、船线和建筑都经过简化，不能用来导航或安排行程。出门前请查看官方的班次和收费。|Peta, jarak, laluan kereta api, laluan feri dan bangunan telah dipermudahkan. Jangan gunakannya untuk navigasi atau merancang perjalanan. Semak jadual dan harga rasmi sebelum bertolak.|The map, distances, railways, ferry routes and buildings are simplified. Do not use them for navigation or trip planning. Check official schedules and fares before you travel.
+历史和景点介绍|Sejarah dan tempat menarik|History and places
+介绍内容整理自公开资料，可能有错漏或过时，只供参考。ViTrox 创办故事根据官网和公开报道改写，不是公司的正式声明。|Maklumat disusun daripada sumber umum, mungkin ada kesilapan atau sudah lapuk, dan hanya untuk rujukan. Kisah pengasas ViTrox ditulis semula daripada laman rasmi dan laporan umum, bukan kenyataan rasmi syarikat.|The descriptions come from public sources. They may contain mistakes or be out of date, and are for reference only. The ViTrox founders' story is retold from the official website and public reports and is not an official company statement.
+人物和事件|Watak dan kejadian|Characters and events
+游戏角色、对话、天灾和突发事件都是虚构的，如有雷同，纯属巧合。ViTrox 创办故事讲的是真实人物。|Watak, dialog, bencana dan kejadian mengejut dalam permainan adalah rekaan. Sebarang persamaan adalah kebetulan. Kisah pengasas ViTrox pula mengenai orang sebenar.|The game's characters, dialogue, disasters and surprise events are fictional, and any resemblance is a coincidence. The ViTrox founders' story is about real people.
+你的资料|Data anda|Your data
+游戏不用注册，进度和收集只存在你的浏览器里，清除浏览器资料就会消失。字体和 3D 程序从 Google Fonts 和 cdnjs 载入，它们可能会记录一般的连线资料。|Tidak perlu mendaftar. Kemajuan dan koleksi disimpan dalam pelayar anda sahaja dan akan hilang jika data pelayar dipadam. Fon dan program 3D dimuatkan dari Google Fonts dan cdnjs, yang mungkin merekodkan data sambungan biasa.|There is no sign-up. Your progress and collections stay in your browser only, and are lost if you clear its data. Fonts and the 3D library load from Google Fonts and cdnjs, which may log ordinary connection data.
 明德正校|SJK(C) Beng Teik|SJK(C) Beng Teik
 合您广场|Gurney Plaza|Gurney Plaza
 皇后湾广场|Queensbay Mall|Queensbay Mall

@@ -17,7 +17,18 @@
 
 ![槟岛、威省、吉打和兰卡威全图](docs/map.jpg)
 
-棋盘按槟城和吉打的实际地形和地名排列，共 139 格。吉打从威北的「稻田乐园」分出去，绕亚罗士打一圈再回来。兰卡威自成一圈，要坐船或搭飞机才能到。过海可以走一桥、二桥，或搭渡轮；威省有铁路，大山脚火车站是交汇点。光大、峇六拜、大山脚和稻田乐园有岔路。为了放得下格子，海峡画得比实际宽，南北两端略有压缩，吉打压缩得更多，铁路走向也简化了。
+棋盘按槟城和吉打的实际地形和地名排列，共 141 格。开局可以选地图大小：
+
+| 地图 | 格数 | 适合 |
+| --- | --- | --- |
+| 槟岛 | 41 | 快玩，圈子小，最快碰头 |
+| 槟城 | 107 | 槟岛和威省，有桥、渡轮、火车和 ViTrox |
+| 加吉打 | 129 | 火车可以搭到亚罗士打 |
+| 全图 | 141 | 再加兰卡威，适合玩久一点 |
+
+没有自己选的话，快玩用槟岛，4 个月用槟城，更长的用全图。
+
+吉打从威北的「稻田乐园」分出去，绕亚罗士打一圈再回来。兰卡威自成一圈，要坐船或搭飞机才能到。过海可以走一桥、二桥，或搭渡轮；威省有铁路，大山脚火车站是交汇点。光大、峇六拜、大山脚、稻田乐园和 The Waterfront Shoppes 有岔路；东岸的林苍祐大道把槟岛连成一圈。为了放得下格子，海峡画得比实际宽，南北两端略有压缩，吉打压缩得更多，铁路走向也简化了。
 
 ![亚罗士打、北方大学、稻米博物馆和布央谷古迹园](docs/kedah.jpg)
 
@@ -41,10 +52,10 @@
 | 工业区 | 峇央峇鲁、北海和峇都交湾各一个，每月生产收入高；三个全拿，收入加倍 |
 | 每局不同 | 开局抽一条特别规则，共 9 条；也可以选「经典」。电脑对手有四种性格 |
 | 快玩 | 共 12 回合，约 10 分钟，开局每人就有三块地 |
-| 新手教学 | 第一次玩有 6 步指引，可以跳过 |
+| 新手教学 | 第一回合教三样，之后每回合教一样，可以跳过 |
 | 衣橱 | 8 套服装，达成目标就解锁 |
 | 成绩卡 | 游戏结束后生成一张图，可以保存或分享 |
-| 省电画质 | 手机太慢时自动打开，也能在菜单开关 |
+| 省电画质 | 手机太慢时自动打开，也能在菜单开关；远处的树会自动简化 |
 | 突发事件 | 猴子抢卡、大风吹、劫富济贫、空投宝箱等 8 种；地底还埋了宝箱 |
 | 小游戏 | 抢红包雨、接榴梿、夜市转盘、碰面猜拳 |
 | 日夜交替 | 每回合换一个时段，会影响过路费 |
@@ -94,6 +105,7 @@
 - **改 C++ 题库：** 编辑 `data.js` 的 `CPP`，第一个选项是答案。
 - **改兰卡威和吉打：** 编辑 `data.js` 的 `LKT`（兰卡威）和 `KDT`（吉打）。两组都排在格子表的最后面，改动数量或顺序会影响旧存档。
 - **改出土文物：** 编辑 `data.js` 的 `RELIC`（名称和介绍），图案在 `game.js` 的 `ART`。
+- **改开局地图和免责声明：** 编辑 `data.js` 的 `AREA` 和 `NOTICE`。
 - **改南北大道出口：** 编辑 `data.js` 的 `HWY`。
 - **改画面质感：** 材质和灯光在 `world.js` 的 `matHi`、`skin` 和 `DAY`，界面样式在 `index.html` 最后一段 `<style>`。
 - **改交通工具：** 编辑 `data.js` 的 `VEH`（自己的车）和 `CAB`（叫车起价和每格收费）。
@@ -110,13 +122,24 @@
 
 | 网址结尾 | 作用 |
 | --- | --- |
-| `?booth` | 摊位模式：默认快玩，每次都有新手教学，两分钟没人碰就回到标题 |
+| `?booth` | 摊位模式：默认快玩和槟城地图，每次都有新手教学，两分钟没人碰就回到标题 |
 | `?quiz=cpp` | ViTrox College 小考改用 C++ 题库 |
 | `?booth&quiz=cpp` | 两个一起用 |
 
 ## 更新线上版本
 
 推送到 `main` 分支后，GitHub Pages 会自动更新，通常等一两分钟。看到旧版的话，刷新页面。
+
+## 免责声明
+
+- **娱乐用途：** 这是个人制作的休闲和学习游戏，没有真钱交易，也不能兑换现金。地价、过路费、车费、股票和奖金都是游戏设定，不是投资或理财建议。
+- **名称和商标：** 地名、学校、公司和品牌只用来介绍本地生活，名称和商标属于各自的所有者。除非另外说明，提到它们不代表对方赞助、认可或参与。本游戏也和 Monopoly、大富翁系列的权利人没有关系。
+- **地图和交通：** 地图、距离、铁路、船线和建筑都经过简化，不能用来导航或安排行程。出门前请查看官方的班次和收费。
+- **历史和景点介绍：** 介绍内容整理自公开资料，可能有错漏或过时，只供参考。ViTrox 创办故事根据官网和公开报道改写，不是公司的正式声明。
+- **人物和事件：** 游戏角色、对话、天灾和突发事件都是虚构的，如有雷同，纯属巧合。ViTrox 创办故事讲的是真实人物。
+- **你的资料：** 游戏不用注册，进度和收集只存在你的浏览器里，清除浏览器资料就会消失。字体和 3D 程序从 Google Fonts 和 cdnjs 载入，它们可能会记录一般的连线资料。
+
+游戏的标题画面和菜单也能打开这份声明。
 
 ## 说明
 
@@ -133,9 +156,27 @@
 
 Permainan papan 3D gaya Monopoly dengan peta Pulau Pinang, Seberang Perai, Kedah dan Langkawi. Beli tanah, bina kediaman, hotel, kilang dan taman, cuba 21 hidangan tempatan, kenali 88 tempat menarik, sambut 19 perayaan, tempuhi cuaca dan bencana, dan naik feri serta kereta api. Pilih basikal, motosikal atau kereta, panggil Grab, Rapid On-Demand atau teksi, sambut pelawat dunia di lapangan terbang, dan buka hadiah misteri setiap bulan. Setiap permainan ada peraturan khas dan kejadian mengejut. Untuk 2 hingga 4 pemain, menentang komputer atau berkongsi satu telefon. Buka `index.html` dalam pelayar dan pilih bahasa di skrin utama.
 
+**Penafian**
+
+- **Untuk hiburan:** Ini permainan santai dan pembelajaran buatan individu. Tiada wang sebenar terlibat dan hadiah tidak boleh ditukar dengan wang tunai. Harga tanah, sewa, tambang, saham dan hadiah hanyalah rekaan permainan, bukan nasihat pelaburan atau kewangan.
+- **Nama dan tanda dagangan:** Nama tempat, sekolah, syarikat dan jenama digunakan hanya untuk memperkenalkan kehidupan setempat, dan kekal milik pemilik masing-masing. Kecuali dinyatakan, sebutan nama tidak bermaksud mereka menaja, mengesahkan atau terlibat. Permainan ini juga tiada kaitan dengan pemilik hak Monopoly atau siri Richman.
+- **Peta dan pengangkutan:** Peta, jarak, laluan kereta api, laluan feri dan bangunan telah dipermudahkan. Jangan gunakannya untuk navigasi atau merancang perjalanan. Semak jadual dan harga rasmi sebelum bertolak.
+- **Sejarah dan tempat menarik:** Maklumat disusun daripada sumber umum, mungkin ada kesilapan atau sudah lapuk, dan hanya untuk rujukan. Kisah pengasas ViTrox ditulis semula daripada laman rasmi dan laporan umum, bukan kenyataan rasmi syarikat.
+- **Watak dan kejadian:** Watak, dialog, bencana dan kejadian mengejut dalam permainan adalah rekaan. Sebarang persamaan adalah kebetulan. Kisah pengasas ViTrox pula mengenai orang sebenar.
+- **Data anda:** Tidak perlu mendaftar. Kemajuan dan koleksi disimpan dalam pelayar anda sahaja dan akan hilang jika data pelayar dipadam. Fon dan program 3D dimuatkan dari Google Fonts dan cdnjs, yang mungkin merekodkan data sambungan biasa.
+
 ## English
 
 A 3D Monopoly-style board game set on a map of Penang Island, Seberang Perai, Kedah and Langkawi. Buy land, build homes, hotels, factories and parks, taste 21 local dishes, discover 88 places, celebrate 19 festivals, face the weather and disasters, and ride the ferry and the train. Choose a bicycle, motorbike or car, call a Grab, Rapid On-Demand van or taxi, greet world visitors at the airport, and open a mystery gift every month. Every game draws a special rule and has its own surprises. For 2 to 4 players, against the computer or sharing one phone. Open `index.html` in a browser and pick your language on the title screen.
+
+**Disclaimer**
+
+- **For fun:** This is a casual, educational game made by an individual. No real money is involved and nothing can be exchanged for cash. Land prices, rents, fares, shares and prizes are made up for the game and are not investment or financial advice.
+- **Names and trademarks:** Places, schools, companies and brands are mentioned only to show local life, and their names and trademarks belong to their owners. Unless stated otherwise, a mention does not mean sponsorship, endorsement or involvement. The game is not connected with the rights holders of Monopoly or the Richman series.
+- **Map and transport:** The map, distances, railways, ferry routes and buildings are simplified. Do not use them for navigation or trip planning. Check official schedules and fares before you travel.
+- **History and places:** The descriptions come from public sources. They may contain mistakes or be out of date, and are for reference only. The ViTrox founders' story is retold from the official website and public reports and is not an official company statement.
+- **Characters and events:** The game's characters, dialogue, disasters and surprise events are fictional, and any resemblance is a coincidence. The ViTrox founders' story is about real people.
+- **Your data:** There is no sign-up. Your progress and collections stay in your browser only, and are lost if you clear its data. Fonts and the 3D library load from Google Fonts and cdnjs, which may log ordinary connection data.
 
 ---
 
