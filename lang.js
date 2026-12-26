@@ -801,7 +801,7 @@ HTML 管结构，CSS 管外观，JavaScript 管互动。|HTML untuk struktur, CS
 停驶|Tiada|Closed
 搭火车去{0}！|Naik kereta api ke {0}!|Taking the train to {0}!
 火车：|Kereta api:|Train:
-经过大山脚火车站，或停在北海中环时，可以搭火车到北海中环、打昔汝莪、新邦安拔或高渊。买下车站就能免费搭，还能收别人的车费。|Semasa lalu Stesen Bukit Mertajam atau berhenti di Penang Sentral, naik kereta api ke Penang Sentral, Tasek Gelugor, Simpang Ampat atau Nibong Tebal. Jika stesen itu milik anda, naik percuma dan kutip tambang pemain lain.|Pass Bukit Mertajam Station or stop at Penang Sentral to ride to Penang Sentral, Tasek Gelugor, Simpang Ampat or Nibong Tebal. Own the station to ride free and collect fares from others.
+经过大山脚火车站，或停在其他有火车站的格子时，可以搭火车，最远到高渊和亚罗士打。买下车站就能免费搭，还能收别人的车费。|Semasa lalu Stesen Bukit Mertajam, atau berhenti di petak lain yang ada stesen, anda boleh naik kereta api sejauh Nibong Tebal dan Alor Setar. Jika stesen itu milik anda, naik percuma dan kutip tambang pemain lain.|Pass Bukit Mertajam Station, or stop on any other tile with a station, to ride as far as Nibong Tebal and Alor Setar. Own the station to ride free and collect fares from others.
 东京|Tokyo|Tokyo
 首尔|Seoul|Seoul
 台北|Taipei|Taipei
@@ -902,7 +902,7 @@ Grab 车|Kereta Grab|Grab car
 前方 10 格内，想停哪里就停哪里。下雨会加价。|Berhenti di mana-mana dalam 10 petak di hadapan. Harga naik ketika hujan.|Stop anywhere within 10 tiles ahead. Prices surge in the rain.
 共乘小巴，同一区内随你选，最便宜。有时要先送别的乘客。|Van kongsi, pilih mana-mana dalam zon yang sama, paling murah. Kadang-kadang singgah untuk penumpang lain.|A shared van to anywhere in the same district, and the cheapest. It may stop for other riders first.
 德士|Teksi|Taxi
-全槟城哪里都到，按路程收费，下雨不加价。|Ke seluruh Pulau Pinang, bayar ikut jarak, harga tetap ketika hujan.|Goes anywhere in Penang, priced by distance, no rain surge.
+陆路哪里都到，按路程收费，下雨不加价。|Ke mana-mana di darat, bayar ikut jarak, harga tetap ketika hujan.|Goes anywhere by road, priced by distance, no rain surge.
 叫车|Panggil kereta|Get a ride
 叫车（{0} 回合后）|Kereta ({0} pusingan lagi)|Ride (in {0} rounds)
 这回合不掷骰子，直接坐车去目的地。坐完要等 3 回合才能再叫。|Tiada dadu pusingan ini, terus ke destinasi. Tunggu 3 pusingan sebelum panggil lagi.|No dice this turn, ride straight there. Then wait 3 rounds before the next ride.
@@ -1195,6 +1195,52 @@ void 表示函数做完就好，不交回结果。|void bermaksud fungsi tidak m
 免费出发|Pergi percuma|Go for free
 兰卡威：|Langkawi:|Langkawi:
 从槟岛码头坐快船，或从槟城机场搭飞机。岛上自成一圈，加盖便宜两成，免税购物城全年五折，每次经过瓜埠码头领环岛奖金。想回来，就到码头或机场。|Naik bot laju dari Pengkalan Weld atau terbang dari Lapangan Terbang Pulau Pinang. Pulau ini satu pusingan tersendiri. Bina 20% lebih murah, Kompleks Bebas Cukai sentiasa separuh harga, dan bonus setiap kali lalu Jeti Kuah. Untuk pulang, pergi ke jeti atau lapangan terbang.|Take the fast boat from Weld Quay or fly from Penang Airport. The island is its own loop. Building costs 20% less, the Duty-Free Centre is always half price, and you collect a bonus each time you pass Kuah Jetty. To return, use the jetty or the airport.
+玻璃市|Perlis|Perlis
+居林科技园|Kulim Hi-Tech Park|Kulim Hi-Tech Park
+华玲|Baling|Baling
+北方大学|Universiti Utara Malaysia|Universiti Utara Malaysia
+免费选一门课：商业管理、金融或资讯科技，各有奖励。|Pilih satu kursus percuma: pengurusan perniagaan, kewangan atau teknologi maklumat. Setiap satu ada ganjaran.|Pick one free course: business management, finance or IT. Each has its own reward.
+来上一天短期课程，选哪一门？|Ikuti kursus sehari. Pilih yang mana?|Join a one-day course. Which one?
+商业管理|Pengurusan perniagaan|Business management
+学会管理地段，马上多收一笔收入|Urus tanah dengan lebih baik, terus dapat wang tambahan|Run your lots better and collect extra income now
+金融|Kewangan|Finance
+可以拿去买卡片或换车|Boleh beli kad atau tukar kenderaan|Spend them on cards or a new vehicle
+40 点券|40 mata|40 points
+资讯科技|Teknologi maklumat|Information technology
+随机得一张卡片，运气升一级|Dapat satu kad rawak dan tuah naik|Get a random card and better luck
+1 张卡片|1 kad|1 card
+在北方大学修完金融课，得 40 点券。|Tamat kursus kewangan di UUM, dapat 40 mata.|Finished the finance course at UUM, 40 points.
+在北方大学修完资讯科技课，得一张卡片。|Tamat kursus teknologi maklumat di UUM, dapat satu kad.|Finished the IT course at UUM and got a card.
+在北方大学修完商业管理课，多收 {0}。|Tamat kursus pengurusan di UUM, dapat {0} tambahan.|Finished the management course at UUM, collected an extra {0}.
+波各先那|Pokok Sena|Pokok Sena
+亚罗士打塔|Menara Alor Setar|Alor Setar Tower
+亚罗士打|Alor Setar|Alor Setar
+查希尔清真寺|Masjid Zahir|Zahir Mosque
+稻米博物馆|Muzium Padi|Paddy Museum
+瓜拉吉打码头|Jeti Kuala Kedah|Kuala Kedah Jetty
+日莱峰|Gunung Jerai|Mount Jerai
+布央谷|Lembah Bujang|Bujang Valley
+慕莫|Merbok|Merbok
+双溪大年|Sungai Petani|Sungai Petani
+瓜拉姆达|Kuala Muda|Kuala Muda
+留在威北|Kekal di Seberang Perai Utara|Stay in the northern mainland
+北上吉打|Ke utara, Kedah|North to Kedah
+想看米乡和老城|mahu melihat sawah dan bandar lama Kedah|want to see rice country and old towns
+参观景点，得 25 点券，运气升一级。|Lawati tempat menarik, dapat 25 mata dan tuah naik.|Visit the sight for 25 points and better luck.
+坐船往返兰卡威。|Bot ke Langkawi.|Boats to Langkawi.
+坐船往返槟岛码头和瓜拉吉打。每次经过，领环岛奖金。|Bot ke Pengkalan Weld dan Kuala Kedah. Dapat bonus pusingan pulau setiap kali lalu.|Boats to Weld Quay and Kuala Kedah. Collect an island bonus every time you pass.
+参观{0}，得 25 点券，运气升一级。|Melawat {0}, dapat 25 mata dan tuah naik.|Visited {0}, 25 points and better luck.
+经过亚罗士打，米乡丰收，领奖金 {0}。|Lalu Alor Setar, musim menuai, bonus {0}.|Passing Alor Setar at harvest time, {0} bonus.
+坐船去吉打！|Naik bot ke Kedah!|Off to Kedah by boat!
+要坐船离开吗？上船后这回合就不再走了，到了直接处理那一格。|Naik bot dari sini? Pergerakan tamat apabila naik, dan petak di destinasi terus dikira.|Leave by boat? Boarding ends your move and you land on the tile at your stop.
+现实中每天都有船|Dalam dunia sebenar, ada bot setiap hari|In real life, boats run daily
+现实中也有这条船线，大约两个半小时。|Laluan ini juga wujud dalam dunia sebenar, kira-kira dua jam setengah.|This route runs in real life too, taking about two and a half hours.
+吉打：|Kedah:|Kedah:
+在稻田乐园选「北上吉打」，绕亚罗士打一圈再回到威北，也可以搭火车，或者在「叫车」选「自己开车」走南北大道。每次经过亚罗士打领奖金，每块吉打的地每月多收米粮钱。瓜拉吉打有船去兰卡威。|Di Sawah Padi, pilih "Ke utara, Kedah" untuk mengelilingi Alor Setar dan kembali ke Seberang Perai Utara, naik kereta api, atau pilih "Pandu sendiri" di menu Panggil kereta untuk ikut Lebuhraya Utara-Selatan. Dapat bonus setiap kali lalu Alor Setar, dan setiap tanah di Kedah memberi wang padi tambahan setiap bulan. Ada bot dari Kuala Kedah ke Langkawi.|At the paddy fields, choose "North to Kedah" to loop round Alor Setar and back, go by train, or pick "Drive yourself" under Get a ride to take the North-South Expressway. Collect a bonus each time you pass Alor Setar, and every Kedah lot earns extra rice money each month. Boats run from Kuala Kedah to Langkawi.
+自己开车|Pandu sendiri|Drive yourself
+要有摩多或国产车。走南北大道，北到亚罗士打，南到高渊。摩多免过路费，只收一半。|Perlu motosikal atau kereta. Ikut Lebuhraya Utara-Selatan, dari Alor Setar hingga Nibong Tebal. Motosikal bebas tol, separuh harga.|Needs your own motorbike or car. Take the North-South Expressway from Alor Setar down to Nibong Tebal. Motorbikes skip the toll and pay half.
+没有车|Tiada kenderaan|No vehicle
+开车上南北大道，去{0}，路费 {1}。|Memandu di Lebuhraya Utara-Selatan ke {0}, kos {1}.|Driving the North-South Expressway to {0}, cost {1}.
 明德正校|SJK(C) Beng Teik|SJK(C) Beng Teik
 合您广场|Gurney Plaza|Gurney Plaza
 皇后湾广场|Queensbay Mall|Queensbay Mall
@@ -1296,6 +1342,19 @@ ViTrox 的创业本钱是多少？|Berapakah modal permulaan ViTrox?|How much mo
 `;
 // 景点：格子名|标题|介绍|推荐
 const SPOT_MS=`
+居林|Pintu selatan Kedah|Kulim bersempadan dengan Seberang Perai. Dahulu terkenal dengan getah dan bijih timah, kini ramai yang berulang-alik ke Pulau Pinang untuk bekerja.|Ada dusun dan hutan lipur di pinggir bandar
+居林科技园|Taman teknologi tinggi pertama negara|Ditubuhkan pada 1996, Kulim Hi-Tech Park ialah taman perindustrian teknologi tinggi pertama di Malaysia. Di sini dibuat wafer, sel suria dan komponen elektronik.|Jalan sesak pada waktu pergi dan balik kerja
+华玲|Pekan bukit dan air panas|Pekan berbukit dekat sempadan Thailand, dikelilingi bukit batu kapur, dengan kolam air panas semula jadi berhampiran.|Berendam pada awal pagi paling nyaman
+北方大学|Universiti di tengah hutan hijau|Ditubuhkan pada 1984 sebagai universiti awam keenam negara, UUM terkenal dengan bidang pengurusan. Kampus seluas 1,061 hektar di Sintok ini berdekatan sempadan Thailand dan dikelilingi hutan.|Kampusnya luas, paling mudah dengan kereta atau basikal
+亚罗士打塔|Pemandangan sawah dari atas|Menara telekomunikasi setinggi 165.5 meter ini menyerupai seikat padi. Dari tingkat tinjau, nampak sawah di sekeliling bandar.|Naik pada waktu senja untuk matahari terbenam dan lampu bandar
+亚罗士打|Ibu negeri Kedah|Bandar diraja dan pusat pentadbiran Kedah, dengan istana lama, rumah kedai dan Pekan Rabu yang meriah.|Cuba laksa Kedah dan kuih tradisional
+查希尔清真寺|Lima kubah hitam|Siap pada 1912, antara masjid tertua dan tercantik di Malaysia, bergaya Moorish dengan lima kubah hitam yang besar.|Berpakaian sopan dan elakkan waktu solat
+稻米博物馆|Kisah jelapang padi|Bangunannya seperti bakul padi, dan di dalamnya ada mural sawah 360 darjah tentang sejarah penanaman padi.|Gua di Gunung Keriang terletak di sebelah
+瓜拉吉打码头|Bot ke Langkawi bertolak dari sini|Pekan nelayan dengan kota lama dan makanan laut. Dalam dunia sebenar, bot ke Langkawi bertolak setiap hari dan mengambil masa kira-kira dua jam setengah.|Makan makanan laut dahulu sebelum menaiki bot
+日莱峰|Gunung paling terkenal di Kedah|Dari atas nampak sawah dan pantai, dan pada hari cerah nampak juga Pulau Pinang dan Langkawi. Udaranya sejuk.|Jalan berliku, berhati-hati ketika hujan
+布央谷|Kerajaan lama lebih seribu tahun dahulu|Ahli arkeologi menemui banyak candi lama di sini, bukti kawasan ini pernah menjadi pusat perdagangan laut.|Lawati muzium dahulu, kemudian tapak di luar
+慕莫|Bakau di muara sungai|Muara Sungai Merbok mempunyai hutan bakau yang luas dan kampung nelayan. Boleh naik bot melihat burung.|Naik bot ketika air pasang
+双溪大年|Antara bandar paling sibuk di Kedah|Bandar perniagaan dan perindustrian di selatan Kedah yang rapat dengan Pulau Pinang. Komuter Utara juga berhenti di sini.|Banyak makanan ringan di pekan lama
 瓜埠码头|Pintu laut Langkawi|Kuah ialah pekan terbesar di Langkawi, tempat bot dari Kedah dan Perlis berlabuh. Feri terus dari Pulau Pinang terhenti sejak pandemik. Kini orang terbang dari Pulau Pinang, atau menaiki feri dari Kedah atau Perlis.|Dataran Lang hanya beberapa langkah dari jeti
 免税购物城|Membeli-belah di pulau bebas cukai|Langkawi menjadi pulau bebas cukai pada 1987. Coklat, peralatan dapur dan minyak wangi antara buah tangan popular.|Ada had untuk barang bebas cukai yang dibawa keluar, semak dahulu
 珍南海滩|Pantai paling meriah di pulau|Pantai pasir putih yang panjang, dengan restoran, hotel dan sukan air. Ramai datang menonton matahari terbenam.|Mandi laut pada waktu petang dan tunggu matahari terbenam
@@ -1367,6 +1426,19 @@ ViTrox College|Kolej di dalam taman perindustrian|Kolej swasta yang ditubuhkan o
 峇眼阿占|Tepi laut Butterworth|Kawasan lama di utara Butterworth dengan pemandangan George Town di seberang laut.|Matahari terbenam di Pantai Bersih
 `;
 const SPOT_EN=`
+居林|Kedah's southern gateway|Kulim borders the Penang mainland. Once known for rubber and tin, it now sends many commuters to Penang every day.|There are orchards and recreational forests outside town
+居林科技园|The country's first high-tech park|Set up in 1996, Kulim Hi-Tech Park was Malaysia's first high-technology industrial park. It makes wafers, solar cells and electronic parts.|Roads are busy at the start and end of shifts
+华玲|Hill town and hot springs|A hill town near the Thai border, ringed by limestone hills, with natural hot springs nearby.|An early morning soak is best
+北方大学|A university in the forest|Founded in 1984 as the country's sixth public university, UUM is known for management studies. Its 1,061-hectare campus in Sintok lies near the Thai border, surrounded by greenery.|The campus is large, so go by car or bicycle
+亚罗士打塔|Paddy fields from above|This 165.5-metre telecoms tower is shaped like a bundle of rice stalks. The deck looks out over fields on every side.|Go up at dusk for the sunset and the city lights
+亚罗士打|The capital of Kedah|Kedah's royal town and seat of government, with an old palace, shophouses and the lively Pekan Rabu market.|Try the local laksa and traditional sweets
+查希尔清真寺|Five black domes|Completed in 1912, it is one of Malaysia's oldest and most beautiful mosques, Moorish in style with five large black domes.|Dress modestly and avoid prayer times
+稻米博物馆|The story of rice country|The building looks like a rice basket. Inside, a 360-degree mural of paddy fields tells the history of growing rice.|The caves of Gunung Keriang are next door
+瓜拉吉打码头|Where boats leave for Langkawi|A fishing town with an old fort and seafood. In real life, boats to Langkawi leave daily and take about two and a half hours.|Have a seafood meal before you board
+日莱峰|Kedah's best-known mountain|From the top you see paddy fields and the coast, and on clear days Penang and Langkawi too. The air is cool.|The road is winding, so take care in the rain
+布央谷|A kingdom over a thousand years old|Archaeologists have found many ancient temple remains here, showing that the area was an early centre of sea trade.|See the museum first, then the outdoor ruins
+慕莫|Mangroves at the river mouth|The Merbok estuary has wide mangrove forests and fishing villages, and boat trips for birdwatching.|High tide is best for boats
+双溪大年|One of Kedah's busiest towns|A commercial and industrial town in southern Kedah with close ties to Penang. The northern Komuter trains stop here too.|The old town has plenty of snacks
 瓜埠码头|Langkawi's sea gate|Kuah is the island's largest town, where boats from Kedah and Perlis come in. The direct ferry from Penang stopped with the pandemic, so today people fly from Penang or take a boat from Kedah or Perlis.|Eagle Square is a few steps from the jetty
 免税购物城|Shopping on a duty-free island|Langkawi became duty-free in 1987. Chocolate, kitchenware and perfume are popular buys.|There are limits on taking duty-free goods off the island, so check first
 珍南海滩|The island's liveliest beach|A long stretch of white sand with restaurants, hotels and water sports. Crowds gather for the sunset.|Swim in the afternoon and stay for sunset
