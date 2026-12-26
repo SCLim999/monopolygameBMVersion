@@ -60,7 +60,7 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <div id="hud" hidden><div id="chips"></div><div id="lf"><button id="date"></button><div class="rw"><button id="wx"></button><button id="cpi"></button></div><div id="luck"></div></div>
 <div id="tools"><button id="t-map" aria-label="看全图"><svg class="i"><path d="M3 6l6-3 8 3 6-3v17l-6 3-8-3-6 3zM9 3v17M17 6v17"/></svg></button><button id="t-in" aria-label="拉近"><svg class="i"><circle cx="11" cy="11" r="7"/><path d="M16 16l6 6M8 11h6M11 8v6"/></svg></button><button id="t-out" aria-label="拉远"><svg class="i"><circle cx="11" cy="11" r="7"/><path d="M16 16l6 6M8 11h6"/></svg></button><button id="t-spd" aria-label="速度"><b>1×</b></button></div>
 <div id="fx"></div><div id="coach" class="act" hidden><div id="hole"></div><div id="cb"></div></div><div id="say" class="act" hidden></div><div id="dn"></div>
-<div id="bar"><button class="m" id="b-card"><svg class="i"><rect x="3" y="5" width="12" height="17" rx="2"/><path d="M9 3l11 3-3 15"/></svg>卡片</button><button class="m" id="b-stock"><svg class="i"><path d="M3 3v20h20M7 17l5-6 4 3 6-8"/></svg>股市</button><button id="roll">掷骰子<small></small></button><button class="m" id="b-rich"><svg class="i"><path d="M3 23V11l7-5v17M10 23V3h12v20zM14 8h4M14 13h4M14 18h4"/></svg>资产</button><button class="m" id="b-menu"><svg class="i"><path d="M4 6h18M4 13h18M4 20h18"/></svg>菜单</button></div></div>
+<div id="bar"><button class="m" id="b-card"><svg class="i"><rect x="3" y="5" width="12" height="17" rx="2"/><path d="M9 3l11 3-3 15"/></svg>卡片</button><button class="m" id="b-stock"><svg class="i"><path d="M3 3v20h20M7 17l5-6 4 3 6-8"/></svg>股市</button><button id="roll"><svg viewBox="0 0 64 40" aria-hidden="true"><g transform="rotate(-10 20 22)"><rect x="6" y="8" width="27" height="27" rx="7" fill="#fff"/><circle cx="13" cy="15" r="2.7"/><circle cx="26" cy="15" r="2.7"/><circle cx="19.500" cy="21.500" r="2.700"/><circle cx="13" cy="28" r="2.7"/><circle cx="26" cy="28" r="2.7"/></g><g transform="rotate(12 46 20)"><rect x="34" y="6" width="25" height="25" rx="7" fill="#ffe9a8"/><circle cx="41" cy="13" r="2.7"/><circle cx="46.500" cy="18.500" r="2.700"/><circle cx="52" cy="24" r="2.7"/></g></svg><span>掷骰子</span><small></small></button><button class="m" id="b-rich"><svg class="i"><path d="M3 23V11l7-5v17M10 23V3h12v20zM14 8h4M14 13h4M14 18h4"/></svg>资产</button><button class="m" id="b-menu"><svg class="i"><path d="M4 6h18M4 13h18M4 20h18"/></svg>菜单</button></div></div>
 <style>
 #veil{position:absolute;inset:0;background:rgba(30,20,30,.35);display:flex;align-items:flex-end;justify-content:center}
 #sheet{width:min(100%,540px);max-height:86%;overflow-y:auto;overscroll-behavior:contain;background:var(--tile) 0 0/18px 18px repeat-x,var(--paper);padding:32px 18px 0;animation:up .22s ease-out}@keyframes up{from{transform:translateY(60px);opacity:.3}}
@@ -81,6 +81,59 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke
 </style>
 <div id="veil" hidden><div id="sheet" role="dialog" aria-modal="true"></div></div>
 <style>#cap{position:absolute;left:12px;right:12px;bottom:calc(20px + var(--b));margin:auto;max-width:520px;background:var(--paper);border-radius:18px;padding:12px 14px 14px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 0 #d9c6a4}#cap span{flex:1}#cap b{display:block;font-size:19px;line-height:1.25}#cap small{color:var(--soft);font-size:14px}</style><div id="cap" hidden></div>
+<style>
+/* ===== 2.5 界面：立体、圆润、有弹性 ===== */
+:root{--edge:#e2cfa8;--card:linear-gradient(#fffdf7,#fff3dc);--lift:0 5px 0 var(--edge),0 12px 22px rgba(60,30,20,.24);--gold:#ffd45a;--deep:#5a1c3c}
+button{transition:transform .12s cubic-bezier(.3,1.6,.5,1),box-shadow .12s,filter .12s}
+.btn{border-radius:18px;font-size:17px;background:linear-gradient(#f2558a,#d02a62);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.08),0 5px 0 #8f1c45,0 10px 16px rgba(80,20,40,.25)}
+.btn:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 1px 0 #8f1c45}
+.btn.alt{background:linear-gradient(#fff,#fbeed3);color:var(--ink);box-shadow:inset 0 2px 0 #fff,0 5px 0 #d3bb8c,0 10px 16px rgba(80,50,20,.16)}.btn.alt:active{box-shadow:inset 0 2px 0 #fff,0 1px 0 #d3bb8c}
+/* 标题 */
+#title h1{background:none;color:#fff;-webkit-text-stroke:12px #c3235c;filter:drop-shadow(0 4px 0 #7d1440) drop-shadow(0 12px 14px rgba(60,10,30,.35))}
+#title header p{background:linear-gradient(#ffe48a,#ffc02e);box-shadow:0 4px 0 #c98a00;padding:4px 18px}
+#setup{border-radius:28px 28px 0 0;background:var(--tile) 0 0/18px 18px repeat-x,var(--card);box-shadow:0 -10px 30px rgba(30,20,40,.25);overflow:hidden}
+#lang button,.seg button{border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px #ecdcbb,0 3px 0 #ecdcbb}#lang .on{background:linear-gradient(#17a09c,#0c7576);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 3px 0 #07494b}.seg button.on{background:linear-gradient(#ffe07a,#ffbf26);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 3px 0 #c98a00}
+#pick{gap:8px}#pick button{grid-template-columns:32px 1fr;font-size:12.5px;letter-spacing:-.02em;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1.5px #ecdcbb,0 4px 0 #ecdcbb;padding:3px 4px 4px}#pick .me{background:linear-gradient(#f2558a,#d02a62);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 4px 0 #8f1c45}#pick .ai{background:linear-gradient(#17a09c,#0c7576);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 4px 0 #07494b}
+html[lang=zh-Hans] #pick button{white-space:nowrap}#pick .lkd i{white-space:normal;font-size:11.5px;line-height:1.2}
+/* 玩家面板 */
+#chips{gap:8px}#chips button{position:relative;border:0;border-radius:18px;background:var(--card);padding:4px 8px 4px 4px;box-shadow:inset 0 0 0 2.5px var(--c),0 4px 0 color-mix(in srgb,var(--c) 65%,#2a1020),0 9px 16px rgba(50,20,20,.22)}
+#chips button.on{background:linear-gradient(#fff3c4,#ffd860);transform:translateY(5px) scale(1.05)}#chips button.on::after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--c);border-bottom:0;animation:nod .8s ease-in-out infinite alternate}@keyframes nod{to{transform:translateY(4px)}}
+#chips img{border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff,color-mix(in srgb,var(--c) 45%,#fff));box-shadow:0 0 0 2px #fff}
+#chips em{font-weight:700;color:var(--ink);font-size:12.5px}#chips b{margin-top:2px;padding:1px 9px;border-radius:99px;background:var(--deep);color:var(--gold);font-size:13.5px;letter-spacing:.01em}
+@media(max-width:560px){#chips button{padding:4px 3px 5px}#chips img{width:42px;height:42px;object-position:center;margin-top:-1px}#chips em{display:block;margin-top:1px;line-height:1.25}#chips b{padding:1px 4px;font-size:12.5px;width:100%}}
+/* 左右小工具 */
+#lf{top:calc(116px + var(--t))}#tools{top:calc(116px + var(--t))}
+#date{border-radius:16px;background:linear-gradient(#17a09c,#0b6b6d);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 4px 0 #064446,0 8px 14px rgba(10,50,50,.25);padding:6px 14px}
+#wx,#cpi,#luck{border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 2px #fff,0 3px 0 var(--edge),0 7px 12px rgba(60,30,20,.16)}#luck{padding:5px 12px 7px}#luck u{height:8px}
+#tools button{border-radius:50%;width:48px;height:48px;background:var(--card);color:#0b6b6d;box-shadow:inset 0 0 0 2.5px #fff,0 4px 0 var(--edge),0 8px 14px rgba(60,30,20,.2)}#tools button:active,#bar .m:active{transform:translateY(3px) scale(.97)}
+/* 底部操作台 */
+#bar{left:8px;right:8px;bottom:calc(8px + var(--b));max-width:540px;margin:auto;padding:12px 12px 14px;border-radius:26px;gap:9px;background:var(--card);box-shadow:inset 0 0 0 3px #fff,0 6px 0 var(--edge),0 16px 28px rgba(50,25,20,.3)}
+#bar .m{min-height:62px;border-radius:18px;color:#fff;gap:1px;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 4px 0 var(--d);background:linear-gradient(var(--a),var(--e))}#b-card{--a:#ff9a4a;--e:#e0590c;--d:#963603}#b-stock{--a:#3aa6ee;--e:#1767b8;--d:#0c4079}#b-rich{--a:#35b98c;--e:#0f7d5a;--d:#07503a}#b-menu{--a:#a07be8;--e:#6a45b8;--d:#412678}
+#roll{width:122px;height:104px;margin:-48px 0 0;border-radius:32px;background:radial-gradient(circle at 50% 18%,#ff86ad,#dc2f69 62%,#c01f58);box-shadow:inset 0 3px 0 rgba(255,255,255,.55),0 7px 0 #8a1741,0 0 0 5px #fff,0 16px 24px rgba(120,20,60,.38);display:grid;justify-items:center;align-content:center}#roll svg{width:62px;height:38px;fill:#5a1230;margin-bottom:-1px}#roll span{font-size:24px;line-height:1}#roll small{font-size:12.5px;opacity:.95}
+#roll:active{transform:translateY(5px) scale(.98);box-shadow:inset 0 3px 0 rgba(255,255,255,.4),0 2px 0 #8a1741,0 0 0 5px #fff}#roll:not(:disabled) svg{animation:shake 2.6s ease-in-out infinite}@keyframes shake{0%,72%,100%{transform:none}78%{transform:rotate(-9deg) translateY(-3px)}85%{transform:rotate(8deg) translateY(-4px)}92%{transform:rotate(-4deg)}}
+#dn{bottom:calc(150px + var(--b));gap:8px}#dn button{background:var(--card);box-shadow:inset 0 0 0 2px #fff,0 4px 0 var(--edge),0 8px 12px rgba(60,30,20,.2)}#dn .on{background:linear-gradient(#ffe07a,#ffbf26);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 4px 0 #c98a00}#dn .cab{background:linear-gradient(#17a09c,#0c7576);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 4px 0 #07494b}#dn .cab:disabled{background:#4d5c5b;box-shadow:0 4px 0 #2f3a39}
+/* 说话泡泡 */
+#say{bottom:calc(210px + var(--b));border-radius:24px;border:3px solid var(--c);background:var(--card);box-shadow:0 5px 0 color-mix(in srgb,var(--c) 60%,#2a1020),0 14px 24px rgba(50,25,20,.28);animation:pop .3s cubic-bezier(.3,1.7,.5,1);padding:8px 20px 8px 8px}#say img{border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff,color-mix(in srgb,var(--c) 45%,#fff))}
+@keyframes pop{from{transform:scale(.7) translateY(24px);opacity:0}}
+/* 卡片 */
+#veil{background:radial-gradient(circle at 50% 30%,rgba(40,20,45,.18),rgba(40,16,40,.55));padding:0 8px calc(8px + var(--b))}
+#sheet{border-radius:28px;border:4px solid #fff;background:var(--tile) 0 0/20px 20px repeat-x,var(--card);box-shadow:0 7px 0 var(--edge),0 22px 44px rgba(40,15,30,.42);padding:34px 18px 0;animation:rise .34s cubic-bezier(.25,1.45,.45,1)}@keyframes rise{from{transform:translateY(90px) scale(.93);opacity:0}}
+#sheet h2{color:#4a1531}.bt{background:linear-gradient(rgba(255,243,220,0),#fff3dc 14px);padding:14px 0 18px;margin:8px -4px 0;padding-inline:4px}#sheet>:last-child:not(.bt){margin-bottom:18px}
+.hd img{border-radius:24px;border:4px solid #fff;background:radial-gradient(circle at 50% 30%,#fff,var(--c,#f3e7cf));box-shadow:0 4px 0 var(--edge)}
+.ls>button,.ls>div,.as>div{background:#fff;border-radius:18px;box-shadow:inset 0 0 0 1.5px #f0e2c4,0 4px 0 #ecdcb8}.ls{gap:11px}.as{gap:13px}.ls>button:active{transform:translateY(3px);box-shadow:inset 0 0 0 1.5px #f0e2c4,0 1px 0 #ecdcb8}.ls>button b{color:#b8174f}.bar{height:14px;border-radius:9px;background:#f3e7cf}
+.kv{background:#fff;border-radius:18px;padding:12px 14px;box-shadow:inset 0 0 0 1.5px #f0e2c4}.kv b{color:#0b6b6d}
+.num button{background:#fff;border-radius:16px;box-shadow:inset 0 0 0 1.5px #f0e2c4,0 4px 0 #ecdcb8}.num .on{background:linear-gradient(#ffe07a,#ffbf26)}
+.gf button,.wr button,.fg button,.who button{background:#fff;border-radius:20px;box-shadow:inset 0 0 0 1.5px #f0e2c4,0 4px 0 #ecdcb8}.who button{border-radius:16px}.who .on,.wr .on{box-shadow:inset 0 0 0 3px var(--pink),0 4px 0 #a9235a}.gf button{animation:wob 1.6s ease-in-out infinite}.gf button:nth-child(2){animation-delay:.2s}.gf button:nth-child(3){animation-delay:.4s}@keyframes wob{0%,70%,100%{transform:none}78%{transform:rotate(-5deg)}86%{transform:rotate(5deg)}}
+.ct h2,.lk{animation:pop .45s cubic-bezier(.3,1.8,.5,1) backwards}.ct h2{animation-delay:.08s}.ct>img{animation:drop .5s cubic-bezier(.3,1.6,.5,1) backwards}@keyframes drop{from{transform:translateY(-50px) scale(.6);opacity:0}}
+.lk{padding:5px 20px;font-size:16px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 4px 0 rgba(60,10,40,.45)}.lk.g{background:linear-gradient(#f2558a,#d02a62)}.lk.b{background:linear-gradient(#66708c,#434a60)}
+.sp{border-radius:20px;background:linear-gradient(#e6f8f4,#d2efe8);box-shadow:inset 0 0 0 1.5px #b9e0d7}.tip{border-radius:16px;background:linear-gradient(#fff6d6,#ffeaa8);box-shadow:inset 0 0 0 1.5px #f3d47c}
+#cb{border-radius:26px;border:4px solid #fff;background:var(--card);box-shadow:0 7px 0 var(--edge),0 18px 34px rgba(30,10,30,.4)}#cap{border-radius:24px;border:3px solid #fff;background:var(--card)}
+.fl{font-size:32px;-webkit-text-stroke-width:8px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}@keyframes fl{0%{opacity:0;margin-top:26px;transform:translate(-50%,-50%) scale(.4)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.18)}28%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;margin-top:-84px}}
+#load{background:radial-gradient(circle at 50% 40%,#b9ecf2,#5fc4dc);color:#0b4f5a}
+/* 电脑大画面 */
+@media(min-width:900px){#chips{max-width:900px}#chips button{padding:6px 14px 6px 6px;gap:10px}#chips img{width:56px;height:56px}#chips em{font-size:15px}#chips b{font-size:16px;padding:2px 12px}#lf,#tools{top:116px}#lf{left:20px}#tools{right:20px}#bar{bottom:20px;max-width:600px}#dn{bottom:168px}#say{bottom:230px}#setup{border-radius:28px;margin-bottom:20px}#sheet{width:560px}}
+@media(max-height:700px){#roll{height:92px;margin-top:-36px}#bar{padding:9px 10px 11px}#dn{bottom:calc(134px + var(--b))}}
+</style>
 <div id="load">正在铺路、种树、起楼…</div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>

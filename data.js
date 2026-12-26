@@ -6,7 +6,8 @@ const GI=a=>a.map(p=>GEO(p[0]+100,p[1]+5)), GM=a=>a.map(p=>GEO(p[0]+100,p[1]+5,1
 // 区域：同区地产越多，过路费越高
 const ZONES = {
   gt:{n:'乔治市',c:'#d8336b'}, nb:{n:'北海滩',c:'#1a8fd1'}, hill:{n:'山区',c:'#6b4fb3'}, bp:{n:'浮罗山背',c:'#4c9a3a'},
-  bl:{n:'东南岛',c:'#e8730c'}, sps:{n:'威南',c:'#b3472f'}, spt:{n:'威中',c:'#0f8f8c'}, spu:{n:'威北',c:'#8a7a14'}
+  bl:{n:'东南岛',c:'#e8730c'}, sps:{n:'威南',c:'#b3472f'}, spt:{n:'威中',c:'#0f8f8c'}, spu:{n:'威北',c:'#8a7a14'},
+  lk:{n:'兰卡威',c:'#c07a00'}
 };
 const L=(n,bm,z,p)=>({t:'land',n,bm,zn:z,p}), T=(t,n,bm)=>({t,n,bm}), E=(n,bm,p,m)=>({t:'ent',n,bm,p,m});
 const ch=()=>T('chance','机会','Peluang'), fa=()=>T('fate','命运','Nasib'), nw=()=>T('news','新闻','Berita'),
@@ -29,13 +30,13 @@ const SEGS = [
  {a:'bp',b:'bl',p:GI([[.218,.367],[.208,.338],[.212,.309],[.236,.297],[.264,.303]]),
   t:[ch(),L('浮罗勿洞','Pulau Betong','bp',1100),T('night','榴梿园','Kebun Durian'),L('直落公芭','Teluk Kumbar','bl',1500),fd('prawn','fish','satay'),fa(),E('槟城机场','Lapangan Terbang',3200,'plane')]},
  {a:'bl',b:'bm',name:'走二桥，游威南',p:[...GI([[.264,.303],[.279,.287],[.300,.279]]),...GM([[.350,.262],[.400,.246],[.426,.236],[.442,.212],[.452,.176],[.475,.157],[.499,.170],[.505,.215],[.500,.262],[.494,.305],[.484,.337],[.466,.355]])],
-  t:[L('峇都茅','Batu Maung','bl',1900),ch(),...[1,2,3,4,5,6,7,8].map(()=>sea('二桥')),T('toll','二桥收费站','Tol Jambatan Kedua'),L('峇都交湾','Batu Kawan','sps',2400),E('ViTrox','ViTrox Campus 2.0, Batu Kawan',3500,'vitrox'),T('college','ViTrox College','Batu Kawan'),
-     L('桂花城','Bandar Cassia','sps',2100),ml('Design Village','Design Village, Batu Kawan','#e8730c'),fd('crab','roti','kaya'),ch(),L('高渊','Nibong Tebal','sps',1500),nw(),L('爪夷','Jawi','sps',1300),sh(),L('双溪峇甲','Sungai Bakap','sps',1400),T('jail','扣留所','Lokap'),fa(),L('新邦安拔','Simpang Ampat','sps',1700),L('武吉淡汶','Bukit Tambun','sps',1600),L('柔府','Juru','spt',1800),fd('kway','curry','tausar'),T('school','明德正校','SJK(C) Beng Teik, Bukit Mertajam')]},
+  t:[L('峇都茅','Batu Maung','bl',1900),ch(),...[1,2,3,4,5,6,7,8].map(()=>sea('二桥')),T('toll','二桥收费站','Tol Jambatan Kedua'),L('峇都交湾','Batu Kawan','sps',2400),L('峇都交湾工业区','Kawasan Industri Batu Kawan','sps',2800),E('ViTrox','ViTrox Campus 2.0, Batu Kawan',3500,'vitrox'),T('college','ViTrox College','Batu Kawan'),
+     L('桂花城','Bandar Cassia','sps',2100),ml('Design Village','Design Village, Batu Kawan','#e8730c'),fd('crab','roti','kaya'),L('高渊','Nibong Tebal','sps',1500),nw(),L('爪夷','Jawi','sps',1300),sh(),L('双溪峇甲','Sungai Bakap','sps',1400),T('jail','扣留所','Lokap'),fa(),L('新邦安拔','Simpang Ampat','sps',1700),L('武吉淡汶','Bukit Tambun','sps',1600),L('柔府','Juru','spt',1800),fd('kway','curry','tausar'),T('school','明德正校','SJK(C) Beng Teik, Bukit Mertajam')]},
  {a:'bl',b:'perai',name:'走一桥，直达北赖',p:[...GI([[.264,.303],[.283,.322],[.289,.343],[.303,.354]]),...GM([[.345,.357],[.388,.361]])],
-  t:[L('峇央峇鲁','Bayan Baru','bl',2500),L('皇后湾','Queensbay','bl',2900),ml('皇后湾广场','Queensbay Mall','#1a8fd1'),L('牛汝莪','Gelugor','bl',2300),ml('The Waterfront Shoppes','The Light City, Gelugor','#22a39a'),sea('一桥'),sea('一桥'),sea('一桥'),sea('一桥'),T('toll','一桥收费站','Tol Jambatan')]},
+  t:[L('峇央峇鲁工业区','Kawasan Industri Bayan Baru','bl',2700),L('峇央峇鲁','Bayan Baru','bl',2500),L('皇后湾','Queensbay','bl',2900),ml('皇后湾广场','Queensbay Mall','#1a8fd1'),L('牛汝莪','Gelugor','bl',2300),ml('The Waterfront Shoppes','The Light City, Gelugor','#22a39a'),sea('一桥'),sea('一桥'),sea('一桥'),sea('一桥'),T('toll','一桥收费站','Tol Jambatan')]},
  {a:'bm',b:'perai',name:'往北赖',p:GM([[.466,.355],[.440,.353],[.415,.363],[.388,.361]]),t:[Object.assign(E('大山脚火车站','Stesen KTM Bukit Mertajam',2800,'bmrail'),{key:'rail'}),L('武吉丁雅','Bukit Tengah','spt',1700),L('诗布朗再也','Seberang Jaya','spt',1900),ml('双威嘉年华广场','Sunway Carnival Mall','#8b45c9'),L('峇东埔','Permatang Pauh','spt',1500)]},
  {a:'bm',b:'bw',name:'往威北',p:GM([[.466,.355],[.492,.374],[.503,.408],[.503,.450],[.494,.492],[.464,.523],[.428,.522],[.405,.490],[.400,.450],[.382,.411]]),
-  t:[L('武拉必','Berapit','spt',1600),ch(),L('孟光','Mengkuang','spt',1400),sh(),fa(),ch(),L('打昔汝莪','Tasek Gelugor','spu',1200),fd('lemak','mee','satay'),T('lotto','稻田乐园','Sawah Padi'),nw(),L('槟榔东海','Pinang Tunggal','spu',1300),L('甲抛峇底','Kepala Batas','spu',1600),T('hosp','医院','Hospital'),ch(),L('柏淡','Bertam','spu',1500),T('bank','银行','Bank'),fd('kandar','kuih','kaya'),L('峇眼阿占','Bagan Ajam','spu',1700)]},
+  t:[L('武拉必','Berapit','spt',1600),ch(),L('孟光','Mengkuang','spt',1400),sh(),fa(),ch(),L('打昔汝莪','Tasek Gelugor','spu',1200),fd('lemak','mee','satay'),T('lotto','稻田乐园','Sawah Padi'),nw(),L('槟榔东海','Pinang Tunggal','spu',1300),L('甲抛峇底','Kepala Batas','spu',1600),T('hosp','医院','Hospital'),L('柏淡','Bertam','spu',1500),T('bank','银行','Bank'),fd('kandar','kuih','kaya'),L('峇眼阿占','Bagan Ajam','spu',1700),L('北海工业区','Kawasan Industri Butterworth, Mak Mandin','spu',2200)]},
  {a:'perai',b:'bw',p:GM([[.388,.361],[.391,.386],[.382,.411]]),t:[fa(),E('北海中环','Penang Sentral',3000,'train')]},
  {a:'bw',b:'dock',p:[...GM([[.382,.411],[.366,.416]]),...GI([[.350,.417],[.337,.415]])],t:[Object.assign(sea('渡轮'),{fer:1}),Object.assign(sea('渡轮'),{fer:1}),Object.assign(sea('渡轮'),{fer:1})]}
 ];
@@ -52,8 +53,13 @@ function cat(pts,closed){ // 平滑曲线采样
   for(let i=0;i<(closed?n:n-1);i++)for(let k=0;k<16;k++){const t=k/16,[a,b,c,d]=[g(i-1),g(i),g(i+1),g(i+2)];
     o.push([0,1].map(j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t)));}
   if(!closed)o.push(pts[n-1]);return o}
+// 兰卡威：独立的一圈，坐船或搭飞机才到得了。位置拉近了，实际上在槟城北边一百多公里
+const LKC=[-17,-45], ell=(d,rx,rz)=>[LKC[0]+Math.cos(d*Math.PI/180)*rx,LKC[1]+Math.sin(d*Math.PI/180)*rz];
+const LKT=[Object.assign(T('pier','瓜埠码头','Jeti Kuah'),{key:'lkp'}),ml('免税购物城','Kedai Bebas Cukai, Kuah','#c07a00'),ch(),L('珍南海滩','Pantai Cenang','lk',2700),Object.assign(T('lair','兰卡威机场','Lapangan Terbang Langkawi'),{key:'lka'}),fd('laksa','fish','cendol'),
+ E('兰卡威缆车','Langkawi SkyCab',3200,'skycab'),L('七仙井','Telaga Tujuh','lk',1700),L('黑沙滩','Pantai Pasir Hitam','lk',1500),L('丹绒鲁','Tanjung Rhu','lk',2400),L('基林湿地','Kilim','lk',1600),E('巨鹰广场','Dataran Lang',2800,'eagle')];
+const LKI=[1,.95,1.04,.97,1.05,1,.94,1.03,.98,1.06,.96,1.02,1,.95,1.05,.98].map((k,i)=>ell(i*22.5,11.4*k,9.8*k));
 const inPoly=(x,z,P)=>{let r=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[i],[c,d]=P[j];if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)r=!r}return r};
-const isleP=cat(ISLE,1), mainP=cat(MAIN,1), onLand=(x,z)=>inPoly(x,z,isleP)||inPoly(x,z,mainP);
+const isleP=cat(ISLE,1), mainP=cat(MAIN,1), lkP=cat(LKI,1), onLand=(x,z)=>inPoly(x,z,isleP)||inPoly(x,z,mainP)||inPoly(x,z,lkP);
 const N=[]; // 所有节点 {t,n,x,z,next[],px,pz}
 { const id={};for(const k in HUB){id[k]=N.length;N.push(Object.assign(HUB[k],{next:[],key:k}))}
   for(const s of SEGS){const c=cat(s.p),len=[0];for(let i=1;i<c.length;i++)len.push(len[i-1]+Math.hypot(c[i][0]-c[i-1][0],c[i][1]-c[i-1][1]));
@@ -62,6 +68,8 @@ const N=[]; // 所有节点 {t,n,x,z,next[],px,pz}
     const A=N[id[s.a]],Z=N[id[s.b]];[A.x,A.z]=c[0];[Z.x,Z.z]=c[c.length-1];
     for(let i=0;i<ids.length-1;i++)N[ids[i]].next.push(ids[i+1]);
     if(s.name)(A.ways=A.ways||[]).push(s.name);s.ids=ids}
+  // 兰卡威加在最后面，其他格子的编号不变，旧存档照样能用
+  {const m=LKT.length,c=cat([...Array(m)].map((u,i)=>ell(40+i*360/m,6.7,5.3)),1);c.push(c[0]);const f=N.length;LKT.forEach((t,i)=>{const[x,z]=c[i*16];N.push(Object.assign(t,{x,z,next:[f+(i+1)%m]}))});SEGS.push({a:'lk',b:'lk',t:LKT,curve:c,gap:3.1,ids:LKT.map((t,i)=>f+i)})}
   N.forEach((n,i)=>n.id=i);
   // 地块：自动找离道路最远、又在陆地上的一侧
   const has=t=>!['chance','fate','news','pts','toll'].includes(t);
@@ -70,6 +78,8 @@ const N=[]; // 所有节点 {t,n,x,z,next[],px,pz}
       if(![[1.5,0],[-1.5,0],[0,1.5],[0,-1.5]].every(([u,v])=>onLand(x+u,z+v)))continue;
       let d=3.2;for(const q of road)d=Math.min(d,Math.max(Math.abs(q[0]-x),Math.abs(q[1]-z))+.45);for(const m of N){if(m!==n)d=Math.min(d,Math.max(Math.abs(m.x-x),Math.abs(m.z-z)));if(m.px!==undefined)d=Math.min(d,Math.max(Math.abs(m.px-x),Math.abs(m.pz-z)))}
       const sc=d-(r-2.35)*.12-(z>n.z?.12:0);if(sc>best){best=sc;n.px=x;n.pz=z;n.sc=d}}}
+  // 兰卡威的地块都放在路的外侧，中间留给山和跑道
+  for(const n of LKT)if(has(n.t)){const u=n.x-LKC[0],v=n.z-LKC[1],l=Math.hypot(u,v);n.px=n.x+u/l*2.45;n.pz=n.z+v/l*2.45;n.sc=2}
 }
 // 铁路：w 往北海，n 往威北和玻璃市，s 往威南和霹雳。都从大山脚火车站出发
 const RAIL={w:[[28.5,-1.75],[26.6,-1.85],[24.75,-2.3],[23.1,-3.3],[21,-5.4],[19.2,-7.1],[18.6,-8.6]],
@@ -123,8 +133,8 @@ const RULES={
  zoo:{n:'热闹过头',d:'突发事件多一倍，什么事都可能发生。'}, classic:{n:'经典',d:'没有特别规则，靠真本事。'}};
 // ===== 电脑对手性格：k=买地时留多少钱，card=用卡机会，stk=买股票机会 =====
 const TYPES={
- buy:{n:'买地狂',d:'看到空地就想买，常常花到没钱。',k:.3,card:38,stk:25}, safe:{n:'存钱派',d:'钱包看得很紧，慢慢来。',k:2.2,card:25,stk:25},
- stock:{n:'股票迷',d:'有钱就丢进股市。',k:1.2,card:30,stk:75}, prank:{n:'捣蛋鬼',d:'最爱用卡片作弄人。',k:1,card:80,stk:20}};
+ buy:{n:'买地狂',d:'看到空地就想买，常常花到没钱。',k:.5,card:36,stk:25}, safe:{n:'存钱派',d:'钱包看得很紧，慢慢来。',k:2.2,card:25,stk:25},
+ stock:{n:'股票迷',d:'有钱就丢进股市。',k:.9,card:38,stk:55}, prank:{n:'捣蛋鬼',d:'最爱用卡片作弄人。',k:1,card:80,stk:20}};
 // ===== 突发事件 =====
 const SURP={
  swap:{n:'大搬风',d:'一阵怪风，两位玩家交换了位置！'}, robin:{n:'劫富济贫',d:'最有钱的人，请最穷的人吃饭。'},
@@ -174,6 +184,7 @@ const FATE=[
  {s:'算命师说你有贵人，果然收到卡片。',card:1},
  {s:'大雨过后，水沟边捡到一叠点券。',pt:50}];
 const NEWS=[
+ {s:'芯片订单大增，工业区地主每层楼得 RM300。',ind:300},{s:'工业区大停电，工业区地主每层楼损失 RM100。',ind:-100},
  {s:'乔治市入遗周年庆，全体地主得奖金。',per:250},{s:'国际芯片大厂到峇都交湾设厂，科技股和威南地价大涨。',stk:[0,.22],z:'sps',zv:.12},{s:'大桥维修，建筑股受惠。',stk:[5,.18]},
  {s:'全球油价上涨，百物涨价。',cpi:.08},{s:'面粉和食油涨价，小贩统统加价。',cpi:.05},{s:'政府推出平价百货，物价回落。',cpi:-.06},
  {s:'新轻快铁路线公布，东南岛地价大涨。',z:'bl',zv:.15},{s:'威北稻田旁要盖新镇，地价上涨。',z:'spu',zv:.15},{s:'浮罗山背民宿爆红，地价上涨。',z:'bp',zv:.15},{s:'乔治市老屋变成抢手货。',z:'gt',zv:.12},{s:'海滩被水母占领，北海滩地价回落。',z:'nb',zv:-.1},{s:'山坡限制发展，山区地价回落。',z:'hill',zv:-.1},
@@ -220,6 +231,19 @@ const SPOT={
  '武吉丁雅':['威中美食区','在大山脚和北赖之间，附近柔府一带餐馆集中，晚上很热闹。','约朋友来吃晚餐'],
  '大山脚':['圣安纳堂与玄天庙','圣安纳堂创于 1846 年，2019 年升格为次级宗座圣殿，每年七月的庆典吸引大批朝圣者。老街的玄天庙是当地华人的信仰中心。','老街小吃便宜又道地'],
  '大山脚火车站':['威省铁路的交汇点','1899 年，北赖到大山脚的铁路通车。今天往巴东勿刹和往怡保的两条北马通勤线，都在这里会合，电动火车也停这一站。','往西一小段就到北海，下车可以转渡轮'],
+ '峇央峇鲁工业区':['槟城制造业的起点','隔壁就是峇六拜自由工业区。它在 1972 年设立，是全国第一个自由贸易区，峇央峇鲁新镇也跟着建起来，农田从此变成工厂和住宅。','上下班时间车很多，记得避开'],
+ '北海工业区':['北海市区旁的老工业区','这里以万满仁（Mak Mandin）工业区为代表，是威省历史较久的工业区之一，靠近码头和铁路，运货方便。','附近的北海老街有很多地道小吃'],
+ '峇都交湾工业区':['威南的新工业重镇','从前以农业为主，现在有许多跨国公司设厂，做半导体、医疗器材和电子产品。ViTrox 的总部也在峇都交湾。','走二桥过来很快，顺便逛 Design Village'],
+ '瓜埠码头':['兰卡威的海上大门','瓜埠是兰卡威最大的市镇，从吉打和玻璃市来的船都在这里靠岸。槟城直达这里的客船在疫情后停航，现在要从槟城飞过去，或到吉打、玻璃市搭船。','下船走几步就到巨鹰广场'],
+ '免税购物城':['免税岛的购物乐趣','兰卡威在 1987 年成为免税岛，巧克力、厨具和香水都是热门手信。','免税品带出岛有限额，先问清楚规定'],
+ '珍南海滩':['岛上最热闹的沙滩','白沙长滩，两旁都是餐馆、酒店和水上活动，傍晚很多人来看日落。','下午玩水，傍晚留下来看日落'],
+ '兰卡威机场':['飞过来最快','机场靠近海边，离珍南海滩不远。从槟城起飞，大约四十分钟就到。','坐靠窗位，降落前可以看到群岛'],
+ '兰卡威缆车':['直上马西冈山','缆车爬上马西冈山，这里的岩石有五亿多年历史。山顶旁有一座弯弯的天空之桥，走在上面像浮在半空。','早上云雾较少，风大时会暂停'],
+ '七仙井':['仙女沐浴的传说','瀑布从山上流下，形成七个相连的水池，传说仙女会来这里沐浴。','石头很滑，穿防滑的鞋子'],
+ '黑沙滩':['沙子为什么是黑的','沙里混有深色矿物，所以沙滩一片黑一片白，像泼了墨。','天晴时黑白对比最明显'],
+ '丹绒鲁':['安静的北岸沙滩','一排木麻黄树、浅浅的海水和远处的石灰岩小岛，比珍南海滩安静得多。','退潮时可以走到沙洲上'],
+ '基林湿地':['红树林里的石灰岩','坐小船穿过红树林水道，两旁是石灰岩山壁和洞穴，常看到老鹰盘旋。兰卡威在 2007 年成为东南亚第一个联合国教科文组织世界地质公园，这里是其中一区。','选不喂老鹰的船家，对生态比较好'],
+ '巨鹰广场':['兰卡威的标志','码头旁的巨鹰雕像张开翅膀迎接访客。相传兰卡威的名字就来自马来文的老鹰和红褐色。','早上顺光，拍照最漂亮'],
  '武拉必':['大山脚山与 Cherok Tokun','大山脚山高 545 米，是威省最高点。山脚的森林公园有溪流、大树和登山步道。','清晨登山，记得带水和防蚊液'],
  '峇东埔':['大学城','有玛拉工艺大学分校和理工学院，学生多，平价美食也多。','周末逛夜市'],
  '打昔汝莪':['蛤蟆山 Frog Hill','废弃矿场留下的蓝绿色水塘，配上红褐色土坡，像外星地貌，是热门拍照点。','穿防滑鞋，水塘很深，不要下水'],
@@ -250,7 +274,7 @@ const SPOT={
 // 世界旅客：[城市, 当地语言的问候]
 const WORLD=[['东京','Konnichiwa!'],['首尔','Annyeonghaseyo!'],['台北','Lí hó!'],['香港','Néih hóu!'],['上海','Nǐ hǎo!'],['曼谷','Sawasdee!'],['新加坡','Hello!'],['雅加达','Halo!'],['胡志明市','Xin chào!'],['金奈','Vanakkam!'],['迪拜','Marhaba!'],['伊斯坦布尔','Merhaba!'],['伦敦','Hello!'],['巴黎','Bonjour !'],['柏林','Hallo!'],['开罗','Ahlan!'],['内罗毕','Jambo!'],['悉尼','G’day!'],['纽约','Hi there!'],['圣保罗','Olá!']];
 // 旅客的心愿：[想做的事, 最适合的区]
-const WISH=[['想看老街和壁画','gt'],['想踏浪晒太阳','nb'],['想上山吹凉风','hill'],['想到果园吃榴梿','bp'],['想逛商场买手信','bl'],['想看红树林和萤火虫','sps'],['想拜访老教堂和老庙','spt'],['想看稻田风光','spu']];
+const WISH=[['想看老街和壁画','gt'],['想踏浪晒太阳','nb'],['想上山吹凉风','hill'],['想到果园吃榴梿','bp'],['想逛商场买手信','bl'],['想看红树林和萤火虫','sps'],['想拜访老教堂和老庙','spt'],['想看稻田风光','spu'],['想跳岛看海','lk']];
 const QUIZ=[
  ['机器视觉系统用什么来「看」产品？',['相机和影像算法','麦克风和喇叭','温度计','指南针'],'相机拍下影像，再由算法判断有没有瑕疵。'],
  ['电脑最底层用哪两个数字表示资料？',['0 和 1','1 和 2','5 和 10','2 和 8'],'这叫二进制，每一个 0 或 1 是一个位元（bit）。'],
@@ -274,9 +298,10 @@ const KIND={
  home:{n:'住宅',c:'#f3dcc4',r:.8,up:.25,inc:.05,d:'加盖便宜，每月收一点租金。',lv:['空地','甘榜屋','排屋','半独立洋房','公寓','豪华公寓']},
  hotel:{n:'酒店',c:'#f6cfd6',r:1.35,up:.45,inc:0,d:'加盖较贵，过路费最高。',lv:['空地','民宿','精品旅店','商务酒店','度假村','五星酒店']},
  fact:{n:'工厂',c:'#c9d0d4',r:.6,up:.4,inc:.12,d:'过路费低，每月生产收入高。',lv:['空地','小工坊','厂房','装配厂','自动化工厂','智慧工厂']},
+ ind:{n:'工业区',c:'#b9d3df',r:.7,up:.4,inc:.13,d:'每月生产收入高，日夜赶工不受晚上影响。三个工业区连成产业链：拥有两个，生产收入多五成；三个全拿，收入加倍。',lv:['空地','标准厂房','电子厂','封装测试厂','机器人工厂','晶圆厂']},
  park:{n:'公园',c:'#b5dd8c',r:.5,up:.25,inc:0,d:'过路费低，但会拉高你在同区其他地段的过路费，每层一成。来玩的人运气会变好。',lv:['空地','草坪','儿童乐园','花园','水上乐园','主题公园']}
 };
-{ const use={home:'丹绒道光 亚依淡 峇央峇鲁 牛汝莪 桂花城 柏淡 峇东埔 甲抛峇底 峇眼阿占 高渊 浮罗勿洞',hotel:'新关仔角 丹绒武雅 峇都丁宜 皇后湾 直落公芭 北海',fact:'峇六拜 北赖 武吉丁雅 柔府 新邦安拔 峇都交湾',park:'关仔角 直落巴巷 诗布朗再也 孟光 武拉必 打昔汝莪 双溪槟榔'};
+{ const use={home:'丹绒道光 亚依淡 峇央峇鲁 牛汝莪 桂花城 柏淡 峇东埔 甲抛峇底 峇眼阿占 高渊 浮罗勿洞',hotel:'新关仔角 丹绒武雅 峇都丁宜 皇后湾 直落公芭 北海 珍南海滩 丹绒鲁',fact:'峇六拜 北赖 武吉丁雅 柔府 新邦安拔 峇都交湾',ind:'峇央峇鲁工业区 北海工业区 峇都交湾工业区',park:'关仔角 直落巴巷 诗布朗再也 孟光 武拉必 打昔汝莪 双溪槟榔 七仙井 基林湿地'};
   for(const n of N)if(n.t==='land'){n.k='shop';for(const k in use)if(use[k].split(' ').includes(n.n))n.k=k} }
 // ===== 美食：p=价钱 e=效果 v=容器 c=底色 s=配料颜色（画 3D 小模型用） =====
 const EAT={luck:'运气升一级',step:'下次多走 3 步',half:'下次过路费减半',pts:'得 25 点券',clean:'赶走坏神明，并得 10 点券'};
@@ -355,7 +380,7 @@ const WX={
 const DIS={
  flood:{n:'水灾',w:['rain','storm'],z:['gt','sps','spt','spu','bl'],m:3,l:1,d:'低洼地区淹水，停业 2 回合，部分房屋受损。'},
  slide:{n:'山体滑坡',w:['rain','storm'],z:['hill','bp','nb'],m:2,l:1,d:'山路被泥石堵住，附近房屋受损。'},
- gale:{n:'强风暴',w:['storm','cloud'],z:['nb','gt','spu','bl'],m:3,l:1,d:'狂风吹倒大树，掀掉屋顶。'},
+ gale:{n:'强风暴',w:['storm','cloud'],z:['nb','gt','spu','bl','lk'],m:3,l:1,d:'狂风吹倒大树，掀掉屋顶。'},
  fire:{n:'火灾',w:['hot','sun','haze'],z:null,m:1,l:2,d:'一场大火烧掉两层楼。'},
  quake:{n:'地震余波',w:null,z:null,m:2,l:1,d:'邻国地震传来摇晃，楼有裂缝，股市下跌。'},
  dengue:{n:'骨痛热症',w:['rain','cloud'],z:null,m:0,l:0,d:'蚊子肆虐，有人病倒要住院 1 回合。'}

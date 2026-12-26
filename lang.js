@@ -1142,6 +1142,59 @@ SQL 用哪个指令查询资料？|Arahan SQL mana untuk mendapatkan data?|Which
 break 离开循环，continue 才是跳过这一次。|break keluar dari gelung, continue melangkau satu pusingan.|break leaves the loop, continue skips one pass.
 没有返回值的函数，返回类型写什么？|Apakah jenis pulangan bagi fungsi yang tidak memulangkan nilai?|What return type does a function use if it returns nothing?
 void 表示函数做完就好，不交回结果。|void bermaksud fungsi tidak memulangkan hasil.|void means the function returns no result.
+峇央峇鲁工业区|Kawasan Industri Bayan Baru|Bayan Baru Industrial Area
+北海工业区|Kawasan Industri Butterworth|Butterworth Industrial Area
+峇都交湾工业区|Kawasan Industri Batu Kawan|Batu Kawan Industrial Area
+工业区|Industri|Industrial
+工业区：|Kawasan industri:|Industrial areas:
+峇央峇鲁、北海和峇都交湾各有一个。拥有两个，生产收入多五成；三个全拿，收入加倍。|Ada satu di Bayan Baru, Butterworth dan Batu Kawan. Miliki dua untuk 50% lebih hasil pengeluaran, ketiga-tiganya untuk hasil berganda.|There is one each in Bayan Baru, Butterworth and Batu Kawan. Own two for 50% more production income, all three to double it.
+每月生产收入高，日夜赶工不受晚上影响。三个工业区连成产业链：拥有两个，生产收入多五成；三个全拿，收入加倍。|Hasil pengeluaran bulanan tinggi dan tidak terjejas pada waktu malam. Rantaian tiga kawasan: miliki dua untuk 50% lebih hasil, ketiga-tiganya untuk hasil berganda.|High monthly production income, day and night. The three areas form a supply chain: own two for 50% more, all three to double it.
+标准厂房|Kilang standard|Standard factory
+电子厂|Kilang elektronik|Electronics plant
+封装测试厂|Kilang pembungkusan dan ujian|Assembly and test plant
+机器人工厂|Kilang robot|Robotics factory
+晶圆厂|Kilang wafer|Wafer fab
+三个工业区到手，产业链完成！工业区收入加倍。|Ketiga-tiga kawasan milik saya, rantaian lengkap! Hasil industri berganda.|All three areas are mine and the chain is complete! Industrial income doubles.
+产业链连上两个工业区，生产收入多五成！|Dua kawasan industri bersambung, hasil pengeluaran naik 50%!|Two industrial areas linked, production income up 50%!
+芯片订单大增，工业区地主每层楼得 RM300。|Tempahan cip melonjak, pemilik kawasan industri dapat RM300 setiap tingkat.|Chip orders surge. Industrial landlords get RM300 per level.
+工业区大停电，工业区地主每层楼损失 RM100。|Bekalan elektrik kawasan industri terputus, pemilik rugi RM100 setiap tingkat.|Power cut in the industrial areas. Landlords lose RM100 per level.
+兰卡威|Langkawi|Langkawi
+瓜埠码头|Jeti Kuah|Kuah Jetty
+免税购物城|Kompleks Bebas Cukai|Duty-Free Centre
+兰卡威机场|Lapangan Terbang Langkawi|Langkawi Airport
+兰卡威缆车|Langkawi SkyCab|Langkawi SkyCab
+巨鹰广场|Dataran Lang|Eagle Square
+珍南海滩|Pantai Cenang|Cenang Beach
+七仙井|Telaga Tujuh|Seven Wells
+黑沙滩|Pantai Pasir Hitam|Black Sand Beach
+丹绒鲁|Tanjung Rhu|Tanjung Rhu
+基林湿地|Kilim|Kilim Mangroves
+想跳岛看海|mahu melawat pulau-pulau|want to go island hopping
+坐船往返槟岛码头。每次经过，领环岛奖金。|Bot ke Pengkalan Weld. Dapat bonus pusingan pulau setiap kali lalu.|Boats to Weld Quay. Collect an island bonus every time you pass.
+搭飞机往返槟城机场。|Penerbangan ke Lapangan Terbang Pulau Pinang.|Flights to Penang Airport.
+海风好舒服，得 15 点券。|Angin laut sungguh nyaman, dapat 15 mata.|Lovely sea breeze, 15 points.
+免税岛，全场五折！|Pulau bebas cukai, semua separuh harga!|Duty-free island, everything half price!
+快船到兰卡威|Bot laju ke Langkawi|Fast boat to Langkawi
+现实中疫情后已停航，游戏里照样开船！|Laluan sebenar terhenti sejak pandemik, tetapi dalam permainan ini bot tetap belayar!|The real route stopped with the pandemic, but it still sails in this game!
+海上看到海豚跳出水面，得 30 点券。|Ikan lumba-lumba melompat dari air, dapat 30 mata.|Dolphins leap out of the water, 30 points.
+浪有点大，晕船了，运气降一级。|Ombak besar, mabuk laut, tuah turun.|Choppy seas and a queasy stomach. Luck goes down.
+船员教你看星星认方向，下次多走 3 步。|Anak kapal mengajar anda membaca bintang, 3 langkah lagi pusingan depan.|The crew teach you to steer by the stars. 3 extra steps next roll.
+在甲板上吹海风，运气升一级！|Bersantai di geladak, tuah naik!|A breezy ride on deck. Luck goes up!
+靠窗位看到整片海岛，得 30 点券。|Nampak semua pulau dari tingkap, dapat 30 mata.|You see all the islands from the window seat, 30 points.
+机上抽奖中了一张卡片！|Menang satu kad dalam cabutan bertuah pesawat!|You win a card in the in-flight lucky draw!
+行李晚到，买了新牙刷，花 RM60。|Bagasi lewat, beli berus gigi baharu, RM60.|Your bag is late, so you buy a toothbrush for RM60.
+飞机早到，心情大好，运气升一级！|Kapal terbang tiba awal, tuah naik!|You land early in a great mood. Luck goes up!
+去兰卡威度假！|Jom bercuti di Langkawi!|Off to Langkawi for a holiday!
+玩够了，回槟城！|Puas bercuti, balik Pulau Pinang!|Holiday over, back to Penang!
+环岛一圈，领奖金 {0}。|Satu pusingan pulau, bonus {0}.|Round the island, {0} bonus.
+要搭飞机到{0}吗？|Terbang ke {0}?|Fly to {0}?
+要坐船到{0}吗？|Naik bot ke {0}?|Take the boat to {0}?
+上去后这回合就不再走了，到了直接处理那一格。| Pergerakan tamat apabila naik, dan petak di destinasi terus dikira.| Boarding ends your move and you land on the tile at your stop.
+不去，继续走|Tidak, teruskan|No, keep going
+出发 {0}|Pergi {0}|Go for {0}
+免费出发|Pergi percuma|Go for free
+兰卡威：|Langkawi:|Langkawi:
+从槟岛码头坐快船，或从槟城机场搭飞机。岛上自成一圈，加盖便宜两成，免税购物城全年五折，每次经过瓜埠码头领环岛奖金。想回来，就到码头或机场。|Naik bot laju dari Pengkalan Weld atau terbang dari Lapangan Terbang Pulau Pinang. Pulau ini satu pusingan tersendiri. Bina 20% lebih murah, Kompleks Bebas Cukai sentiasa separuh harga, dan bonus setiap kali lalu Jeti Kuah. Untuk pulang, pergi ke jeti atau lapangan terbang.|Take the fast boat from Weld Quay or fly from Penang Airport. The island is its own loop. Building costs 20% less, the Duty-Free Centre is always half price, and you collect a bonus each time you pass Kuah Jetty. To return, use the jetty or the airport.
 明德正校|SJK(C) Beng Teik|SJK(C) Beng Teik
 合您广场|Gurney Plaza|Gurney Plaza
 皇后湾广场|Queensbay Mall|Queensbay Mall
@@ -1243,6 +1296,19 @@ ViTrox 的创业本钱是多少？|Berapakah modal permulaan ViTrox?|How much mo
 `;
 // 景点：格子名|标题|介绍|推荐
 const SPOT_MS=`
+瓜埠码头|Pintu laut Langkawi|Kuah ialah pekan terbesar di Langkawi, tempat bot dari Kedah dan Perlis berlabuh. Feri terus dari Pulau Pinang terhenti sejak pandemik. Kini orang terbang dari Pulau Pinang, atau menaiki feri dari Kedah atau Perlis.|Dataran Lang hanya beberapa langkah dari jeti
+免税购物城|Membeli-belah di pulau bebas cukai|Langkawi menjadi pulau bebas cukai pada 1987. Coklat, peralatan dapur dan minyak wangi antara buah tangan popular.|Ada had untuk barang bebas cukai yang dibawa keluar, semak dahulu
+珍南海滩|Pantai paling meriah di pulau|Pantai pasir putih yang panjang, dengan restoran, hotel dan sukan air. Ramai datang menonton matahari terbenam.|Mandi laut pada waktu petang dan tunggu matahari terbenam
+兰卡威机场|Cara paling cepat|Lapangan terbang di tepi laut, tidak jauh dari Pantai Cenang. Penerbangan dari Pulau Pinang kira-kira empat puluh minit.|Pilih tempat duduk tepi tingkap untuk melihat gugusan pulau
+兰卡威缆车|Naik ke Gunung Machinchang|Kereta kabel mendaki Gunung Machinchang, yang batuannya berusia lebih 500 juta tahun. Di puncak ada Jambatan Langit yang melengkung, seolah-olah terapung di udara.|Kabus kurang pada waktu pagi, dan operasi berhenti apabila angin kuat
+七仙井|Lagenda puteri mandi|Air terjun ini membentuk tujuh kolam bersambung. Menurut lagenda, puteri kayangan mandi di sini.|Batu licin, pakai kasut yang sesuai
+黑沙滩|Mengapa pasirnya hitam|Pasirnya bercampur mineral berwarna gelap, jadi pantainya berjalur hitam dan putih.|Paling jelas ketika cuaca cerah
+丹绒鲁|Pantai tenang di utara|Pokok ru, air cetek dan pulau batu kapur di kejauhan. Jauh lebih tenang daripada Pantai Cenang.|Boleh berjalan ke beting pasir ketika air surut
+基林湿地|Batu kapur di tengah bakau|Naik bot melalui terusan bakau, dengan tebing batu kapur, gua dan helang berlegar. Pada 2007 Langkawi menjadi Geopark Global UNESCO pertama di Asia Tenggara, dan Kilim sebahagian daripadanya.|Pilih pengendali bot yang tidak memberi makan helang
+巨鹰广场|Mercu tanda Langkawi|Patung helang gergasi di sebelah jeti menyambut pelawat. Nama Langkawi dikatakan berasal daripada helang dan warna perang kemerahan.|Cahaya pagi paling cantik untuk bergambar
+峇央峇鲁工业区|Permulaan industri pembuatan Pulau Pinang|Bersebelahan Zon Perindustrian Bebas Bayan Lepas, zon perdagangan bebas pertama negara yang ditubuhkan pada 1972. Bandar Bayan Baru turut dibina, dan sawah bertukar menjadi kilang serta rumah.|Jalan sesak pada waktu pergi dan balik kerja, elakkan waktu itu
+北海工业区|Kawasan industri lama di pinggir Butterworth|Diwakili Kawasan Perindustrian Mak Mandin, antara yang terawal di Seberang Perai. Dekat dengan pelabuhan dan landasan kereta api, mudah untuk menghantar barang.|Banyak makanan tempatan di pekan lama Butterworth
+峇都交湾工业区|Pusat industri baharu Seberang Perai Selatan|Dahulu kawasan pertanian yang tenang, kini banyak syarikat antarabangsa membuat semikonduktor, alat perubatan dan elektronik di sini. Ibu pejabat ViTrox juga di Batu Kawan.|Cepat sampai melalui Jambatan Kedua, singgah juga di Design Village
 大山脚火车站|Persimpangan rel Seberang Perai|Landasan dari Perai ke Bukit Mertajam dibuka pada 1899. Kini dua laluan Komuter Utara, ke Padang Besar dan ke Ipoh, bertemu di sini. ETS juga berhenti di stesen ini.|Perjalanan singkat ke barat sampai ke Butterworth untuk menaiki feri
 光大|Menara KOMTAR|Menara bulat lebih 60 tingkat, mercu tanda George Town yang paling ketara. Pernah menjadi bangunan tertinggi negara apabila siap pada 1980-an. Dinamakan sempena Tun Abdul Razak, Perdana Menteri kedua.|Naik ke laluan kaca di puncak untuk melihat selat
 槟岛码头|Pengkalan Weld dan feri|Tempat pertama yang anda lihat apabila naik feri dari Butterworth. Di sebelahnya ialah perkampungan jeti klan yang berusia seabad.|Boleh berjalan kaki ke jeti klan dan kawasan warisan
@@ -1301,6 +1367,19 @@ ViTrox College|Kolej di dalam taman perindustrian|Kolej swasta yang ditubuhkan o
 峇眼阿占|Tepi laut Butterworth|Kawasan lama di utara Butterworth dengan pemandangan George Town di seberang laut.|Matahari terbenam di Pantai Bersih
 `;
 const SPOT_EN=`
+瓜埠码头|Langkawi's sea gate|Kuah is the island's largest town, where boats from Kedah and Perlis come in. The direct ferry from Penang stopped with the pandemic, so today people fly from Penang or take a boat from Kedah or Perlis.|Eagle Square is a few steps from the jetty
+免税购物城|Shopping on a duty-free island|Langkawi became duty-free in 1987. Chocolate, kitchenware and perfume are popular buys.|There are limits on taking duty-free goods off the island, so check first
+珍南海滩|The island's liveliest beach|A long stretch of white sand with restaurants, hotels and water sports. Crowds gather for the sunset.|Swim in the afternoon and stay for sunset
+兰卡威机场|The quickest way over|The airport sits by the sea, not far from Cenang Beach. The flight from Penang takes about forty minutes.|Take a window seat to see the islands before landing
+兰卡威缆车|Up Mount Machinchang|The cable car climbs Mount Machinchang, whose rocks are over 500 million years old. Near the top is the curved SkyBridge, which feels like floating in the air.|Mornings are clearer, and it pauses in strong wind
+七仙井|A legend of bathing fairies|The waterfall forms seven linked pools where, the legend goes, fairies come to bathe.|The rocks are slippery, so wear shoes with grip
+黑沙滩|Why the sand is black|Dark minerals mixed into the sand give the beach its black and white streaks.|The contrast shows best on a sunny day
+丹绒鲁|A quiet northern beach|Casuarina trees, shallow water and limestone islets in the distance. It is far calmer than Cenang.|At low tide you can walk out to the sandbanks
+基林湿地|Limestone among the mangroves|Boats wind through mangrove channels past limestone cliffs and caves, with eagles circling above. In 2007 Langkawi became Southeast Asia's first UNESCO Global Geopark, and Kilim is part of it.|Choose a boat operator that does not feed the eagles
+巨鹰广场|Langkawi's landmark|A giant eagle statue by the jetty spreads its wings to greet visitors. The island's name is said to come from the Malay words for eagle and reddish brown.|Morning light is best for photos
+峇央峇鲁工业区|Where Penang's manufacturing began|Right next to the Bayan Lepas Free Industrial Zone, set up in 1972 as the country's first free trade zone. The new town of Bayan Baru grew with it, turning farmland into factories and homes.|Traffic is heavy at the start and end of shifts, so plan around it
+北海工业区|An older industrial area beside Butterworth town|Represented here by the Mak Mandin industrial area, one of the earlier ones on the mainland. The port and the railway are close by, which makes shipping easy.|Old Butterworth town nearby has plenty of local food
+峇都交湾工业区|The mainland south's new industrial hub|Once a quiet farming area, it now hosts many multinationals making semiconductors, medical devices and electronics. ViTrox has its headquarters in Batu Kawan too.|It is quick to reach by the Second Bridge, and Design Village is nearby
 大山脚火车站|Where the mainland's lines meet|The railway from Prai to Bukit Mertajam opened in 1899. Today the two northern Komuter lines, to Padang Besar and to Ipoh, meet here, and ETS trains stop too.|It is a short ride west to Butterworth, where you can change to the ferry
 光大|KOMTAR Tower|A round tower of over 60 floors and George Town's most visible landmark. It was the tallest in the country when finished in the 1980s, and is named after Tun Abdul Razak, the second prime minister.|Walk the glass skywalk at the top for views of the strait
 槟岛码头|Weld Quay and the ferry|The first thing you see arriving by ferry from Butterworth. Next door are the clan jetties, water villages over a century old.|The clan jetties and heritage streets are within walking distance
