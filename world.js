@@ -59,6 +59,15 @@ const PALE=(()=>{const i0=q=>mainP.reduce((b,p,i)=>Math.hypot(p[0]-q[0],p[1]-q[1
 function region(){const b=new Bake();
  // 吉打、霹雳：颜色较淡的一层，州界用虚线
  const s=new THREE.Shape(PALE.map(p=>new THREE.Vector2(p[0],-p[1]))),m=new THREE.Mesh(new THREE.ShapeGeometry(s),new THREE.MeshLambertMaterial({color:lin('#a9c98a')}));m.rotation.x=-Math.PI/2;m.position.y=.012;m.receiveShadow=true;scene.add(m);
+ // 外州各用一种淡色，和谷歌地图一样看得出州界
+ const TH=cat(THAI),PR=cat(PERLISB),PK=cat(PERAKB),tone=(P,c,y)=>{const m=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(P.map(p=>new THREE.Vector2(p[0],-p[1])))),new THREE.MeshLambertMaterial({color:lin(c)}));m.rotation.x=-Math.PI/2;m.position.y=y;m.receiveShadow=true;scene.add(m)},near=(P,q)=>P.reduce((b,p,i)=>Math.hypot(p[0]-q[0],p[1]-q[1])<Math.hypot(P[b][0]-q[0],P[b][1]-q[1])?i:b,0),inl=p=>[p[0]+.45,p[1]];
+ const i0=near(mainP,[-60,-150]),i1=near(mainP,THAI[0]),i2=near(mainP,PERLISB[0]);
+ tone([...TH,[170,-150],...mainP.slice(i0,i1+1).map(inl)],'#b3b58c',.036);
+ tone([...PR,...TH.slice(0,near(TH,PERLISB[4])+1).reverse(),...mainP.slice(i1,i2+1).map(inl)],'#b8c777',.038);
+ {const e=borderP.length-1,j=near(mainP,borderP[e]),k=near(mainP,[40,150]),n0=near(borderP,PERAKB[0]);tone([...PK,...TH.slice(near(TH,PERAKB[8])),[170,150],...mainP.slice(j,k+1).reverse().map(inl),...borderP.slice(n0).reverse()],'#8fbf8e',.04)}
+ const dash=(P,c,w,on,y)=>{for(let i=0;i<P.length-1;i++)if(i%5<on){const[a,z]=[P[i],P[i+1]],dx=z[0]-a[0],dz=z[1]-a[1];b.a(G.box,c,(a[0]+z[0])/2,y,(a[1]+z[1])/2,w,.05,Math.hypot(dx,dz)+.03,0,Math.atan2(dx,dz))}};
+ dash(PR,'#fff8e4',.26,3,.09);dash(PK,'#fff8e4',.26,3,.09);dash(TH,'#4a4f52',.34,5,.1);
+ const HW=cat(AH2);dash(HW,'#8d95a8',1.05,5,.07);dash(HW,'#fffaf0',.1,3,.1);
  for(let i=0;i<borderP.length-1;i++)if(i%5<3){const[a,z]=[borderP[i],borderP[i+1]],dx=z[0]-a[0],dz=z[1]-a[1];b.a(G.box,'#fff8e4',(a[0]+z[0])/2,.09,(a[1]+z[1])/2,.26,.05,Math.hypot(dx,dz)+.02,0,Math.atan2(dx,dz))}
  for(const r of RIVERS)strip(cat(r),.75,'#48bccb',.035,b);
  // 孟光水坝、小岛
@@ -66,7 +75,7 @@ function region(){const b=new Bake();
  for(const[lo,la,w,h,mm]of[[100.3215,5.314,1.5,3.6,0],[100.272,5.247,1.7,1.3,0],[100.386,5.274,1.5,2,1],[100.372,5.283,.9,1.1,1]]){const[x,z]=GEO(lo,la,mm);b.a(G.cyl,'#f3dc9d',x,-.72,z,w*1.35,.3,h*1.25);b.a(G.ico,'#5aa851',x,-.6,z,w,1.5,h);b.a(G.ico,'#6bb456',x+w*.12,-.35,z+h*.18,w*.6,1.3,h*.5)}
  scene.add(b.chunks());
  const lab=(t,x,z,w,c)=>{const q=document.createElement('canvas');q.width=512;q.height=160;const g=q.getContext('2d');g.textAlign='center';g.textBaseline='middle';const dr=()=>{g.clearRect(0,0,512,160);g.fillStyle=c;fitText(g,tr(t),256,84,500,156,100)};dr();const x2=new THREE.CanvasTexture(q);paints.push(()=>{dr();x2.needsUpdate=true});x2.encoding=THREE.sRGBEncoding;const m=new THREE.Mesh(new THREE.PlaneGeometry(w,w*.3125),new THREE.MeshBasicMaterial({map:x2,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,.1,z);scene.add(m)};
- lab('吉打',37,-63,12,'#5f7f45');lab('霹雳',...GEO(100.50,5.085,1),16,'#5f7f45');lab('居林',...GEO(100.572,5.375,1),9,'#5f7f45');lab('兰卡威',-17,-32.6,9,'#e9fbfb');lab('玻璃市',30,-72,14,'#5f7f45');lab('槟威海峡',...GEO(100.352,5.318),11,'#e9fbfb')}
+ lab('吉打',61,-32,15,'#4f6f3a');lab('霹雳',37,46.5,14,'#3f6f48');lab('居林',...GEO(100.585,5.375,1),9,'#5f7f45');lab('兰卡威',LKC[0]-13,LKC[1]+17,10,'#e9fbfb');lab('玻璃市',3,-78.5,11,'#6a7430');lab('泰国',24,-106,16,'#8a7a4a');lab('亚娄',21,-79.5,8,'#6a7430');lab('巴东勿刹',10,-86,10,'#6a7430');lab('日得拉',48.5,-65,8,'#4f6f3a');lab('南北大道',47.2,46,8,'#5b6480');lab('槟威海峡',...GEO(100.352,5.318),11,'#e9fbfb')}
 function roads(){const b=new Bake();
  for(const s of SEGS){const c=s.curve;const fer=s.a==='bw';
   for(let i=0;i<c.length-1;i++){const[a,z]=[c[i],c[i+1]],dx=z[0]-a[0],dz=z[1]-a[1],l=Math.hypot(dx,dz),r=Math.atan2(dx,dz),x=(a[0]+z[0])/2,zz=(a[1]+z[1])/2,on=onLand(x,zz);
@@ -198,20 +207,20 @@ function mosque(b,x,z){b.a(G.box,'#fff6e2',x,.6,z,1.8,1.1,1.6);for(let i=0;i<4;i
 function church(b,x,z){b.a(G.box,'#f4f6f2',x,.8,z,1.1,1.4,1.9);b.a(G.roof,'#4a6a9c',x,1.5,z,1.25,.65,2);b.a(G.box,'#f4f6f2',x,1.3,z+1,.55,2.4,.55);b.a(G.cone4,'#4a6a9c',x,3,z+1,.6,1,.6);b.a(G.box,'#ffc93c',x,3.75,z+1,.06,.5,.06);b.a(G.box,'#ffc93c',x,3.8,z+1,.28,.06,.06);b.a(G.cyl,'#e8569a',x,1.8,z+1.28,.32,.04,.32,Math.PI/2)}
 const ferry={on:0};
 const AIR={x:-20.2,z:9.1,on:0,m:null,crew:[]}; // 机场跑道
-const LKR=[-18.7,-42.8], LKB=ell(40,14.2,12.4), boat2={m:null}; // 兰卡威跑道、码头外海面、快船
+const LKR=[LKC[0]-1.7,LKC[1]+2.2], LKB=ell(40,14.2,12.4), boat2={m:null}; // 兰卡威跑道、码头外海面、快船
 const LMK={},OBST=[]; // OBST：地上所有摆设的位置和半径
  // 景点名 -> 特写位置
 function deco(){const b=new Bake();for(const n of N)if(n.px!==undefined&&n.t!=='land')special(n,b);
  const busy=OBST,free=(x,z,r)=>(r>1.5||N.every(n=>!(z>n.z&&z-n.z<(r>.6?3.6:2.3)&&Math.abs(n.x-x)<1.35)))&&onLand(x+r*.5,z)&&onLand(x-r*.5,z)&&onLand(x,z+r*.5)&&onLand(x,z-r*.5)&&N.every(n=>Math.max(Math.abs(n.x-x),Math.abs(n.z-z))>.98+r&&(n.px===undefined||Math.max(Math.abs(n.px-x),Math.abs(n.pz-z))>.9+r))&&road.every(p=>Math.hypot(p[0]-x,p[1]-z)>.65+r)&&busy.every(p=>Math.hypot(p[0]-x,p[1]-z)>p[2]+r);
  const road=SEGS.flatMap(s=>s.curve);
- for(const k in RAIL)for(let i=0;i<RAIL[k].c.length;i+=2)busy.push([...RAIL[k].c[i],.5]);
+ for(const k in RAIL)for(let i=0;i<RAIL[k].c.length;i+=2)busy.push([...RAIL[k].c[i],.5]);for(const p of cat(AH2).filter((q,i)=>i%3===0))busy.push([...p,.5]);
  for(let i=-5;i<=5;i++)busy.push([AIR.x+i,AIR.z,1.25]);for(let i=-2;i<=2;i++)busy.push([LKR[0]+i,LKR[1],.9]);
  const near=(x,z,r)=>{let best=null,bd=1e9;for(let i=-9;i<=9;i++)for(let j=-9;j<=9;j++){const u=x+i*.5,v=z+j*.5,d=i*i+j*j;if(d<bd&&free(u,v,r)){bd=d;best=[u,v]}}if(best)busy.push([...best,r]);return best};
  const clr=[];const put=(x,z,r,f)=>{const p=near(x,z,r);if(p)f(p[0],p[1])};
  // 升旗山山脉
  const hill=(x,z,r,h,c)=>put(x,z,r,(u,v)=>{const gs=[c,'#5aa851','#6bb456','#4f9f58'],lobe=[[0,0,1.25,1]];for(let i=0;i<6;i++){const a=i*1.05+rnd()*.4;lobe.push([Math.cos(a)*r*.5,Math.sin(a)*r*.5,.8+rnd()*.25,.42+rnd()*.28])}lobe.forEach(([p,q,w,k],i)=>b.a(G.ico,gs[i%4],u+p,0,v+q,r*w,h*2*k,r*w,0,rnd()*6));
   for(let i=0;i<r*16;i++){const[p,q,w,k]=lobe[i%7],a=rnd()*6.3,e=.25+rnd()*.95,W2=r*w/2*.96;b.a(G.ico,gs[(i*3+1)%4],u+p+Math.cos(a)*Math.cos(e)*W2,h*k*Math.sin(e)+.08,v+q+Math.sin(a)*Math.cos(e)*W2,.42+rnd()*.3,.5+rnd()*.3,.42+rnd()*.3,0,rnd()*6)}if(h>4.5&&x<0){LMK['升旗山']={x:u,z:v+1,h:h*.62,s:1.6};b.a(G.box,'#fff',u,h+.2,v,1,.6,.7);b.a(G.roof,'#c23a1e',u,h+.5,v,1.1,.4,.9);b.a(G.box,'#8a6a4a',u+.2,h*.52,v+r*.62,.3,.08,h*1.15,Math.atan2(h,r)*.95);b.a(G.box,'#1a8fd1',u+.2,h*.62,v+r*.58,.42,.36,.6,Math.atan2(h,r)*.95)}});
- const H=(lo,la,r,h,c,m)=>hill(...GEO(lo,la,m),r,h,c);hill(19,-45.6,2.7,4.8,'#3f8f4c');hill(47,-46,3,2.6,'#4a9a4e');hill(47.5,-38,2.4,2.2,'#569f4a');hill(-16.6,-46.6,2.3,3.7,'#3f8f4c');hill(-13.8,-45,1.4,2,'#569f4a');H(100.262,5.425,4,4.6,'#3f8f4c');H(100.234,5.421,3,3.2,'#4a9a4e');H(100.285,5.428,2,2.2,'#4a9a4e');H(100.249,5.355,3.2,3.2,'#3f8f4c');H(100.24,5.328,2.7,2.6,'#4a9a4e');H(100.268,5.368,2.4,2.4,'#569f4a');H(100.255,5.386,1.7,1.7,'#4a9a4e');H(100.194,5.45,1.5,1.7,'#3f8f4c');
+ const H=(lo,la,r,h,c,m)=>hill(...GEO(lo,la,m),r,h,c);hill(19,-45.6,2.7,4.8,'#3f8f4c');hill(47,-46,3,2.6,'#4a9a4e');hill(47.5,-38,2.4,2.2,'#569f4a');hill(LKC[0]+.4,LKC[1]-1.6,2.3,3.7,'#3f8f4c');hill(LKC[0]+3.2,LKC[1],1.4,2,'#569f4a');H(100.262,5.425,4,4.6,'#3f8f4c');H(100.234,5.421,3,3.2,'#4a9a4e');H(100.285,5.428,2,2.2,'#4a9a4e');H(100.249,5.355,3.2,3.2,'#3f8f4c');H(100.24,5.328,2.7,2.6,'#4a9a4e');H(100.268,5.368,2.4,2.4,'#569f4a');H(100.255,5.386,1.7,1.7,'#4a9a4e');H(100.194,5.45,1.5,1.7,'#3f8f4c');
  H(100.479,5.344,1.6,1.6,'#569f4a',1);H(100.488,5.392,2.4,2.5,'#4a9a4e',1);H(100.455,5.405,1.6,1.2,'#569f4a',1);H(100.46,5.235,1.5,1.3,'#569f4a',1);
  for(const[lo,la,r,h]of[[100.575,5.33,4,3.6],[100.61,5.31,5,4.8],[100.60,5.27,4.5,4],[100.575,5.23,3.6,3],[100.63,5.36,4,3.2],[100.59,5.19,3.2,2.6],[100.62,5.42,3.5,2.6],[100.41,5.80,6,7.5],[100.44,5.76,4,4]])H(lo,la,r,h,'#4a9a4e',1);
  put(-6.5,-9,1.25,(x,z)=>mosque(b,x,z));put(30.4,6.6,1.3,(x,z)=>{church(b,x,z);LMK['大山脚']={x,z,h:1.4,s:1.1}});put(-4.5,-12.5,1,(x,z)=>{b.a(G.box,'#fff3d6',x,.5,z,1.5,.8,1.2);b.a(G.roof,'#d1470c',x,.9,z,1.7,.5,1.5,0,Math.PI/2);b.a(G.box,'#c23a1e',x,.45,z+.61,1.2,.6,.03);for(const k of[-.7,.7])b.a(G.cone,'#1f8f7a',x+k,1.45,z,.16,.4,.16,0,0,-k)});
@@ -256,7 +265,14 @@ function deco(){const b=new Bake();for(const n of N)if(n.px!==undefined&&n.t!=='
  for(let i=0,k=0;i<3000&&k<120;i++){const x=9+rnd()*40,z=-61+rnd()*30,s=.65+rnd()*.5;if(!free(x,z,.42))continue;k++;busy.push([x,z,.36]);x<13||rnd()<.18?palm(grove(x,z),x,z,s*1.1):tree(grove(x,z),x,z,s)}
  for(const[x,z]of[[38.6,-55],[40.5,-53.5],[29.5,-52],[21,-41.5],[18.5,-33.3],[15,-34.5]])put(x,z,.8,(u,v)=>{const h=1.5+rnd()*1.3;b.a(G.box,'#eef0ea',u,h/2,v,.9,h,.85);win(b,.9,h,.85,Math.round(h*2.2),3,'#5a8fb0',.15,u,v);b.a(G.box,'#44618f',u,h+.06,v,1,.14,.95)});
  for(let i=0,k=0;i<1500&&k<58;i++){const[x,z]=ell(rnd()*360,3+rnd()*8.2,2+rnd()*7.4),s=.65+rnd()*.5;if(!free(x,z,.42))continue;k++;busy.push([x,z,.36]);!onLand(x+2,z)||!onLand(x-2,z)||!onLand(x,z+2)||!onLand(x,z-2)||rnd()<.25?palm(grove(x,z),x,z,s*1.1):tree(grove(x,z),x,z,s)}
- for(const[u,v,s]of[[-31.5,-38,1],[-30.4,-50.5,.8],[-8,-56.5,1.1],[-3.6,-49,.8],[-26,-33.4,.9]]){b.a(G.cyl,'#f3dc9d',u,-.72,v,2.6*s,.3,2.3*s);b.a(G.ico,'#8d9a86',u,-.2,v,1.7*s,2.2*s,1.5*s);b.a(G.ico,'#5aa851',u+.1,.45*s,v,1.3*s,1.1*s,1.2*s)}
+ for(const[u,v,s]of[[-14.5,7,1],[-13.4,-5.5,.8],[9,-13,1.1],[13.6,-6,.8],[-9.5,11.6,.9]].map(([u,v,s])=>[LKC[0]+u,LKC[1]+v,s])){b.a(G.cyl,'#f3dc9d',u,-.72,v,2.6*s,.3,2.3*s);b.a(G.ico,'#8d9a86',u,-.2,v,1.7*s,2.2*s,1.5*s);b.a(G.ico,'#5aa851',u+.1,.45*s,v,1.3*s,1.1*s,1.2*s)}
+ // 兰卡威南边的孕妇岛和都巴岛，西北边的泰国达鲁岛
+ for(const[u,v,w,h,c]of[[3.6,15.6,3.4,5,'#5aa851'],[8.4,13.2,2.8,2.6,'#6bb456'],[-8,-24,6,12,'#9bbf7a']]){const x=LKC[0]+u,z=LKC[1]+v;b.a(G.cyl,'#82d9d8',x,-.98,z,w*1.75,.2,h*1.6);b.a(G.cyl,'#f3dc9d',x,-.7,z,w*1.35,.3,h*1.25);b.a(G.ico,c,x,-.55,z,w*1.15,1.7,h);b.a(G.ico,c,x+w*.15,-.2,z-h*.16,w*.7,1.9,h*.5)}
+ // 外州小镇：只是背景，不能买
+ for(const[x,z]of[[12,-75],[5,-90],[41,-67],[36,-90],[58,34],[46,64],[62,72]])for(const[u,v,h,c]of[[0,0,.9,'#fff6e2'],[1.3,.3,.7,'#f6e3c0'],[-1.2,.5,.6,'#ffe9d0'],[.5,1.4,.6,'#fff6e2'],[-.7,-1.2,.8,'#eef2f4'],[1.5,-1.1,.55,'#f6e3c0']]){if(Math.hypot(u,v)&&!free(x+u,z+v,.45))continue;busy.push([x+u,z+v,.5]);b.a(G.box,c,x+u,h/2,z+v,.8,h,.75);b.a(G.roof,'#c8552d',x+u,h,z+v,.95,.4,.9)}
+ // 边界山脉
+ for(const[x,z,r,h]of[[21,-94,3,2.4],[50,-79,3.4,3],[62,-61,4,3.4],[70,-50,4.4,3.8],[64,-38,3.6,3],[72,-22,4,3.4],[66,4,3.6,3.2],[62,46,4.4,4],[70,58,5,4.6],[58,56,3,2.4],[64,-20,3,2.2]])hill(x,z,r,h,h>3?'#3f8f4c':'#4a9a4e');
+ for(let i=0,k=0;i<2500&&k<170;i++){const x=-6+rnd()*84,z=-104+rnd()*48,s=.7+rnd()*.5;if(!free(x,z,.42))continue;k++;busy.push([x,z,.36]);rnd()<.2?palm(grove(x,z),x,z,s*1.1):tree(grove(x,z),x,z,s)}
  for(let i=0,k=0;i<6000&&k<430;i++){const x=i%7?-37+rnd()*83:46+rnd()*26,z=-40+rnd()*84,s=.65+rnd()*.5;if(!free(x,z,.42))continue;k++;busy.push([x,z,.36]);const coast=!onLand(x+2,z)||!onLand(x-2,z)||!onLand(x,z+2)||!onLand(x,z-2);coast||rnd()<.12?palm(grove(x,z),x,z,s*1.1):tree(grove(x,z),x,z,s,x<-20&&z>-4&&z<16)}
  plant();for(const q of clr)q[2]=.5;for(const m of[b.chunks()])scene.add(m);
  {const br=(s,n)=>{const p=SEGS.find(q=>q.a==='bl'&&q.b===s).curve.filter(p=>!onLand(p[0],p[1])),q=p[Math.floor(p.length/2)];LMK[n]={x:q[0],z:q[1],h:1.4,s:1.9}};br('perai','一桥');br('bm','二桥')}
@@ -359,7 +375,7 @@ function langkawi(){LMK['布央谷']={x:10.1,z:-42.1,h:.4,s:1.7};LMK['日莱峰'
 const trail=pts=>{const c=cat(pts),l=[0];for(let i=1;i<c.length;i++)l.push(l[i-1]+Math.hypot(c[i][0]-c[i-1][0],c[i][1]-c[i-1][1]));return{c,l}};
 const LKK=[6.3,-53.2]; // 瓜拉吉打河口
 async function trip(i,fly,out,kk){if(W.instant)return;const p=pawns[i];free=true;Object.assign(cv,{orbit:false,lm:0,off:0,y:.4});
- if(!fly){const pts=kk?[LKK,[3,-49.5],[1.5,-44],[-2,-39],LKB]:[[1.6,-10],[3.2,-14],[2.6,-22],[-1.5,-30],LKB],P0=trail(out?pts:[...pts].reverse()),L=P0.l[P0.l.length-1],f=boat2.m;if(p.veh)p.veh.visible=false;p.m.position.y=0;const g=new THREE.Group();for(let k=0;k<16;k++)g.add(new THREE.Mesh(G.sph,new THREE.MeshBasicMaterial({color:lin('#e9fbfb'),transparent:true,opacity:.75})));scene.add(g);
+ if(!fly){const pts=kk?[LKK,[2,-53.6],[-5,-55],LKB]:[[1.6,-10],[3.2,-14],[2.6,-22],[-1,-33],[-6,-46],LKB],P0=trail(out?pts:[...pts].reverse()),L=P0.l[P0.l.length-1],f=boat2.m;if(p.veh)p.veh.visible=false;p.m.position.y=0;const g=new THREE.Group();for(let k=0;k<16;k++)g.add(new THREE.Mesh(G.sph,new THREE.MeshBasicMaterial({color:lin('#e9fbfb'),transparent:true,opacity:.75})));scene.add(g);
   const go=t=>{const e=t*t*(3-2*t),q=railAt(P0,L*e),h=railAt(P0,L*Math.min(1,e+.02)),a=e>.975?f.rotation.y:Math.atan2(h[0]-q[0],h[1]-q[1]);f.position.set(q[0],-.8+Math.sin(t*30)*.06,q[1]);f.rotation.set(-.04,a,Math.sin(t*22)*.04);p.g.position.set(q[0]-Math.sin(a)*.35,.22,q[1]-Math.cos(a)*.35);p.g.rotation.y=a;cv.x=q[0];cv.z=q[1];cv.d=14;cv.po=.92;cv.az=(out?.5:-.5)*(1-2*e);g.children.forEach((m,k)=>{const w=(k+t*26%1)/16,s=k%2?1:-1;m.position.set(q[0]-Math.sin(a)*(1.7+w*4)+Math.cos(a)*s*(.3+w*.9),-.84,q[1]-Math.cos(a)*(1.7+w*4)-Math.sin(a)*s*(.3+w*.9));m.scale.setScalar(.36*(1-w)*Math.min(1,t*8,(1-t)*8)+.01)})};
   go(0);await wait(500);await tw(6200,go);await wait(250);scene.remove(g);if(p.veh)p.veh.visible=true;f.position.set(LKB[0],-.8,LKB[1]);f.rotation.set(0,.9,0)}
  else{const m=AIR.m,A=[AIR.x,AIR.z],[a,z]=out?[A,LKR]:[LKR,A],dx=z[0]-a[0],dz=z[1]-a[1],r=Math.atan2(dx,dz);AIR.on=1;p.g.visible=false;m.scale.setScalar(.8);const go=t=>{const e=t*t*(3-2*t),h=Math.pow(Math.sin(Math.PI*Math.min(1,Math.max(0,e))),.7)*10;m.position.set(a[0]+dx*e+Math.sin(e*Math.PI)*3.5,.42+h,a[1]+dz*e);m.rotation.set((t<.5?-1:1)*Math.sin(Math.min(1,t<.5?t*4:(1-t)*4)*Math.PI)*.16,r,0,'YXZ');cv.x=m.position.x;cv.y=h*.85;cv.z=m.position.z;cv.d=17;cv.po=1.05;cv.az=(out?-.5:.5)+t*(out?1.1:-1.1)};go(0);await wait(500);await tw(5600,go);await wait(300);p.g.visible=true;m.scale.setScalar(1);AIR.on=0}
@@ -413,16 +429,16 @@ function norm(){if(cv.lm){cv.az=C.az=Math.atan2(Math.sin(C.az),Math.cos(C.az))}c
 // 特写：拉近环绕一个景点。up=画面往上移多少（下面有卡片时用）
 function closeup(n,up=0){const q=N.find(m=>m.n===n),l=LMK[n]||{x:q.px||q.x,z:q.pz||q.z,h:.7,s:1};free=true;cv.orbit=false;const first=!cv.lm;cv.lm=l;cv.x=l.x;cv.z=l.z;cv.y=l.h*.75;cv.d=7.4*l.s*(cam.aspect<1?1.5:1);cv.po=1.1;cv.off=up;if(first)cv.az=C.az-.45}
 const focus=id=>{free=false;follow(N[id].x,N[id].z)};
-function over(){norm();free=true;cv.orbit=false;cv.x=cam.aspect<1?5.5:6;cv.z=cam.aspect<1?-6:-10;cv.d=cam.aspect<1?Math.max(150,66/Math.max(.42,cam.aspect)*2):178;cv.po=.42;cv.az=0;const k=[[-14.5,1.5,.53,.42],[2,4,.86,.74]][W.area];if(k){cv.x=k[0];cv.z=k[1];cv.d*=cam.aspect<1?k[2]:k[3]}}
+function over(){norm();free=true;cv.orbit=false;cv.x=cam.aspect<1?1:6;cv.z=cam.aspect<1?-28:-19;cv.d=cam.aspect<1?Math.max(150,70/Math.max(.42,cam.aspect)*2):212;cv.po=.42;cv.az=0;const k=[[-14.5,1.5,.53,.355],[2,4,.86,.62],[7,-8,.93,.84]][W.area];if(k){cv.x=k[0];cv.z=k[1];cv.d*=cam.aspect<1?k[2]:k[3]}}
 function title(){norm();free=true;cv.x=cam.aspect<1?1:3;cv.z=cam.aspect<1?1:3;cv.d=cam.aspect<1?64:58;cv.po=1.02;cv.orbit=true}
 let tapCb=null;
 function controls(){const P=new Map();let pd=0,mv=0;const pos=e=>[e.clientX,e.clientY];
  canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);P.set(e.pointerId,pos(e));mv=0;pd=0});
- canvas.addEventListener('pointermove',e=>{const a=P.get(e.pointerId);if(!a)return;const b=pos(e);if(P.size===1){const dx=b[0]-a[0],dy=b[1]-a[1];mv+=Math.abs(dx)+Math.abs(dy);if(mv>8&&cv.lm){cv.hold=1;cv.az=C.az=C.az-dx*.008;cv.po=Math.max(.5,Math.min(1.4,cv.po-dy*.005))}else if(mv>8){free=true;cv.orbit=false;const s=C.d*.72/canvas.clientHeight;cv.x=C.x=Math.max(-42,Math.min(55,C.x-dx*s));cv.z=C.z=Math.max(-46,Math.min(48,C.z-dy*s*1.3))}}P.set(e.pointerId,b);
+ canvas.addEventListener('pointermove',e=>{const a=P.get(e.pointerId);if(!a)return;const b=pos(e);if(P.size===1){const dx=b[0]-a[0],dy=b[1]-a[1];mv+=Math.abs(dx)+Math.abs(dy);if(mv>8&&cv.lm){cv.hold=1;cv.az=C.az=C.az-dx*.008;cv.po=Math.max(.5,Math.min(1.4,cv.po-dy*.005))}else if(mv>8){free=true;cv.orbit=false;const s=C.d*.72/canvas.clientHeight;cv.x=C.x=Math.max(-46,Math.min(62,C.x-dx*s));cv.z=C.z=Math.max(-84,Math.min(50,C.z-dy*s*1.3))}}P.set(e.pointerId,b);
   if(P.size===2){mv=99;const[u,v]=[...P.values()],d=Math.hypot(u[0]-v[0],u[1]-v[1]);if(pd)zm(pd/d);pd=d}});
  const up=e=>{if(P.size===1&&mv<=8&&tapCb&&e.type==='pointerup'){const r=canvas.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);const o=ray.ray,t=(.3-o.origin.y)/o.direction.y,x=o.origin.x+o.direction.x*t,z=o.origin.z+o.direction.z*t;let b=-1,bd=1.3;for(const n of N)for(const[u,v]of[[n.x,n.z],[n.px,n.pz]]){const d=Math.max(Math.abs(u-x),Math.abs(v-z));if(d<bd){bd=d;b=n.id}}if(b>=0)tapCb(b)}P.delete(e.pointerId);pd=0};
  canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);canvas.addEventListener('wheel',e=>{e.preventDefault();zm(e.deltaY>0?1.1:.9)},{passive:false})}
-function zm(f){const d=Math.max(cv.lm?4.5:11,Math.min(cv.lm?30:260,cv.d*f));if(!free)zoom=Math.max(.6,Math.min(1.8,zoom*f));cv.d=d}
+function zm(f){const d=Math.max(cv.lm?4.5:11,Math.min(cv.lm?30:310,cv.d*f));if(!free)zoom=Math.max(.6,Math.min(1.8,zoom*f));cv.d=d}
 function ring(ids){while(rings.length)scene.remove(rings.pop());for(const id of ids){const m=new THREE.Mesh(new THREE.TorusGeometry(1.25,.13,8,28),new THREE.MeshBasicMaterial({color:lin('#fff04a')}));m.rotation.x=-Math.PI/2;m.position.set(N[id].x,.5,N[id].z);scene.add(m);rings.push(m)}}
 // 食物小模型
 function dish(k){const b=new Bake(),f=FOOD[k],s=f.s;let q=k.length*7+k.charCodeAt(0);const R1=()=>(q=(q*73+41)%997)/997;

@@ -1290,6 +1290,11 @@ void 表示函数做完就好，不交回结果。|void bermaksud fungsi tidak m
 游戏角色、对话、天灾和突发事件都是虚构的，如有雷同，纯属巧合。ViTrox 创办故事讲的是真实人物。|Watak, dialog, bencana dan kejadian mengejut dalam permainan adalah rekaan. Sebarang persamaan adalah kebetulan. Kisah pengasas ViTrox pula mengenai orang sebenar.|The game's characters, dialogue, disasters and surprise events are fictional, and any resemblance is a coincidence. The ViTrox founders' story is about real people.
 你的资料|Data anda|Your data
 游戏不用注册，进度和收集只存在你的浏览器里，清除浏览器资料就会消失。字体和 3D 程序从 Google Fonts 和 cdnjs 载入，它们可能会记录一般的连线资料。|Tidak perlu mendaftar. Kemajuan dan koleksi disimpan dalam pelayar anda sahaja dan akan hilang jika data pelayar dipadam. Fon dan program 3D dimuatkan dari Google Fonts dan cdnjs, yang mungkin merekodkan data sambungan biasa.|There is no sign-up. Your progress and collections stay in your browser only, and are lost if you clear its data. Fonts and the 3D library load from Google Fonts and cdnjs, which may log ordinary connection data.
+泰国|Thailand|Thailand
+亚娄|Arau|Arau
+巴东勿刹|Padang Besar|Padang Besar
+日得拉|Jitra|Jitra
+南北大道|Lebuhraya Utara-Selatan|North-South Expressway
 明德正校|SJK(C) Beng Teik|SJK(C) Beng Teik
 合您广场|Gurney Plaza|Gurney Plaza
 皇后湾广场|Queensbay Mall|Queensbay Mall
