@@ -1199,6 +1199,29 @@ void 表示函数做完就好，不交回结果。|void bermaksud fungsi tidak m
 居林科技园|Kulim Hi-Tech Park|Kulim Hi-Tech Park
 华玲|Baling|Baling
 北方大学|Universiti Utara Malaysia|Universiti Utara Malaysia
+考古挖宝：挖三个地方，找出土文物。集齐六种有大奖。|Cari artifak: gali tiga tempat. Kumpul keenam-enam jenis untuk hadiah besar.|Dig for relics in three spots. Collect all six kinds for a big prize.
+出土文物 {0}/{1}|Artifak {0}/{1}|Relics {0}/{1}
+布央谷考古|Galian Lembah Bujang|Bujang Valley dig
+文物藏在土里，你有三次机会。选一个地方挖吧。|Ada artifak tersembunyi dalam tanah. Anda boleh menggali tiga kali. Pilih satu tempat.|Relics are hidden in the soil. You get three digs. Pick a spot.
+只有泥土|Tanah sahaja|Just soil
+挖这里|Gali sini|Dig here
+挖到{0}，得 {1} 点券。{2}|Jumpa {0}, dapat {1} mata. {2}|Found: {0}, {1} points. {2}
+这里只有泥土，得 5 点券。|Hanya tanah di sini, dapat 5 mata.|Only soil here, 5 points.
+把文物交给考古博物馆保管。|Artifak diserahkan kepada muzium arkeologi.|The relics go to the archaeology museum for safekeeping.
+六种文物集齐，得 100 点券和 {0}！|Keenam-enam artifak lengkap, dapat 100 mata dan {0}!|All six relics found, 100 points and {0}!
+在布央谷挖到文物，得 40 点券。|Menjumpai artifak di Lembah Bujang, dapat 40 mata.|Found relics in Bujang Valley, 40 points.
+陶罐|Tempayan tanah liat|Clay pot
+古时候的人用来装水、装粮食。|Digunakan orang dahulu untuk menyimpan air dan makanan.|People once stored water and food in these.
+外来瓷片|Serpihan seramik dagangan|Trade ceramic shard
+各地商船带来的瓷器，是海上贸易的证据。|Seramik yang dibawa kapal dagang, bukti perdagangan laut.|Ceramics brought by merchant ships, proof of sea trade.
+炼铁炉残片|Serpihan relau besi|Iron furnace fragment
+双溪峇都有许多炼铁遗址，铁是当时的重要货物。|Sungai Batu mempunyai banyak tapak peleburan besi. Besi ialah barang dagangan penting ketika itu.|Sungai Batu has many smelting sites. Iron was a key trade good.
+刻字石板|Batu bersurat|Inscribed stone tablet
+石板上刻着古文字，帮助学者推算年代。|Tulisan lama padanya membantu pengkaji menentukan usianya.|Its ancient writing helps scholars work out dates.
+石匣|Kotak batu|Stone box
+武吉峇都巴辖古庙底下埋着六个这样的石匣。|Enam kotak batu begini ditemui di bawah Candi Bukit Batu Pahat.|Six boxes like this were found under the Bukit Batu Pahat temple.
+金属饰物|Perhiasan logam|Metal ornament
+古人戴在身上的小饰品。|Perhiasan kecil yang dipakai orang dahulu.|A small ornament once worn by people here.
 免费选一门课：商业管理、金融或资讯科技，各有奖励。|Pilih satu kursus percuma: pengurusan perniagaan, kewangan atau teknologi maklumat. Setiap satu ada ganjaran.|Pick one free course: business management, finance or IT. Each has its own reward.
 来上一天短期课程，选哪一门？|Ikuti kursus sehari. Pilih yang mana?|Join a one-day course. Which one?
 商业管理|Pengurusan perniagaan|Business management
@@ -1352,7 +1375,7 @@ const SPOT_MS=`
 稻米博物馆|Kisah jelapang padi|Bangunannya seperti bakul padi, dan di dalamnya ada mural sawah 360 darjah tentang sejarah penanaman padi.|Gua di Gunung Keriang terletak di sebelah
 瓜拉吉打码头|Bot ke Langkawi bertolak dari sini|Pekan nelayan dengan kota lama dan makanan laut. Dalam dunia sebenar, bot ke Langkawi bertolak setiap hari dan mengambil masa kira-kira dua jam setengah.|Makan makanan laut dahulu sebelum menaiki bot
 日莱峰|Gunung paling terkenal di Kedah|Dari atas nampak sawah dan pantai, dan pada hari cerah nampak juga Pulau Pinang dan Langkawi. Udaranya sejuk.|Jalan berliku, berhati-hati ketika hujan
-布央谷|Kerajaan lama lebih seribu tahun dahulu|Ahli arkeologi menemui banyak candi lama di sini, bukti kawasan ini pernah menjadi pusat perdagangan laut.|Lawati muzium dahulu, kemudian tapak di luar
+布央谷|Kerajaan dagang lebih seribu tahun dahulu|Terletak di selatan Gunung Jerai, inilah kawasan arkeologi paling kaya di Malaysia. Seramik, batu bersurat dan binaan yang ditemui bertarikh dari abad ke-5 hingga ke-14. Di Sungai Batu ada juga tapak peleburan besi dan jeti.|Lawati muzium arkeologi dahulu, kemudian empat tapak candi di luar
 慕莫|Bakau di muara sungai|Muara Sungai Merbok mempunyai hutan bakau yang luas dan kampung nelayan. Boleh naik bot melihat burung.|Naik bot ketika air pasang
 双溪大年|Antara bandar paling sibuk di Kedah|Bandar perniagaan dan perindustrian di selatan Kedah yang rapat dengan Pulau Pinang. Komuter Utara juga berhenti di sini.|Banyak makanan ringan di pekan lama
 瓜埠码头|Pintu laut Langkawi|Kuah ialah pekan terbesar di Langkawi, tempat bot dari Kedah dan Perlis berlabuh. Feri terus dari Pulau Pinang terhenti sejak pandemik. Kini orang terbang dari Pulau Pinang, atau menaiki feri dari Kedah atau Perlis.|Dataran Lang hanya beberapa langkah dari jeti
@@ -1436,7 +1459,7 @@ const SPOT_EN=`
 稻米博物馆|The story of rice country|The building looks like a rice basket. Inside, a 360-degree mural of paddy fields tells the history of growing rice.|The caves of Gunung Keriang are next door
 瓜拉吉打码头|Where boats leave for Langkawi|A fishing town with an old fort and seafood. In real life, boats to Langkawi leave daily and take about two and a half hours.|Have a seafood meal before you board
 日莱峰|Kedah's best-known mountain|From the top you see paddy fields and the coast, and on clear days Penang and Langkawi too. The air is cool.|The road is winding, so take care in the rain
-布央谷|A kingdom over a thousand years old|Archaeologists have found many ancient temple remains here, showing that the area was an early centre of sea trade.|See the museum first, then the outdoor ruins
+布央谷|A trading kingdom over a thousand years old|South of Gunung Jerai, this is Malaysia's richest archaeological area. The ceramics, inscriptions and buildings found here date from the 5th to the 14th century. Sungai Batu also has iron-smelting sites and jetty remains.|See the archaeology museum first, then the four temple ruins outside
 慕莫|Mangroves at the river mouth|The Merbok estuary has wide mangrove forests and fishing villages, and boat trips for birdwatching.|High tide is best for boats
 双溪大年|One of Kedah's busiest towns|A commercial and industrial town in southern Kedah with close ties to Penang. The northern Komuter trains stop here too.|The old town has plenty of snacks
 瓜埠码头|Langkawi's sea gate|Kuah is the island's largest town, where boats from Kedah and Perlis come in. The direct ferry from Penang stopped with the pandemic, so today people fly from Penang or take a boat from Kedah or Perlis.|Eagle Square is a few steps from the jetty
