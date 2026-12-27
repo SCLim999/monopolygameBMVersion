@@ -801,7 +801,7 @@ HTML 管结构，CSS 管外观，JavaScript 管互动。|HTML untuk struktur, CS
 停驶|Tiada|Closed
 搭火车去{0}！|Naik kereta api ke {0}!|Taking the train to {0}!
 火车：|Kereta api:|Train:
-经过大山脚火车站，或停在其他有火车站的格子时，可以搭火车，最远到高渊和亚罗士打。买下车站就能免费搭，还能收别人的车费。|Semasa lalu Stesen Bukit Mertajam, atau berhenti di petak lain yang ada stesen, anda boleh naik kereta api sejauh Nibong Tebal dan Alor Setar. Jika stesen itu milik anda, naik percuma dan kutip tambang pemain lain.|Pass Bukit Mertajam Station, or stop on any other tile with a station, to ride as far as Nibong Tebal and Alor Setar. Own the station to ride free and collect fares from others.
+经过大山脚火车站，或停在其他有火车站的格子时，可以搭火车，最远到怡保和亚罗士打。买下车站就能免费搭，还能收别人的车费。|Semasa lalu Stesen Bukit Mertajam, atau berhenti di petak lain yang ada stesen, anda boleh naik kereta api sejauh Ipoh dan Alor Setar. Jika stesen itu milik anda, naik percuma dan kutip tambang pemain lain.|Pass Bukit Mertajam Station, or stop on any other tile with a station, to ride as far as Ipoh and Alor Setar. Own the station to ride free and collect fares from others.
 东京|Tokyo|Tokyo
 首尔|Seoul|Seoul
 台北|Taipei|Taipei
@@ -1210,7 +1210,7 @@ void 表示函数做完就好，不交回结果。|void bermaksud fungsi tidak m
 只玩槟岛，不过桥。圈子小，最快碰头，适合快玩。|Pulau Pinang sahaja, tanpa jambatan. Pusingan kecil, sesuai untuk permainan pantas.|Penang Island only, no bridges. A short loop, best for a quick game.
 槟岛和威省，有两座桥、渡轮和火车。|Pulau dan Seberang Perai, dengan dua jambatan, feri dan kereta api.|The island and the mainland, with two bridges, the ferry and trains.
 槟城加吉打，火车可以搭到亚罗士打。|Pulau Pinang dan Kedah, dengan kereta api ke Alor Setar.|Penang and Kedah, with trains to Alor Setar.
-槟城、吉打和兰卡威都开放，适合玩久一点。|Pulau Pinang, Kedah dan Langkawi, sesuai untuk permainan panjang.|Penang, Kedah and Langkawi, best for a longer game.
+槟城、吉打、霹雳和兰卡威都开放，适合玩久一点。|Pulau Pinang, Kedah, Perak dan Langkawi, sesuai untuk permainan panjang.|Penang, Kedah, Perak and Langkawi, best for a longer game.
 这局的地图没有开放这里。开新局时可以选更大的地图。|Tempat ini tiada dalam peta permainan ini. Pilih peta lebih besar pada permainan baharu.|This place is not on this game's map. Pick a bigger map for your next game.
 考古挖宝：挖三个地方，找出土文物。集齐六种有大奖。|Cari artifak: gali tiga tempat. Kumpul keenam-enam jenis untuk hadiah besar.|Dig for relics in three spots. Collect all six kinds for a big prize.
 出土文物 {0}/{1}|Artifak {0}/{1}|Relics {0}/{1}
@@ -1274,7 +1274,7 @@ void 表示函数做完就好，不交回结果。|void bermaksud fungsi tidak m
 吉打：|Kedah:|Kedah:
 在稻田乐园选「北上吉打」，绕亚罗士打一圈再回到威北，也可以搭火车，或者在「叫车」选「自己开车」走南北大道。每次经过亚罗士打领奖金，每块吉打的地每月多收米粮钱。瓜拉吉打有船去兰卡威。|Di Sawah Padi, pilih "Ke utara, Kedah" untuk mengelilingi Alor Setar dan kembali ke Seberang Perai Utara, naik kereta api, atau pilih "Pandu sendiri" di menu Panggil kereta untuk ikut Lebuhraya Utara-Selatan. Dapat bonus setiap kali lalu Alor Setar, dan setiap tanah di Kedah memberi wang padi tambahan setiap bulan. Ada bot dari Kuala Kedah ke Langkawi.|At the paddy fields, choose "North to Kedah" to loop round Alor Setar and back, go by train, or pick "Drive yourself" under Get a ride to take the North-South Expressway. Collect a bonus each time you pass Alor Setar, and every Kedah lot earns extra rice money each month. Boats run from Kuala Kedah to Langkawi.
 自己开车|Pandu sendiri|Drive yourself
-要有摩多或国产车。走南北大道，北到亚罗士打，南到高渊。摩多免过路费，只收一半。|Perlu motosikal atau kereta. Ikut Lebuhraya Utara-Selatan, dari Alor Setar hingga Nibong Tebal. Motosikal bebas tol, separuh harga.|Needs your own motorbike or car. Take the North-South Expressway from Alor Setar down to Nibong Tebal. Motorbikes skip the toll and pay half.
+要有摩多或国产车。走南北大道，北到亚罗士打，南到怡保。摩多免过路费，只收一半。|Perlu motosikal atau kereta. Ikut Lebuhraya Utara-Selatan, dari Alor Setar hingga Ipoh. Motosikal bebas tol, separuh harga.|Needs your own motorbike or car. Take the North-South Expressway from Alor Setar down to Ipoh. Motorbikes skip the toll and pay half.
 没有车|Tiada kenderaan|No vehicle
 开车上南北大道，去{0}，路费 {1}。|Memandu di Lebuhraya Utara-Selatan ke {0}, kos {1}.|Driving the North-South Expressway to {0}, cost {1}.
 免责声明|Penafian|Disclaimer
@@ -1295,6 +1295,36 @@ void 表示函数做完就好，不交回结果。|void bermaksud fungsi tidak m
 巴东勿刹|Padang Besar|Padang Besar
 日得拉|Jitra|Jitra
 南北大道|Lebuhraya Utara-Selatan|North-South Expressway
+不去|Tidak pergi|Not today
+邦咯岛|Pulau Pangkor|Pangkor Island
+走高渊|Ikut Nibong Tebal|Stay on for Nibong Tebal
+南下霹雳|Ke selatan, Perak|South to Perak
+想喝白咖啡、看山洞|mahu minum kopi putih dan melihat gua|want white coffee and cave temples
+加霹雳|+ Perak|+ Perak
+槟城加霹雳，火车可以搭到怡保。|Pulau Pinang dan Perak, dengan kereta api ke Ipoh.|Penang and Perak, with trains to Ipoh.
+芽菜鸡|Ayam taugeh|Bean sprout chicken
+白斩鸡配肥短爽脆的怡保芽菜，淋上豉油和麻油，配一碗河粉。|Ayam rebus dengan taugeh Ipoh yang gemuk dan rangup, disiram kicap dan minyak bijan, dimakan dengan kuetiau.|Poached chicken with plump, crunchy Ipoh bean sprouts, soy sauce and sesame oil, served with flat noodles.
+怡保白咖啡|Kopi putih Ipoh|Ipoh white coffee
+咖啡豆用棕榈牛油慢火烘焙，味道香滑，配烤面包最好。|Biji kopi disangai perlahan dengan marjerin minyak sawit, rasanya wangi dan lembut. Paling sesuai dengan roti bakar.|The beans are slow-roasted with palm oil margarine for a smooth, fragrant cup. Best with toast.
+金宝鸡仔饼|Biskut ayam Kampar|Kampar chicken biscuits
+又甜又咸的薄脆饼，是金宝有名的手信。|Biskut nipis yang manis dan masin, buah tangan terkenal dari Kampar.|Thin, crisp, sweet and salty biscuits, a well-known gift from Kampar.
+坐渡轮去邦咯岛玩。|Naik feri ke Pulau Pangkor.|Ferry trips to Pangkor Island.
+洗琉琅小游戏：把锡米洗出来，照锡价卖钱。|Permainan mendulang: cari bijih timah dan jual ikut harga semasa.|Panning game: wash out tin ore and sell it at the current price.
+坐渡轮去邦咯岛玩一天？玩完就回来，不影响下一回合。|Naik feri ke Pulau Pangkor untuk sehari? Anda akan balik semula, giliran seterusnya tidak terjejas.|Take the ferry to Pangkor Island for the day? You will be back in time for your next turn.
+去玩 {0}|Pergi, {0}|Go for {0}
+在邦咯岛浮潜看鱼，得 50 点券，运气升一级。|Snorkel di Pulau Pangkor, dapat 50 mata dan tuah naik.|Snorkelled at Pangkor Island, 50 points and better luck.
+在邦咯岛吃海鲜、买鱼干，得一张卡片和 20 点券。|Makan makanan laut dan beli ikan kering di Pulau Pangkor, dapat satu kad dan 20 mata.|Ate seafood and bought dried fish on Pangkor Island, a card and 20 points.
+在邦咯岛看日落，心情很好，运气升两级。|Melihat matahari terbenam di Pulau Pangkor, tuah naik dua tahap.|Watched the sunset on Pangkor Island, luck up two levels.
+洗琉琅|Mendulang bijih timah|Tin panning
+第 {0} 次，共 3 次。白点走到中间绿色时按「停」，锡米最多。|Cubaan {0} daripada 3. Tekan "Berhenti" apabila titik putih berada di tengah kawasan hijau untuk bijih paling banyak.|Try {0} of 3. Press "Stop" when the white dot is in the green middle for the most tin.
+已洗到 {0} 斤|Sudah dapat {0} kati|{0} catties so far
+停！|Berhenti!|Stop!
+今天的锡价是平时的 {0} 倍。|Harga bijih timah hari ini {0} kali harga biasa.|Today's tin price is {0} times normal.
+洗到 {0} 斤锡米，卖得 {1}。|Dapat {0} kati bijih timah, dijual dengan harga {1}.|Panned {0} catties of tin and sold them for {1}.
+锡价变成平时的 {0} 倍，霹雳的地跟着调整收入。|Harga bijih timah kini {0} kali harga biasa. Pendapatan tanah di Perak ikut berubah.|Tin is now {0} times its normal price, and Perak lots earn to match.
+经过怡保，喝了白咖啡，下回合多走 3 步，领奖金 {0}。|Lalu Ipoh dan minum kopi putih, giliran depan bergerak 3 langkah lagi, bonus {0}.|Passing Ipoh with a white coffee: 3 extra steps next turn and a {0} bonus.
+霹雳：|Perak:|Perak:
+在 Design Village 选「南下霹雳」，走一圈海岸、怡保和太平，再回到高渊，也可以搭火车或自己开车去。经过怡保有白咖啡和奖金；霹雳每块地每月收锡矿钱，锡价每月不同。|Di Design Village, pilih "Ke selatan, Perak" untuk mengelilingi pantai, Ipoh dan Taiping sebelum kembali ke Nibong Tebal, atau naik kereta api atau pandu sendiri. Lalu Ipoh untuk kopi putih dan bonus. Setiap tanah di Perak memberi wang bijih timah setiap bulan, dan harganya berubah-ubah.|At Design Village, choose "South to Perak" to loop along the coast, Ipoh and Taiping and back to Nibong Tebal, or go by train or your own car. Passing Ipoh gives white coffee and a bonus. Every Perak lot earns tin money each month, at a price that keeps changing.
 明德正校|SJK(C) Beng Teik|SJK(C) Beng Teik
 合您广场|Gurney Plaza|Gurney Plaza
 皇后湾广场|Queensbay Mall|Queensbay Mall
@@ -1396,6 +1426,25 @@ ViTrox 的创业本钱是多少？|Berapakah modal permulaan ViTrox?|How much mo
 `;
 // 景点：格子名|标题|介绍|推荐
 const SPOT_MS=`
+巴里文打|Pintu utara Perak|Hanya dipisahkan sungai dari Nibong Tebal, dikelilingi sawah padi yang luas. Penduduk berulang-alik setiap hari.|Sawah keemasan pada musim menuai
+十八丁|Dapur arang dan kelip-kelip|Kampung nelayan di tepi hutan bakau Matang, dengan dapur arang tradisional. Pada waktu malam boleh naik bot melihat kelip-kelip.|Lawat dapur arang dahulu, kemudian naik bot pada waktu senja
+实兆远|Pekan orang Foochow|Ramai orang Foochow membuka tanah di sini. Kong piah dan mi suah wain merah ialah makanan terkenalnya.|Cuba kong piah yang baru keluar dari ketuhar pada waktu pagi
+红土坎码头|Feri ke Pulau Pangkor dari sini|Lumut ialah pekan tepi laut. Feri ke Pulau Pangkor bertolak setiap hari, kurang sejam perjalanan.|Beli tiket pergi balik supaya mudah
+直落巴迪|Pantai Lumut|Teluk yang melengkung dengan pasir halus, tempat penduduk berkelah dan mandi pada hujung minggu.|Datang waktu petang untuk matahari terbenam
+安顺斜塔|Menara air yang condong|Dibina pada 1885, tingginya kira-kira 25 meter. Asalnya menara air, rupanya seperti pagoda lapan tingkat, dan condong kerana tanahnya mendap.|Lebih cantik bergambar selepas lampu dipasang
+安顺|Pekan lama di tepi Sungai Perak|Pekan pelabuhan sungai di hilir Sungai Perak, terkenal dengan chee cheong fun.|Banyak makanan ringan berhampiran menara condong
+金宝|Daripada pekan lombong ke pekan universiti|Dahulu maju kerana bijih timah, kini ada universiti dan ramai pelajar. Biskut ayam dan ayam roti terkenal di sini.|Rumah kedai lama di pekan ini menarik
+锡矿博物馆|Kisah bijih timah Lembah Kinta|Lembah Kinta pernah menjadi kawasan bijih timah yang terkenal di dunia. Muzium ini menunjukkan cara melombong, mendulang dan kehidupan pelombong.|Bayangkan betapa susahnya kerja pelombong dahulu
+凯利古堡|Istana yang tidak siap|William Kellie Smith dari Scotland mula membinanya pada 1915. Rumah agam bata merah ini tidak siap selepas beliau meninggal dunia, dan ada banyak cerita tentangnya.|Pemandangan dari bumbung sangat cantik
+三宝洞|Tokong gua dalam bukit batu kapur|Ipoh dikelilingi bukit batu kapur. Sam Poh Tong ialah antara tokong gua yang paling terkenal, dengan taman dan kolam kura-kura.|Pakai kasut yang selesa untuk menaiki tangga
+怡保|Ibu negeri Perak|Bandar yang maju kerana bijih timah. Stesen kereta api lama, bandar lama dan mural semuanya menarik. Kopi putih dan ayam taugeh paling terkenal.|Minum kopi putih waktu pagi, jalan-jalan di bandar lama waktu petang
+怡保旧街场|Rumah kedai lama dan kopi putih|Jalan yang penuh dengan rumah kedai lama, kedai kopi dan gerai kecil, dengan mural besar di dinding.|Kedai kecil di lorong paling menarik
+乌布迪亚清真寺|Kubah emas yang besar|Masjid diraja di Kuala Kangsar dengan kubah emas dan menara putih, antara masjid tercantik di negara ini.|Berpakaian sopan dan elakkan waktu solat
+瓜拉江沙|Bandar diraja Perak|Istana Sultan Perak terletak di sini. Ada pokok getah terawal dan labu sayong yang hitam.|Duduk di tepi Sungai Perak menikmati pemandangan
+玲珑谷|Tapak Warisan Dunia|Disenaraikan sebagai Tapak Warisan Dunia UNESCO pada 2012. Gua-guanya menyimpan kesan manusia purba, dan Perak Man ditemui di sini.|Lawati galeri arkeologi Lenggong dahulu
+太平动物园|Zoo di dalam taman tasik|Terletak di dalam Taman Tasik Taiping, dikelilingi pokok besar dan tasik. Ada juga safari malam.|Elakkan panas tengah hari
+太平|Bandar hujan dan pokok hujan|Terkenal sebagai bandar yang banyak hujan. Dahan pokok hujan berusia lebih seratus tahun menjulur ke atas jalan di tepi tasik. Landasan kereta api pertama negara bermula di sini.|Bawa payung, cantik juga ketika hujan
+武吉美拉|Pulau orang utan di tasik|Ada tasik besar dan taman tema air. Sebuah pulau di tasik ini menjadi pusat pemuliharaan orang utan.|Kereta api melintasi tasik ini
 居林|Pintu selatan Kedah|Kulim bersempadan dengan Seberang Perai. Dahulu terkenal dengan getah dan bijih timah, kini ramai yang berulang-alik ke Pulau Pinang untuk bekerja.|Ada dusun dan hutan lipur di pinggir bandar
 居林科技园|Taman teknologi tinggi pertama negara|Ditubuhkan pada 1996, Kulim Hi-Tech Park ialah taman perindustrian teknologi tinggi pertama di Malaysia. Di sini dibuat wafer, sel suria dan komponen elektronik.|Jalan sesak pada waktu pergi dan balik kerja
 华玲|Pekan bukit dan air panas|Pekan berbukit dekat sempadan Thailand, dikelilingi bukit batu kapur, dengan kolam air panas semula jadi berhampiran.|Berendam pada awal pagi paling nyaman
@@ -1480,6 +1529,25 @@ ViTrox College|Kolej di dalam taman perindustrian|Kolej swasta yang ditubuhkan o
 峇眼阿占|Tepi laut Butterworth|Kawasan lama di utara Butterworth dengan pemandangan George Town di seberang laut.|Matahari terbenam di Pantai Bersih
 `;
 const SPOT_EN=`
+巴里文打|Perak's northern gateway|Just across the river from Nibong Tebal, among wide paddy fields. People cross over every day.|The fields turn gold at harvest time
+十八丁|Charcoal kilns and fireflies|A fishing village beside the Matang mangroves, with traditional charcoal kilns and firefly boat trips at night.|See the kilns first, then take a boat at dusk
+实兆远|A Foochow town|Many Foochow settlers opened up land here. Kong piah buns and red wine noodles are the local favourites.|Go in the morning for buns fresh from the oven
+红土坎码头|Ferries to Pangkor Island|Lumut is a seaside town with daily ferries to Pangkor Island, less than an hour away.|A return ticket is the easy choice
+直落巴迪|Lumut's beach|A curved bay with fine sand, where locals swim and picnic at weekends.|Come in the evening for the sunset
+安顺斜塔|A water tower that leans|Built in 1885 and about 25 metres high, it was a water tower that looks like an eight-storey pagoda. It leans because the ground sank.|Best photographed after the lights come on
+安顺|Old town on the Perak River|A river port on the lower Perak River, known for its rice noodle rolls.|There are plenty of snacks near the leaning tower
+金宝|From mining town to university town|It grew rich on tin and is now full of students. Chicken biscuits and curry chicken bread are famous here.|The old shophouses are worth a stroll
+锡矿博物馆|The Kinta Valley tin story|The Kinta Valley was once a world-famous tin field. The museum shows how miners dug, panned and lived.|Imagine how hard the work was
+凯利古堡|The castle that was never finished|Scottish planter William Kellie Smith began it in 1915. It was left unfinished after his death, with many tales about the brick mansion.|The view from the roof is lovely
+三宝洞|A cave temple in a limestone hill|Ipoh is ringed by limestone hills. Sam Poh Tong is one of its best-known cave temples, with a garden and a tortoise pond.|Wear good shoes for the steps
+怡保|The capital of Perak|A city built on tin. The old railway station, old town and murals are good to explore, and white coffee and bean sprout chicken are the stars.|White coffee in the morning, old town in the afternoon
+怡保旧街场|Old shophouses and white coffee|Streets of old shophouses, coffee shops and stalls, with large murals on the walls.|The little shops in the lanes are the most fun
+乌布迪亚清真寺|A great golden dome|The royal mosque of Kuala Kangsar, with a golden dome and white minarets, is one of the most beautiful in the country.|Dress modestly and avoid prayer times
+瓜拉江沙|Perak's royal town|The Sultan of Perak's palace is here. The town also has one of the earliest rubber trees and makes black labu sayong pottery.|Sit by the Perak River and enjoy the view
+玲珑谷|A World Heritage Site|Listed by UNESCO in 2012. Its caves hold traces of ancient people, and Perak Man was found here.|See the Lenggong archaeology gallery first
+太平动物园|A zoo inside the lake gardens|It sits inside Taiping Lake Gardens among big trees and water, and has a night safari too.|Avoid the midday sun
+太平|Rain city and old rain trees|Known for its rain. Century-old rain trees stretch over the lakeside road, and the country's first railway began in Taiping.|Bring an umbrella, it is pretty in the rain too
+武吉美拉|Orangutan island on the lake|There is a big lake and a water park, and an island on the lake is an orangutan conservation centre.|Trains cross the lake here
 居林|Kedah's southern gateway|Kulim borders the Penang mainland. Once known for rubber and tin, it now sends many commuters to Penang every day.|There are orchards and recreational forests outside town
 居林科技园|The country's first high-tech park|Set up in 1996, Kulim Hi-Tech Park was Malaysia's first high-technology industrial park. It makes wafers, solar cells and electronic parts.|Roads are busy at the start and end of shifts
 华玲|Hill town and hot springs|A hill town near the Thai border, ringed by limestone hills, with natural hot springs nearby.|An early morning soak is best

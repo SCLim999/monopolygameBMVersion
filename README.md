@@ -1,6 +1,6 @@
 # 槟威大亨 · Taikun Pulau Pinang · Penang Tycoon
 
-以槟城和吉打为棋盘的 3D 大富翁式网页游戏。手机和电脑浏览器都能玩，支持中文、Bahasa Melayu 和 English。
+以槟城、吉打和霹雳为棋盘的 3D 大富翁式网页游戏。手机和电脑浏览器都能玩，支持中文、Bahasa Melayu 和 English。
 
 ![标题画面、乔治市、兰卡威和峇都交湾工业区](docs/play.jpg)
 
@@ -15,38 +15,43 @@
 
 ## 地图
 
-![槟岛、威省、吉打和兰卡威全图](docs/map.jpg)
+![槟岛、威省、吉打、霹雳和兰卡威全图](docs/map.jpg)
 
-棋盘按槟城和吉打的实际地形和地名排列，共 141 格。开局可以选地图大小：
+棋盘按槟城、吉打和霹雳的实际地形和地名排列，共 167 格。开局可以选地图大小：
 
 | 地图 | 格数 | 适合 |
 | --- | --- | --- |
 | 槟岛 | 41 | 快玩，圈子小，最快碰头 |
 | 槟城 | 107 | 槟岛和威省，有桥、渡轮、火车和 ViTrox |
 | 加吉打 | 129 | 火车可以搭到亚罗士打 |
-| 全图 | 141 | 再加兰卡威，适合玩久一点 |
+| 加霹雳 | 133 | 火车可以搭到怡保 |
+| 全图 | 167 | 全部开放，包括兰卡威，适合玩久一点 |
 
 没有自己选的话，快玩用槟岛，4 个月用槟城，更长的用全图。
 
-吉打从威北的「稻田乐园」分出去，绕亚罗士打一圈再回来。兰卡威自成一圈，要坐船或搭飞机才能到。过海可以走一桥、二桥，或搭渡轮；威省有铁路，大山脚火车站是交汇点。光大、峇六拜、大山脚、稻田乐园和 The Waterfront Shoppes 有岔路；东岸的林苍祐大道把槟岛连成一圈。海岸线、州界、南北大道和铁路的方位参考真实地图；玻璃市、霹雳和泰国只是背景，不能买。为了放得下格子，槟岛和海峡画得比实际大，南北距离缩短了，吉打和兰卡威缩得更多。
+吉打从威北的「稻田乐园」分出去，绕亚罗士打一圈再回来。霹雳从 Design Village 往南，经过海岸、金宝、怡保和太平，再回到高渊。兰卡威自成一圈，要坐船或搭飞机才能到。过海可以走一桥、二桥，或搭渡轮；威省有铁路，大山脚火车站是交汇点。光大、峇六拜、大山脚、稻田乐园、Design Village 和 The Waterfront Shoppes 有岔路；东岸的林苍祐大道把槟岛连成一圈。海岸线、州界、南北大道和铁路的方位参考真实地图；玻璃市和泰国只是背景，不能买。为了放得下格子，槟岛和海峡画得比实际大，南北距离缩短了，吉打、霹雳和兰卡威缩得更多。
 
 ![亚罗士打、北方大学、稻米博物馆和布央谷古迹园](docs/kedah.jpg)
+
+![怡保、乌布迪亚清真寺、安顺斜塔和洗琉琅](docs/perak.jpg)
 
 ## 玩法
 
 | 系统 | 内容 |
 | --- | --- |
-| 地段 | 56 块地分成商业、住宅、酒店、工厂、公园五种用途，各有五层建筑和不同的赚钱方式 |
-| 企业 | 码头、升旗山缆车、机场、北海中环、大山脚火车站、ViTrox、兰卡威缆车、巨鹰广场、亚罗士打塔和日莱峰，拥有越多，过路费越高 |
+| 地段 | 66 块地分成商业、住宅、酒店、工厂、公园五种用途，各有五层建筑和不同的赚钱方式 |
+| 企业 | 码头、升旗山缆车、机场、北海中环、大山脚火车站、ViTrox、兰卡威缆车、巨鹰广场、亚罗士打塔、日莱峰、凯利古堡和太平动物园，拥有越多，过路费越高 |
 | 物价 | 每月调整东西和地价，各区涨跌不同，新闻也会影响 |
 | 运气 | 七级运气值，影响机会和命运抽到好事还是坏事 |
 | 日期和节日 | 从 2027 年 1 月 1 日开始，每回合 5 天，19 个节日有通知和效果，可以打开月历 |
 | 天气 | 晴天、多云、下雨、雷雨、烟霾、酷热，影响步数和过路费，雨量参考槟城各月份 |
 | 天灾 | 水灾、山体滑坡、强风暴、火灾、地震余波、骨痛热症，部分有警报，可以买保险 |
 | 渡轮 | 在槟岛码头和北海买票过海，也能转火车到大山脚，雷雨停航 |
-| 火车 | 从大山脚火车站或北海中环，往南到高渊，往北经双溪大年到亚罗士打；停在其他车站的格子也能上车；买下车站可以免费搭，还能收车费 |
+| 火车 | 从大山脚火车站或北海中环，往南经高渊、太平到怡保，往北经双溪大年到亚罗士打；停在其他车站的格子也能上车；买下车站可以免费搭，还能收车费 |
 | 兰卡威 | 从槟岛码头坐快船，或从槟城机场搭飞机。岛上加盖便宜两成，免税购物城五折（现实中，槟城直达兰卡威的客船在疫情后已停航） |
 | 吉打 | 每次经过亚罗士打领丰收奖金，每块吉打的地每月多收米粮钱；瓜拉吉打有船往返兰卡威 |
+| 霹雳 | 每月锡价不同，霹雳每块地的月收入跟着变；经过怡保喝白咖啡，领奖金，下回合多走 3 步；红土坎有渡轮去邦咯岛玩 |
+| 洗琉琅 | 在锡矿博物馆玩的小游戏，看准时机按「停」，洗到的锡米照锡价卖钱 |
 | 北方大学 | 免费选一门课：商业管理多收一笔收入，金融得点券，资讯科技得卡片 |
 | 布央谷考古 | 古迹园里九个土堆挖三个，收集六种出土文物，集齐有大奖；收集进度跨局保留 |
 | 工业区 | 峇央峇鲁、北海和峇都交湾各一个，每月生产收入高；三个全拿，收入加倍 |
@@ -61,13 +66,13 @@
 | 日夜交替 | 每回合换一个时段，会影响过路费 |
 | 隐藏角色 | 玩完 1 局解锁阿吉，赢 2 局解锁维维 |
 | 结局 | 领奖台、输家反应和本局精彩回顾 |
-| 交通工具 | 步行、脚车、摩多、国产车各有功能，在卡片行更换；掷骰前也能叫 Grab 车、Rapid On-Demand 或德士；有摩多或国产车，还能自己开车走南北大道，北到亚罗士打，南到高渊 |
+| 交通工具 | 步行、脚车、摩多、国产车各有功能，在卡片行更换；掷骰前也能叫 Grab 车、Rapid On-Demand 或德士；有摩多或国产车，还能自己开车走南北大道，北到亚罗士打，南到怡保 |
 | 世界旅客 | 停在槟城机场，迎接 20 个城市的旅客，带旺其中一区的过路费 3 回合 |
 | 资产总结 | 每月初公布资产排名，每人开一份神秘礼物，成长最快的「本月之星」有特写表扬 |
-| 广场 | 7 座广场，停下来就要消费，每样东西都有好处，节日全场五折 |
+| 广场 | 8 座广场，停下来就要消费，每样东西都有好处，节日全场五折 |
 | 明德正校 | 在大山脚，可以参观或捐款 |
-| 美食 | 10 个美食站、21 道地道美食，吃了有不同好处，可以收集图鉴 |
-| 景点 | 88 个地点介绍，第一次到访可以盖章，知名景点有 3D 地标和特写镜头 |
+| 美食 | 12 个美食站、24 道地道美食，吃了有不同好处，可以收集图鉴 |
+| 景点 | 107 个地点介绍，第一次到访可以盖章，知名景点有 3D 地标和特写镜头 |
 | ViTrox College | 停下来答一题，共 15 题编程、数据库、机器视觉、槟城常识和创业故事 |
 | ViTrox 创办故事 | 七幕 3D 图画故事，从菜单或 ViTrox 景点卡打开 |
 | 其他 | 16 种卡片、8 只虚构股票、神明附身、银行、幸运号码、夜市转盘、接榴梿 |
@@ -82,7 +87,7 @@
 
 ![景点特写](docs/places.jpg)
 
-![21 道美食](docs/food.jpg)
+![24 道美食](docs/food.jpg)
 
 ## 修改内容
 
@@ -103,7 +108,7 @@
 - **改日夜的过路费：** 编辑 `data.js` 的 `TOD`。
 - **改服装和解锁条件：** 编辑 `data.js` 的 `WEAR`，外形在 `world.js` 的 `dress`。
 - **改 C++ 题库：** 编辑 `data.js` 的 `CPP`，第一个选项是答案。
-- **改兰卡威和吉打：** 编辑 `data.js` 的 `LKT`（兰卡威）和 `KDT`（吉打）。两组都排在格子表的最后面，改动数量或顺序会影响旧存档。
+- **改兰卡威、吉打和霹雳：** 编辑 `data.js` 的 `LKT`（兰卡威）、`KDT`（吉打）和 `PKT`（霹雳）。三组都排在格子表的最后面，改动数量或顺序会影响旧存档。
 - **改出土文物：** 编辑 `data.js` 的 `RELIC`（名称和介绍），图案在 `game.js` 的 `ART`。
 - **改开局地图和免责声明：** 编辑 `data.js` 的 `AREA` 和 `NOTICE`。
 - **改海岸线和州界：** 编辑 `data.js` 的 `MAIN`、`ISLE`、`BORDER`、`THAI`、`PERLISB`、`PERAKB`，地图上的南北大道是 `AH2`。
@@ -155,7 +160,7 @@
 
 ## Bahasa Melayu
 
-Permainan papan 3D gaya Monopoly dengan peta Pulau Pinang, Seberang Perai, Kedah dan Langkawi. Beli tanah, bina kediaman, hotel, kilang dan taman, cuba 21 hidangan tempatan, kenali 88 tempat menarik, sambut 19 perayaan, tempuhi cuaca dan bencana, dan naik feri serta kereta api. Pilih basikal, motosikal atau kereta, panggil Grab, Rapid On-Demand atau teksi, sambut pelawat dunia di lapangan terbang, dan buka hadiah misteri setiap bulan. Setiap permainan ada peraturan khas dan kejadian mengejut. Untuk 2 hingga 4 pemain, menentang komputer atau berkongsi satu telefon. Buka `index.html` dalam pelayar dan pilih bahasa di skrin utama.
+Permainan papan 3D gaya Monopoly dengan peta Pulau Pinang, Seberang Perai, Kedah, Perak dan Langkawi. Beli tanah, bina kediaman, hotel, kilang dan taman, cuba 24 hidangan tempatan, kenali 107 tempat menarik, sambut 19 perayaan, tempuhi cuaca dan bencana, dan naik feri serta kereta api. Pilih basikal, motosikal atau kereta, panggil Grab, Rapid On-Demand atau teksi, sambut pelawat dunia di lapangan terbang, dan buka hadiah misteri setiap bulan. Setiap permainan ada peraturan khas dan kejadian mengejut. Untuk 2 hingga 4 pemain, menentang komputer atau berkongsi satu telefon. Buka `index.html` dalam pelayar dan pilih bahasa di skrin utama.
 
 **Penafian**
 
@@ -168,7 +173,7 @@ Permainan papan 3D gaya Monopoly dengan peta Pulau Pinang, Seberang Perai, Kedah
 
 ## English
 
-A 3D Monopoly-style board game set on a map of Penang Island, Seberang Perai, Kedah and Langkawi. Buy land, build homes, hotels, factories and parks, taste 21 local dishes, discover 88 places, celebrate 19 festivals, face the weather and disasters, and ride the ferry and the train. Choose a bicycle, motorbike or car, call a Grab, Rapid On-Demand van or taxi, greet world visitors at the airport, and open a mystery gift every month. Every game draws a special rule and has its own surprises. For 2 to 4 players, against the computer or sharing one phone. Open `index.html` in a browser and pick your language on the title screen.
+A 3D Monopoly-style board game set on a map of Penang Island, Seberang Perai, Kedah, Perak and Langkawi. Buy land, build homes, hotels, factories and parks, taste 24 local dishes, discover 107 places, celebrate 19 festivals, face the weather and disasters, and ride the ferry and the train. Choose a bicycle, motorbike or car, call a Grab, Rapid On-Demand van or taxi, greet world visitors at the airport, and open a mystery gift every month. Every game draws a special rule and has its own surprises. For 2 to 4 players, against the computer or sharing one phone. Open `index.html` in a browser and pick your language on the title screen.
 
 **Disclaimer**
 
