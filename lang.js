@@ -2,7 +2,7 @@
 // ===== 三语文字。每行：中文|Bahasa Melayu|English。{0} {1} 是会变的数字或名字 =====
 const WORDS=`
 槟威大亨|Taikun Pulau Pinang|Penang Tycoon
-从槟岛一路买到威省|Dari pulau ke Seberang Perai|From the island to the mainland
+从槟岛一路买到吉打和霹雳|Dari Pulau Pinang ke Kedah dan Perak|From Penang to Kedah and Perak
 点人物切换：真人、电脑、不上场。最多 4 位，真人可以轮流用同一台手机。|Ketik watak untuk tukar: pemain, AI atau rehat. Maksimum 4. Pemain boleh berkongsi satu telefon.|Tap a character to switch: player, AI or sitting out. Up to 4. Players can share one phone.
 真人|Pemain|Player
 电脑|AI|AI
@@ -1224,7 +1224,7 @@ void 表示函数做完就好，不交回结果。|void bermaksud fungsi tidak m
 六种文物集齐，得 100 点券和 {0}！|Keenam-enam artifak lengkap, dapat 100 mata dan {0}!|All six relics found, 100 points and {0}!
 在布央谷挖到文物，得 40 点券。|Menjumpai artifak di Lembah Bujang, dapat 40 mata.|Found relics in Bujang Valley, 40 points.
 陶罐|Tempayan tanah liat|Clay pot
-古时候的人用来装水、装粮食。|Digunakan orang dahulu untuk menyimpan air dan makanan.|People once stored water and food in these.
+遗址里常见的陶器，现在展示在考古博物馆里。|Tembikar yang biasa ditemui di tapak ini, kini dipamerkan di muzium arkeologi.|Pottery often found at the sites, now on show in the archaeology museum.
 外来瓷片|Serpihan seramik dagangan|Trade ceramic shard
 各地商船带来的瓷器，是海上贸易的证据。|Seramik yang dibawa kapal dagang, bukti perdagangan laut.|Ceramics brought by merchant ships, proof of sea trade.
 炼铁炉残片|Serpihan relau besi|Iron furnace fragment
@@ -1234,7 +1234,7 @@ void 表示函数做完就好，不交回结果。|void bermaksud fungsi tidak m
 石匣|Kotak batu|Stone box
 武吉峇都巴辖古庙底下埋着六个这样的石匣。|Enam kotak batu begini ditemui di bawah Candi Bukit Batu Pahat.|Six boxes like this were found under the Bukit Batu Pahat temple.
 金属饰物|Perhiasan logam|Metal ornament
-古人戴在身上的小饰品。|Perhiasan kecil yang dipakai orang dahulu.|A small ornament once worn by people here.
+和金属工具一起出土，说明这里的人懂得加工金属。|Ditemui bersama alat logam, bukti penduduk di sini mahir mengerjakan logam.|Found with metal tools, showing that people here knew how to work metal.
 免费选一门课：商业管理、金融或资讯科技，各有奖励。|Pilih satu kursus percuma: pengurusan perniagaan, kewangan atau teknologi maklumat. Setiap satu ada ganjaran.|Pick one free course: business management, finance or IT. Each has its own reward.
 来上一天短期课程，选哪一门？|Ikuti kursus sehari. Pilih yang mana?|Join a one-day course. Which one?
 商业管理|Pengurusan perniagaan|Business management
@@ -1325,6 +1325,96 @@ void 表示函数做完就好，不交回结果。|void bermaksud fungsi tidak m
 经过怡保，喝了白咖啡，下回合多走 3 步，领奖金 {0}。|Lalu Ipoh dan minum kopi putih, giliran depan bergerak 3 langkah lagi, bonus {0}.|Passing Ipoh with a white coffee: 3 extra steps next turn and a {0} bonus.
 霹雳：|Perak:|Perak:
 在 Design Village 选「南下霹雳」，走一圈海岸、怡保和太平，再回到高渊，也可以搭火车或自己开车去。经过怡保有白咖啡和奖金；霹雳每块地每月收锡矿钱，锡价每月不同。|Di Design Village, pilih "Ke selatan, Perak" untuk mengelilingi pantai, Ipoh dan Taiping sebelum kembali ke Nibong Tebal, atau naik kereta api atau pandu sendiri. Lalu Ipoh untuk kopi putih dan bonus. Setiap tanah di Perak memberi wang bijih timah setiap bulan, dan harganya berubah-ubah.|At Design Village, choose "South to Perak" to loop along the coast, Ipoh and Taiping and back to Nibong Tebal, or go by train or your own car. Passing Ipoh gives white coffee and a bonus. Every Perak lot earns tin money each month, at a price that keeps changing.
+在{0}拥有 2 块地|Miliki 2 tanah di {0}|Own 2 lots in {0}
+把一栋建筑盖到 {0} 层|Bina satu bangunan sehingga {0} tingkat|Build one building up to level {0}
+拥有 {0} 种不同用途的地|Miliki tanah dengan {0} jenis kegunaan|Own lots of {0} different types
+拥有 {0} 家企业|Miliki {0} perusahaan|Own {0} enterprises
+吃 {0} 次美食|Makan di gerai {0} kali|Eat local food {0} times
+存到 {0} 点券|Kumpul {0} mata|Save up {0} points
+一次收到 {0} 以上的过路费|Terima sewa {0} atau lebih sekali gus|Collect {0} or more in a single rent
+停在{0}|Berhenti di {0}|Land on {0}
+搭火车去{0}|Naik kereta api ke {0}|Take the train to {0}
+坐一次渡轮或快船|Naik feri atau bot sekali|Take a ferry or boat once
+本局任务：先完成的人领 {0} 和 40 点券|Tugasan: yang pertama siap dapat {0} dan 40 mata|Tasks: first to finish gets {0} and 40 points
+还没有人完成|Belum disiapkan|Not done yet
+{0}已完成|Disiapkan oleh {0}|Done by {0}
+区域热潮：{0}|Kawasan hangat: {0}|Hot zone: {0}
+过路费加倍，停在那里得 20 点券，坐德士去只收三成车费。还有 {0} 回合。|Sewa dua kali ganda, 20 mata apabila berhenti di sana, dan teksi ke sana hanya 30% harga. Tinggal {0} pusingan.|Double rents, 20 points for landing there, and taxis there cost only 30%. {0} rounds left.
+完成任务「{0}」，领 {1} 和 40 点券！|Tugasan "{0}" siap, dapat {1} dan 40 mata!|Task done: {0}. Collected {1} and 40 points!
+三个任务都是我完成的！再领 {0}。|Ketiga-tiga tugasan saya siapkan! Dapat {0} lagi.|I finished all three tasks! Another {0} for me.
+区域热潮：{0}过路费加倍，停在那里得 20 点券，坐德士去只收三成！|Kawasan hangat: sewa di {0} dua kali ganda, 20 mata apabila berhenti, teksi ke sana 30% sahaja!|Hot zone: rents in {0} double, 20 points for landing there, and taxis there cost just 30%!
+热潮|Hangat|Hot
+任务 {0}/3|Tugasan {0}/3|Tasks {0}/3
+热潮 {0}|Hangat: {0}|Hot: {0}
+任务和热潮|Tugasan dan kawasan hangat|Tasks and hot zone
+快速跳过|Langkau|Skip
+电脑回合：自动快进|Giliran komputer: laju automatik|Computer turns: fast-forward
+电脑回合：正常播放|Giliran komputer: biasa|Computer turns: normal
+电脑回合会自动快进，和你有关的事才停下来。|Giliran komputer akan dilajukan, dan hanya perlahan apabila melibatkan anda.|Computer turns now fast-forward and slow down only when they involve you.
+电脑回合改回正常播放。|Giliran komputer kembali biasa.|Computer turns are back to normal.
+哪一州常被叫做「大马的米仓」？|Negeri manakah digelar "Jelapang Padi Malaysia"?|Which state is called "the rice bowl of Malaysia"?
+柔佛|Johor|Johor
+砂拉越|Sarawak|Sarawak
+吉打有大片稻田，是大马主要的稻米产区。|Kedah mempunyai sawah yang luas dan merupakan pengeluar utama beras negara.|Kedah has vast paddy fields and is the country's main rice producer.
+亚罗士打塔的造型像什么？|Menara Alor Setar menyerupai apa?|What is the Alor Setar Tower shaped like?
+一束稻穗|Seikat padi|A bundle of rice stalks
+一颗榴梿|Sebiji durian|A durian
+一盏灯笼|Sebuah tanglung|A lantern
+一艘船|Sebuah kapal|A ship
+吉打盛产稻米，塔身像一束扎起来的稻穗。|Kedah terkenal dengan padi, jadi menara ini menyerupai seikat padi.|Kedah is rice country, so the tower looks like tied rice stalks.
+怡保和金宝一带以前靠什么兴旺？|Apakah yang memajukan Ipoh dan Kampar dahulu?|What made Ipoh and Kampar rich in the past?
+锡矿|Bijih timah|Tin
+石油|Minyak|Oil
+黄金|Emas|Gold
+煤炭|Arang batu|Coal
+近打谷曾经是世界有名的锡产区。|Lembah Kinta pernah menjadi kawasan bijih timah yang terkenal di dunia.|The Kinta Valley was once a world-famous tin field.
+安顺斜塔原本是做什么用的？|Apakah kegunaan asal Menara Condong Teluk Intan?|What was the Leaning Tower of Teluk Intan built for?
+储水|Menyimpan air|Storing water
+关犯人|Mengurung banduan|Holding prisoners
+导航|Panduan kapal|Guiding ships
+天文台|Balai cerap|An observatory
+它是 1885 年建的水塔，外形像一座宝塔。|Ia menara air yang dibina pada 1885 dan rupanya seperti pagoda.|It is a water tower built in 1885 that looks like a pagoda.
+老师出题|Soalan guru|Teacher quiz
+小考题库|Bank soalan|Quiz questions
+一般题库|Soalan umum|General questions
+电脑、机器视觉和本地知识|Komputer, penglihatan mesin dan pengetahuan tempatan|Computers, machine vision and local knowledge
+C++ 题库|Soalan C++|C++ questions
+程式设计基础|Asas pengaturcaraan|Programming basics
+自己的题目|Soalan sendiri|My own questions
+共 {0} 题|{0} soalan|{0} questions
+还没有题目|Belum ada soalan|No questions yet
+多久问一题|Kekerapan soalan|How often to ask
+只在学院|Di kolej sahaja|College only
+每 3 回合|Setiap 3 giliran|Every 3 turns
+每回合|Setiap giliran|Every turn
+编辑自己的题目|Edit soalan sendiri|Edit my questions
+分享给学生|Kongsi dengan pelajar|Share with students
+每题之间空一行。第一行写题目，第二行写正确答案，下面写 1 至 3 个错的答案。可以再加一行「说明：」。游戏会自动打乱答案。|Kosongkan satu baris antara soalan. Baris pertama ialah soalan, baris kedua jawapan betul, kemudian 1 hingga 3 jawapan salah. Boleh tambah satu baris "Nota:". Permainan akan mengocok jawapan.|Leave a blank line between questions. Line 1 is the question, line 2 the correct answer, then 1 to 3 wrong answers. You can add a line starting with "Note:". The game shuffles the answers.
+读到 {0} 题|{0} soalan dibaca|{0} questions read
+第 {0} 题格式不对|Format soalan {0} salah|Question {0} is not in the right format
+第 {0} 题格式不对，请检查：每题要有题目、正确答案和 1 至 3 个错的答案，最多 60 题。|Format soalan {0} salah. Setiap soalan perlu ada soalan, jawapan betul dan 1 hingga 3 jawapan salah, maksimum 60 soalan.|Question {0} is not in the right format. Each one needs a question, the correct answer and 1 to 3 wrong answers, up to 60 questions.
+C++ 用哪个指令在屏幕上显示文字？|Dalam C++, arahan manakah memaparkan teks pada skrin?|In C++, which command shows text on the screen?
+cout 负责输出，cin 负责输入。|cout untuk output, cin untuk input.|cout is for output and cin is for input.
+学生打开这个链接，就会用你的 {0} 道题。拿到链接的人都看得到题目和答案。|Pelajar yang membuka pautan ini akan menggunakan {0} soalan anda. Sesiapa yang ada pautan ini boleh melihat soalan dan jawapan.|Students who open this link will use your {0} questions. Anyone with the link can see the questions and answers.
+链接比较长，有些聊天软件可能会截断。可以把题目分成两份。|Pautan ini panjang dan mungkin dipotong oleh sesetengah aplikasi. Boleh bahagikan soalan kepada dua set.|This link is long and some chat apps may cut it off. You can split the questions into two sets.
+分享链接|Pautan kongsi|Share link
+复制链接|Salin pautan|Copy link
+链接已复制|Pautan disalin|Link copied
+复制不到|Tidak dapat disalin|Could not copy
+贴到 WhatsApp 或课程网页就可以了。|Tampal di WhatsApp atau halaman kursus.|Paste it into WhatsApp or your course page.
+请长按链接，自己选取和复制。|Tekan lama pada pautan untuk memilih dan menyalin.|Press and hold the link to select and copy it.
+读不到题目|Soalan tidak dapat dibaca|Could not read the questions
+链接可能不完整，请老师再发一次。|Pautan mungkin tidak lengkap. Minta guru hantar semula.|The link may be incomplete. Ask your teacher to send it again.
+老师给你 {0} 道题|Guru memberi anda {0} soalan|Your teacher sent {0} questions
+要在这台设备上使用吗？{0}|Gunakan pada peranti ini? {0}|Use them on this device? {0}
+原本自己的题目会被换掉。|Soalan sendiri yang sedia ada akan diganti.|Your current questions will be replaced.
+老师考考你|Soalan daripada guru|Quiz from your teacher
+得 25 点券和 {0}。|Dapat 25 mata dan {0}.|You get 25 points and {0}.
+没关系，得 5 点券，下次再试。|Tidak mengapa, dapat 5 mata. Cuba lagi nanti.|Never mind, 5 points. Try again next time.
+小考成绩|Keputusan kuiz|Quiz results
+{0}答对 {1} 题，共 {2} 题|{0} menjawab {1} daripada {2} dengan betul|{0} got {1} of {2} right
+答错的题目，再看一次|Soalan yang salah, lihat semula|Look again at the ones you missed
+保存|Simpan|Save
 明德正校|SJK(C) Beng Teik|SJK(C) Beng Teik
 合您广场|Gurney Plaza|Gurney Plaza
 皇后湾广场|Queensbay Mall|Queensbay Mall
@@ -1382,7 +1472,7 @@ void 表示函数做完就好，不交回结果。|void bermaksud fungsi tidak m
 参观明德正校，看了学生的精彩表演。|Melawat SJK(C) Beng Teik dan menonton persembahan murid.|Toured SJK(C) Beng Teik and enjoyed the pupils' show.
 选这个|Pilih|Choose
 广场：|Pusat beli-belah:|Malls:
-地图上有五座广场，停下来就要消费，每样东西都有好处，节日期间全场五折。大山脚的明德正校可以参观或捐款。|Ada lima pusat beli-belah di peta. Berhenti untuk berbelanja, setiap barang ada kelebihan, dan separuh harga semasa perayaan. Di Bukit Mertajam, lawat atau derma kepada SJK(C) Beng Teik.|There are five malls on the map. Stop and spend, everything has a perk, and it is half price during festivals. In Bukit Mertajam you can tour SJK(C) Beng Teik or donate.
+地图上有八座广场，停下来就要消费，每样东西都有好处，节日期间全场五折。大山脚的明德正校可以参观或捐款。|Ada lapan pusat beli-belah di peta. Berhenti untuk berbelanja, setiap barang ada kelebihan, dan separuh harga semasa perayaan. Di Bukit Mertajam, lawat atau derma kepada SJK(C) Beng Teik.|There are eight malls on the map. Stop and spend, everything has a perk, and it is half price during festivals. In Bukit Mertajam you can tour SJK(C) Beng Teik or donate.
 一台相机|Sebuah kamera|A camera
 朱振荣小时候，妈妈送他一台相机，让他爱上摄影。这也成了日后「让机器看世界」的种子。|Semasa kecil, Chu Jenn Weng menerima sebuah kamera daripada ibunya dan jatuh cinta dengan fotografi. Itulah benih idea "mesin yang melihat".|As a boy, Chu Jenn Weng was given a camera by his mother and fell in love with photography. It planted the seed of machines that see.
 实习时大开眼界|Terpegun semasa latihan industri|An eye-opening internship
@@ -1428,7 +1518,7 @@ ViTrox 的创业本钱是多少？|Berapakah modal permulaan ViTrox?|How much mo
 const SPOT_MS=`
 巴里文打|Pintu utara Perak|Hanya dipisahkan sungai dari Nibong Tebal, dikelilingi sawah padi yang luas. Penduduk berulang-alik setiap hari.|Sawah keemasan pada musim menuai
 十八丁|Dapur arang dan kelip-kelip|Kampung nelayan di tepi hutan bakau Matang, dengan dapur arang tradisional. Pada waktu malam boleh naik bot melihat kelip-kelip.|Lawat dapur arang dahulu, kemudian naik bot pada waktu senja
-实兆远|Pekan orang Foochow|Ramai orang Foochow membuka tanah di sini. Kong piah dan mi suah wain merah ialah makanan terkenalnya.|Cuba kong piah yang baru keluar dari ketuhar pada waktu pagi
+实兆远|Pekan orang Foochow|Pada 1903, sekumpulan pendatang Foochow membuka tanah di sini. Kong piah dan mi suah wain merah ialah makanan terkenalnya.|Cuba kong piah yang baru keluar dari ketuhar pada waktu pagi
 红土坎码头|Feri ke Pulau Pangkor dari sini|Lumut ialah pekan tepi laut. Feri ke Pulau Pangkor bertolak setiap hari, kurang sejam perjalanan.|Beli tiket pergi balik supaya mudah
 直落巴迪|Pantai Lumut|Teluk yang melengkung dengan pasir halus, tempat penduduk berkelah dan mandi pada hujung minggu.|Datang waktu petang untuk matahari terbenam
 安顺斜塔|Menara air yang condong|Dibina pada 1885, tingginya kira-kira 25 meter. Asalnya menara air, rupanya seperti pagoda lapan tingkat, dan condong kerana tanahnya mendap.|Lebih cantik bergambar selepas lampu dipasang
@@ -1440,12 +1530,12 @@ const SPOT_MS=`
 怡保|Ibu negeri Perak|Bandar yang maju kerana bijih timah. Stesen kereta api lama, bandar lama dan mural semuanya menarik. Kopi putih dan ayam taugeh paling terkenal.|Minum kopi putih waktu pagi, jalan-jalan di bandar lama waktu petang
 怡保旧街场|Rumah kedai lama dan kopi putih|Jalan yang penuh dengan rumah kedai lama, kedai kopi dan gerai kecil, dengan mural besar di dinding.|Kedai kecil di lorong paling menarik
 乌布迪亚清真寺|Kubah emas yang besar|Masjid diraja di Kuala Kangsar dengan kubah emas dan menara putih, antara masjid tercantik di negara ini.|Berpakaian sopan dan elakkan waktu solat
-瓜拉江沙|Bandar diraja Perak|Istana Sultan Perak terletak di sini. Ada pokok getah terawal dan labu sayong yang hitam.|Duduk di tepi Sungai Perak menikmati pemandangan
+瓜拉江沙|Bandar diraja Perak|Istana Sultan Perak terletak di sini. Ada pokok getah tua yang ditanam pada 1877, dan Kampung Sayong berhampiran membuat labu sayong yang hitam.|Duduk di tepi Sungai Perak menikmati pemandangan
 玲珑谷|Tapak Warisan Dunia|Disenaraikan sebagai Tapak Warisan Dunia UNESCO pada 2012. Gua-guanya menyimpan kesan manusia purba, dan Perak Man ditemui di sini.|Lawati galeri arkeologi Lenggong dahulu
 太平动物园|Zoo di dalam taman tasik|Terletak di dalam Taman Tasik Taiping, dikelilingi pokok besar dan tasik. Ada juga safari malam.|Elakkan panas tengah hari
 太平|Bandar hujan dan pokok hujan|Terkenal sebagai bandar yang banyak hujan. Dahan pokok hujan berusia lebih seratus tahun menjulur ke atas jalan di tepi tasik. Landasan kereta api pertama negara bermula di sini.|Bawa payung, cantik juga ketika hujan
 武吉美拉|Pulau orang utan di tasik|Ada tasik besar dan taman tema air. Sebuah pulau di tasik ini menjadi pusat pemuliharaan orang utan.|Kereta api melintasi tasik ini
-居林|Pintu selatan Kedah|Kulim bersempadan dengan Seberang Perai. Dahulu terkenal dengan getah dan bijih timah, kini ramai yang berulang-alik ke Pulau Pinang untuk bekerja.|Ada dusun dan hutan lipur di pinggir bandar
+居林|Pintu selatan Kedah|Kulim bersempadan dengan Seberang Perai dan mempunyai taman perindustrian teknologi tinggi pertama negara. Ramai yang berulang-alik antara Pulau Pinang dan Kulim untuk bekerja.|Ada laluan titian silara yang panjang di Sedim
 居林科技园|Taman teknologi tinggi pertama negara|Ditubuhkan pada 1996, Kulim Hi-Tech Park ialah taman perindustrian teknologi tinggi pertama di Malaysia. Di sini dibuat wafer, sel suria dan komponen elektronik.|Jalan sesak pada waktu pergi dan balik kerja
 华玲|Pekan bukit dan air panas|Pekan berbukit dekat sempadan Thailand, dikelilingi bukit batu kapur, dengan kolam air panas semula jadi berhampiran.|Berendam pada awal pagi paling nyaman
 北方大学|Universiti di tengah hutan hijau|Ditubuhkan pada 1984 sebagai universiti awam keenam negara, UUM terkenal dengan bidang pengurusan. Kampus seluas 1,061 hektar di Sintok ini berdekatan sempadan Thailand dan dikelilingi hutan.|Kampusnya luas, paling mudah dengan kereta atau basikal
@@ -1531,7 +1621,7 @@ ViTrox College|Kolej di dalam taman perindustrian|Kolej swasta yang ditubuhkan o
 const SPOT_EN=`
 巴里文打|Perak's northern gateway|Just across the river from Nibong Tebal, among wide paddy fields. People cross over every day.|The fields turn gold at harvest time
 十八丁|Charcoal kilns and fireflies|A fishing village beside the Matang mangroves, with traditional charcoal kilns and firefly boat trips at night.|See the kilns first, then take a boat at dusk
-实兆远|A Foochow town|Many Foochow settlers opened up land here. Kong piah buns and red wine noodles are the local favourites.|Go in the morning for buns fresh from the oven
+实兆远|A Foochow town|A group of Foochow settlers opened up land here in 1903. Kong piah buns and red wine noodles are the local favourites.|Go in the morning for buns fresh from the oven
 红土坎码头|Ferries to Pangkor Island|Lumut is a seaside town with daily ferries to Pangkor Island, less than an hour away.|A return ticket is the easy choice
 直落巴迪|Lumut's beach|A curved bay with fine sand, where locals swim and picnic at weekends.|Come in the evening for the sunset
 安顺斜塔|A water tower that leans|Built in 1885 and about 25 metres high, it was a water tower that looks like an eight-storey pagoda. It leans because the ground sank.|Best photographed after the lights come on
@@ -1543,12 +1633,12 @@ const SPOT_EN=`
 怡保|The capital of Perak|A city built on tin. The old railway station, old town and murals are good to explore, and white coffee and bean sprout chicken are the stars.|White coffee in the morning, old town in the afternoon
 怡保旧街场|Old shophouses and white coffee|Streets of old shophouses, coffee shops and stalls, with large murals on the walls.|The little shops in the lanes are the most fun
 乌布迪亚清真寺|A great golden dome|The royal mosque of Kuala Kangsar, with a golden dome and white minarets, is one of the most beautiful in the country.|Dress modestly and avoid prayer times
-瓜拉江沙|Perak's royal town|The Sultan of Perak's palace is here. The town also has one of the earliest rubber trees and makes black labu sayong pottery.|Sit by the Perak River and enjoy the view
+瓜拉江沙|Perak's royal town|The Sultan of Perak's palace is here. The town has an old rubber tree planted in 1877, and nearby Sayong village makes black labu sayong pottery.|Sit by the Perak River and enjoy the view
 玲珑谷|A World Heritage Site|Listed by UNESCO in 2012. Its caves hold traces of ancient people, and Perak Man was found here.|See the Lenggong archaeology gallery first
 太平动物园|A zoo inside the lake gardens|It sits inside Taiping Lake Gardens among big trees and water, and has a night safari too.|Avoid the midday sun
 太平|Rain city and old rain trees|Known for its rain. Century-old rain trees stretch over the lakeside road, and the country's first railway began in Taiping.|Bring an umbrella, it is pretty in the rain too
 武吉美拉|Orangutan island on the lake|There is a big lake and a water park, and an island on the lake is an orangutan conservation centre.|Trains cross the lake here
-居林|Kedah's southern gateway|Kulim borders the Penang mainland. Once known for rubber and tin, it now sends many commuters to Penang every day.|There are orchards and recreational forests outside town
+居林|Kedah's southern gateway|Kulim borders the Penang mainland and has the country's first high-tech industrial park. Many people commute between Penang and Kulim.|There is a long treetop walk at nearby Sedim
 居林科技园|The country's first high-tech park|Set up in 1996, Kulim Hi-Tech Park was Malaysia's first high-technology industrial park. It makes wafers, solar cells and electronic parts.|Roads are busy at the start and end of shifts
 华玲|Hill town and hot springs|A hill town near the Thai border, ringed by limestone hills, with natural hot springs nearby.|An early morning soak is best
 北方大学|A university in the forest|Founded in 1984 as the country's sixth public university, UUM is known for management studies. Its 1,061-hectare campus in Sintok lies near the Thai border, surrounded by greenery.|The campus is large, so go by car or bicycle
