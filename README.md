@@ -17,21 +17,23 @@
 
 ![槟岛、威省、吉打、霹雳和兰卡威全图](docs/map.jpg)
 
-棋盘按槟城、吉打和霹雳的实际地形和地名排列，共 167 格。开局可以选地图大小：
+棋盘按槟城、吉打和霹雳的实际地形和地名排列，共 205 格。开局可以选地图大小：
 
 | 地图 | 格数 | 适合 |
 | --- | --- | --- |
 | 槟岛 | 41 | 快玩，圈子小，最快碰头 |
 | 槟城 | 107 | 槟岛和威省，有桥、渡轮、火车和 ViTrox |
-| 加吉打 | 129 | 火车可以搭到亚罗士打 |
-| 加霹雳 | 133 | 火车可以搭到怡保 |
-| 全图 | 167 | 全部开放，包括兰卡威，适合玩久一点 |
+| 加吉打 | 149 | 火车可以搭到亚罗士打 |
+| 加霹雳 | 151 | 火车可以搭到怡保 |
+| 全图 | 205 | 全部开放，包括兰卡威，适合玩久一点 |
 
 没有自己选的话，快玩用槟岛，4 个月用槟城，更长的用全图。
 
-吉打从威北的「稻田乐园」分出去，绕亚罗士打一圈再回来。霹雳从 Design Village 往南，经过海岸、金宝、怡保和太平，再回到高渊。兰卡威自成一圈，要坐船或搭飞机才能到。过海可以走一桥、二桥，或搭渡轮；威省有铁路，大山脚火车站是交汇点。光大、峇六拜、大山脚、稻田乐园、Design Village 和 The Waterfront Shoppes 有岔路；东岸的林苍祐大道把槟岛连成一圈。海岸线、州界、南北大道和铁路的方位参考真实地图；玻璃市和泰国只是背景，不能买。为了放得下格子，槟岛和海峡画得比实际大，南北距离缩短了，吉打、霹雳和兰卡威缩得更多。
+去吉打从威北的「稻田乐园」出发，有两条路：走内陆大圈，经居林、华玲、锡县、佩杜湖、北方大学、黑木山和日得拉；或直接北上，经牛仑到亚罗士打。两条路都从海岸回到威北。去霹雳从 Design Village 往南，沿海岸到安顺和丹绒马林，再经怡保、宜力、皇家柏隆和太平回到高渊；也可以在十八丁抄近路去太平。内陆的地分成「吉打内陆」和「霹雳内陆」两区，各自算地价和过路费。兰卡威自成一圈，要坐船或搭飞机才能到。过海可以走一桥、二桥，或搭渡轮；威省有铁路，大山脚火车站是交汇点。光大、峇六拜、大山脚、稻田乐园、Design Village、十八丁和 The Waterfront Shoppes 有岔路；东岸的林苍祐大道把槟岛连成一圈。海岸线、州界、南北大道和铁路的方位参考真实地图；玻璃市和泰国只是背景，不能买。为了放得下格子，槟岛和海峡画得比实际大，南北距离缩短了，吉打、霹雳和兰卡威缩得更多。
 
 ![亚罗士打、北方大学、稻米博物馆和布央谷古迹园](docs/kedah.jpg)
+
+![佩杜湖、乌鲁乐岗温泉、日得拉和皇家柏隆](docs/inland.jpg)
 
 ![怡保、乌布迪亚清真寺、安顺斜塔和洗琉琅](docs/perak.jpg)
 
@@ -39,7 +41,7 @@
 
 | 系统 | 内容 |
 | --- | --- |
-| 地段 | 66 块地分成商业、住宅、酒店、工厂、公园五种用途，各有五层建筑和不同的赚钱方式 |
+| 地段 | 84 块地分成商业、住宅、酒店、工厂、公园五种用途，各有五层建筑和不同的赚钱方式 |
 | 企业 | 码头、升旗山缆车、机场、北海中环、大山脚火车站、ViTrox、兰卡威缆车、巨鹰广场、亚罗士打塔、日莱峰、凯利古堡和太平动物园，拥有越多，过路费越高 |
 | 物价 | 每月调整东西和地价，各区涨跌不同，新闻也会影响 |
 | 运气 | 七级运气值，影响机会和命运抽到好事还是坏事 |
@@ -74,8 +76,8 @@
 | 资产总结 | 每月初公布资产排名，每人开一份神秘礼物，成长最快的「本月之星」有特写表扬 |
 | 广场 | 8 座广场，停下来就要消费，每样东西都有好处，节日全场五折 |
 | 明德正校 | 在大山脚，可以参观或捐款 |
-| 美食 | 12 个美食站、24 道地道美食，吃了有不同好处，可以收集图鉴 |
-| 景点 | 107 个地点介绍，第一次到访可以盖章，知名景点有 3D 地标和特写镜头 |
+| 美食 | 18 个美食站、24 道地道美食，吃了有不同好处，可以收集图鉴 |
+| 景点 | 129 个地点介绍，第一次到访可以盖章，知名景点有 3D 地标和特写镜头 |
 | ViTrox College | 停下来答一题，共 19 题编程、数据库、机器视觉、北马常识和创业故事；也可以换成 C++ 题库或自己的题目 |
 | ViTrox 创办故事 | 七幕 3D 图画故事，从菜单或 ViTrox 景点卡打开 |
 | 其他 | 16 种卡片、8 只虚构股票、神明附身、银行、幸运号码、夜市转盘、接榴梿 |
@@ -115,6 +117,8 @@
 - **改出土文物：** 编辑 `data.js` 的 `RELIC`（名称和介绍），图案在 `game.js` 的 `ART`。
 - **改开局地图和免责声明：** 编辑 `data.js` 的 `AREA` 和 `NOTICE`。
 - **改海岸线和州界：** 编辑 `data.js` 的 `MAIN`、`ISLE`、`BORDER`、`THAI`、`PERLISB`、`PERAKB`，地图上的南北大道是 `AH2`。
+- **改大陆的大小：** 编辑 `data.js` 开头的 `BIGX`（东西向，现在 1.22 倍）和 `BIGZ`（吉打和霹雳的南北向，现在 1.18 倍）。
+- **改吉打和霹雳的路线：** 路的形状在 `data.js` 的 `KDP`、`KDN`、`PKP`、`PKN`，格子的顺序在 `lay(...)`。新格子要加在最后面，旧存档才不会乱。
 - **改南北大道出口：** 编辑 `data.js` 的 `HWY`。
 - **改画面质感：** 材质和灯光在 `world.js` 的 `matHi`、`skin` 和 `DAY`，界面样式在 `index.html` 最后一段 `<style>`。
 - **改交通工具：** 编辑 `data.js` 的 `VEH`（自己的车）和 `CAB`（叫车起价和每格收费）。
@@ -184,7 +188,7 @@ return
 
 ## Bahasa Melayu
 
-Permainan papan 3D gaya Monopoly dengan peta Pulau Pinang, Seberang Perai, Kedah, Perak dan Langkawi. Beli tanah, bina kediaman, hotel, kilang dan taman, cuba 24 hidangan tempatan, kenali 107 tempat menarik, sambut 19 perayaan, tempuhi cuaca dan bencana, dan naik feri serta kereta api. Pilih basikal, motosikal atau kereta, panggil Grab, Rapid On-Demand atau teksi, sambut pelawat dunia di lapangan terbang, dan buka hadiah misteri setiap bulan. Setiap permainan ada peraturan khas dan kejadian mengejut. Untuk 2 hingga 4 pemain, menentang komputer atau berkongsi satu telefon. Buka `index.html` dalam pelayar dan pilih bahasa di skrin utama.
+Permainan papan 3D gaya Monopoly dengan peta Pulau Pinang, Seberang Perai, Kedah, Perak dan Langkawi. Beli tanah, bina kediaman, hotel, kilang dan taman, cuba 24 hidangan tempatan, kenali 129 tempat menarik, sambut 19 perayaan, tempuhi cuaca dan bencana, dan naik feri serta kereta api. Pilih basikal, motosikal atau kereta, panggil Grab, Rapid On-Demand atau teksi, sambut pelawat dunia di lapangan terbang, dan buka hadiah misteri setiap bulan. Setiap permainan ada peraturan khas dan kejadian mengejut. Untuk 2 hingga 4 pemain, menentang komputer atau berkongsi satu telefon. Buka `index.html` dalam pelayar dan pilih bahasa di skrin utama.
 
 **Penafian**
 
@@ -197,7 +201,7 @@ Permainan papan 3D gaya Monopoly dengan peta Pulau Pinang, Seberang Perai, Kedah
 
 ## English
 
-A 3D Monopoly-style board game set on a map of Penang Island, Seberang Perai, Kedah, Perak and Langkawi. Buy land, build homes, hotels, factories and parks, taste 24 local dishes, discover 107 places, celebrate 19 festivals, face the weather and disasters, and ride the ferry and the train. Choose a bicycle, motorbike or car, call a Grab, Rapid On-Demand van or taxi, greet world visitors at the airport, and open a mystery gift every month. Every game draws a special rule and has its own surprises. For 2 to 4 players, against the computer or sharing one phone. Open `index.html` in a browser and pick your language on the title screen.
+A 3D Monopoly-style board game set on a map of Penang Island, Seberang Perai, Kedah, Perak and Langkawi. Buy land, build homes, hotels, factories and parks, taste 24 local dishes, discover 129 places, celebrate 19 festivals, face the weather and disasters, and ride the ferry and the train. Choose a bicycle, motorbike or car, call a Grab, Rapid On-Demand van or taxi, greet world visitors at the airport, and open a mystery gift every month. Every game draws a special rule and has its own surprises. For 2 to 4 players, against the computer or sharing one phone. Open `index.html` in a browser and pick your language on the title screen.
 
 **Disclaimer**
 

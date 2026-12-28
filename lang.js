@@ -1415,6 +1415,37 @@ cout 负责输出，cin 负责输入。|cout untuk output, cin untuk input.|cout
 {0}答对 {1} 题，共 {2} 题|{0} menjawab {1} daripada {2} dengan betul|{0} got {1} of {2} right
 答错的题目，再看一次|Soalan yang salah, lihat semula|Look again at the ones you missed
 保存|Simpan|Save
+吉打内陆|Pedalaman Kedah|Inland Kedah
+霹雳内陆|Pedalaman Perak|Inland Perak
+巴东色海|Padang Serai|Padang Serai
+乌鲁乐岗温泉|Air Panas Ulu Legong|Ulu Legong Hot Springs
+锡县|Sik|Sik
+柏里斯湖|Tasik Beris|Beris Lake
+佩杜湖|Tasik Pedu|Pedu Lake
+巴东得腊|Padang Terap|Padang Terap
+黑木山|Bukit Kayu Hitam|Bukit Kayu Hitam
+樟仑|Changlun|Changlun
+竹城|Bukit Selambau|Bukit Selambau
+牛仑|Gurun|Gurun
+稻田风光|Sawah Padi|Paddy View
+丹绒马林|Tanjung Malim|Tanjung Malim
+打巴|Tapah|Tapah
+美罗|Bidor|Bidor
+华都牙也|Batu Gajah|Batu Gajah
+和丰|Sungai Siput|Sungai Siput
+宜力|Gerik|Gerik
+皇家柏隆|Royal Belum|Royal Belum
+天猛莪湖|Tasik Temenggor|Lake Temenggor
+司南马|Selama|Selama
+峇眼色海|Bagan Serai|Bagan Serai
+马登|Matang|Matang
+甘文丁|Kamunting|Kamunting
+走内陆，去居林和泰国边界|Ikut pedalaman, ke Kulim dan sempadan Thailand|Go inland to Kulim and the Thai border
+直接北上，去亚罗士打|Terus ke utara, ke Alor Setar|Straight north to Alor Setar
+走海岸，去实兆远和怡保|Ikut pantai, ke Sitiawan dan Ipoh|Follow the coast to Sitiawan and Ipoh
+抄近路，去太平|Jalan pintas ke Taiping|Short cut to Taiping
+想看湖和水果园|mahu melihat tasik dan dusun buah|want to see lakes and orchards
+想看雨林和犀鸟|mahu melihat hutan hujan dan burung enggang|want to see rainforest and hornbills
 明德正校|SJK(C) Beng Teik|SJK(C) Beng Teik
 合您广场|Gurney Plaza|Gurney Plaza
 皇后湾广场|Queensbay Mall|Queensbay Mall
@@ -1516,6 +1547,28 @@ ViTrox 的创业本钱是多少？|Berapakah modal permulaan ViTrox?|How much mo
 `;
 // 景点：格子名|标题|介绍|推荐
 const SPOT_MS=`
+巴东色海|Pekan di jalan ke Kulim|Pekan kecil di selatan Kedah, di jalan dari Butterworth ke Kulim. Ramai penduduk bekerja di Kulim dan Seberang Perai.|Singgah untuk makan jika lalu di sini
+乌鲁乐岗温泉|Air panas yang dibuka hingga malam|Kolam air panas semula jadi di luar Baling, dengan kolam yang berlainan suhu dan dikelilingi bukit hijau.|Rendam kaki dahulu dan jangan berendam terlalu lama
+锡县|Ladang anggur di tepi tasik|Sungai Muda, sungai terpanjang di Kedah, mengalir melalui Sik. Di tepi Tasik Beris ada ladang anggur, sesuatu yang jarang di kawasan tropika.|Nikmati jus anggur di tepi tasik
+佩杜湖|Tasik buatan terbesar di Kedah|Takungan besar yang dikelilingi hutan hujan. Airnya mengairi sawah di Dataran Muda.|Sesuai untuk memancing dan berkhemah
+巴东得腊|Daerah sempadan di kawasan hutan|Daerah di timur laut Kedah yang bersempadan dengan Thailand. Tasik Pedu terletak di daerah ini.|Isi minyak penuh sebelum masuk ke kawasan bukit
+黑木山|Pintu masuk ke Thailand|Hujung paling utara Lebuhraya Utara-Selatan. Selepas pusat pemeriksaan ini ialah Thailand.|Jangan lupa bawa pasport
+樟仑|Pekan di sebelah universiti|Pekan yang paling dekat dengan UUM. Pelajar selalu datang untuk makan dan membeli-belah.|Gerai makan meriah pada waktu malam
+日得拉|Tempat berehat dalam perjalanan ke utara|Pusat daerah Kubang Pasu, di utara Alor Setar. Pertempuran Jitra pada 1941 berlaku di sini.|Berehat di sini sebelum ke Thailand
+竹城|Peninggalan lama di tengah sawah|Kebanyakan penduduk menanam padi. Di bukit berhampiran juga ditemui tinggalan candi dari zaman Lembah Bujang.|Sawah paling cantik pada awal pagi
+牛仑|Pekan industri di kaki Gunung Jerai|Pekan di tepi Lebuhraya Utara-Selatan dengan kilang motosikal. Gunung Jerai jelas kelihatan dari sini.|Mudah naik ke Gunung Jerai dari sini
+丹绒马林|Tempat lahirnya para guru|Pekan paling selatan di Perak. Maktab Perguruan Sultan Idris dibuka di sini pada 1922, dan kini menjadi universiti pendidikan.|Bangunan lama di kampus sangat cantik
+打巴|Simpang ke Cameron Highlands|Ramai yang membelok ke jalan bukit di sini untuk minum teh dan memetik strawberi di Cameron Highlands.|Jalan naik banyak selekoh, pandu perlahan
+美罗|Jambu batu dan mi itik|Tempat berehat di jalan lama utara-selatan, terkenal dengan jambu batu tanpa biji, mi kaki itik dan biskut ayam.|Beli sebungkus jambu batu untuk perjalanan
+华都牙也|Pekan lama di Lembah Kinta|Namanya bermaksud batu gajah. Pekan ini maju kerana bijih timah dan masih ada banyak bangunan zaman British, tidak jauh dari Kellie's Castle.|Lawati bersama Kellie's Castle
+和丰|Pekan lama di tepi bukit|Pekan lama antara Kuala Kangsar dengan Ipoh. Darurat 1948 bermula selepas peristiwa berhampiran pekan ini.|Singgah di kedai kopi lama
+宜力|Pintu ke hutan hujan|Pekan di utara Perak. Lebuhraya Timur-Barat ke Kelantan bermula di sini, begitu juga perjalanan ke Royal Belum.|Beli bekalan di pekan sebelum masuk ke hutan
+皇家柏隆|Hutan hujan berusia 130 juta tahun|Antara hutan hujan tertua di dunia. Kesemua 10 spesies burung enggang di Malaysia ada di sini, begitu juga bunga Rafflesia.|Mohon permit dahulu dan masuk dengan bot bersama pemandu
+天猛莪湖|Tasik buatan kedua terbesar di Semenanjung|Terbentuk apabila empangan dibina pada 1970-an, seluas 15,200 hektar dengan banyak pulau kecil. Ada rumah bot untuk bermalam.|Paling cantik ketika kabus pagi
+司南马|Dusun dan ladang getah|Pekan kecil di utara Perak dekat Kedah, dikelilingi dusun, ladang getah dan hutan.|Datang ketika musim durian
+峇眼色海|Jelapang padi daerah Kerian|Pekan kecil di utara Perak yang dikelilingi sawah, antara kawasan padi yang terkenal di negara ini.|Pada musim menanam, sawah kelihatan seperti cermin besar
+马登|Hutan paya bakau simpan|Hutan paya bakau simpan terbesar di Malaysia, diurus dengan terancang selama lebih seratus tahun.|Berjalan perlahan-lahan di laluan papan
+甘文丁|Pekan bijih timah di sebelah Taiping|Dahulu maju kerana bijih timah dan kini mempunyai kawasan industri, beberapa kilometer dari Taman Tasik Taiping.|Dilalui dahulu jika ke Taiping dari lebuh raya
 巴里文打|Pintu utara Perak|Hanya dipisahkan sungai dari Nibong Tebal, dikelilingi sawah padi yang luas. Penduduk berulang-alik setiap hari.|Sawah keemasan pada musim menuai
 十八丁|Dapur arang dan kelip-kelip|Kampung nelayan di tepi hutan bakau Matang, dengan dapur arang tradisional. Pada waktu malam boleh naik bot melihat kelip-kelip.|Lawat dapur arang dahulu, kemudian naik bot pada waktu senja
 实兆远|Pekan orang Foochow|Pada 1903, sekumpulan pendatang Foochow membuka tanah di sini. Kong piah dan mi suah wain merah ialah makanan terkenalnya.|Cuba kong piah yang baru keluar dari ketuhar pada waktu pagi
@@ -1619,6 +1672,28 @@ ViTrox College|Kolej di dalam taman perindustrian|Kolej swasta yang ditubuhkan o
 峇眼阿占|Tepi laut Butterworth|Kawasan lama di utara Butterworth dengan pemandangan George Town di seberang laut.|Matahari terbenam di Pantai Bersih
 `;
 const SPOT_EN=`
+巴东色海|A town on the way to Kulim|A small town in southern Kedah on the road from Butterworth to Kulim. Many people here work in Kulim or Seberang Perai.|A good stop for a meal on the way
+乌鲁乐岗温泉|Hot springs open into the night|Natural hot springs outside Baling, with pools of different temperatures and green hills all around.|Test the water with your feet and don't soak too long
+锡县|A vineyard by the lake|The Muda, Kedah's longest river, runs through Sik. Beside Beris Lake is a vineyard, a rare sight in the tropics.|Sip grape juice by the lake
+佩杜湖|Kedah's largest man-made lake|A big reservoir wrapped in rainforest. Its water feeds the paddy fields of the Muda plain.|Good for fishing and camping
+巴东得腊|A border district in the hills|This district in northeast Kedah touches Thailand, and Pedu Lake lies inside it.|Fill the tank before heading into the hills
+黑木山|The gateway to Thailand|The northern end of the North-South Expressway. Past the checkpoint is Thailand.|Remember your passport
+樟仑|The town beside the university|The nearest town to UUM, where students come to eat and shop.|The food stalls are lively at night
+日得拉|A rest stop on the way north|The seat of Kubang Pasu district, north of Alor Setar. The Battle of Jitra was fought here in 1941.|Take a break before Thailand
+竹城|Old remains among the paddy|Most people here grow rice. Temple remains from the time of the Bujang Valley were found on a hill nearby.|The fields look best early in the morning
+牛仑|An industrial town below Gunung Jerai|A town beside the expressway with a motorcycle factory and a clear view of Gunung Jerai.|An easy starting point for Gunung Jerai
+丹绒马林|Where teachers are made|Perak's southernmost town. Sultan Idris Training College opened here in 1922 and later became a university of education.|The old campus buildings are lovely
+打巴|The turn-off for Cameron Highlands|Many people take the hill road here to drink tea and pick strawberries in Cameron Highlands.|The climb has many bends, so drive slowly
+美罗|Guava and duck noodles|A rest stop on the old north-south road, known for seedless guava, duck leg noodles and chicken biscuits.|Buy a bag of guava for the road
+华都牙也|An old Kinta Valley town|The name means elephant rock. Tin built the town, and many British-era buildings remain, not far from Kellie's Castle.|Visit it together with Kellie's Castle
+和丰|An old town by the hills|An old town between Kuala Kangsar and Ipoh. The Emergency of 1948 began after events near here.|Sit down in an old coffee shop
+宜力|The door to the rainforest|A town in northern Perak. The East-West Highway to Kelantan starts here, and so do trips to Royal Belum.|Buy supplies in town before entering the forest
+皇家柏隆|A rainforest 130 million years old|One of the oldest rainforests in the world, home to all 10 of Malaysia's hornbill species and to the Rafflesia.|Get a permit first and go in by boat with a guide
+天猛莪湖|The Peninsula's second-largest man-made lake|Formed when a dam was built in the 1970s, it covers 15,200 hectares and is dotted with small islands. You can stay on a houseboat.|Loveliest in the morning mist
+司南马|Orchards and rubber estates|A small town in northern Perak near Kedah, among orchards, rubber estates and forest.|Come in durian season
+峇眼色海|Rice country in Kerian|A small town in northern Perak surrounded by paddy fields, in one of the country's well-known rice areas.|In planting season the fields are like a giant mirror
+马登|A mangrove forest reserve|Malaysia's largest mangrove reserve, carefully managed for more than a hundred years.|Take your time on the boardwalk
+甘文丁|A tin town next to Taiping|Once rich from tin and now home to an industrial area, a few kilometres from the Taiping Lake Gardens.|You pass it first when driving to Taiping
 巴里文打|Perak's northern gateway|Just across the river from Nibong Tebal, among wide paddy fields. People cross over every day.|The fields turn gold at harvest time
 十八丁|Charcoal kilns and fireflies|A fishing village beside the Matang mangroves, with traditional charcoal kilns and firefly boat trips at night.|See the kilns first, then take a boat at dusk
 实兆远|A Foochow town|A group of Foochow settlers opened up land here in 1903. Kong piah buns and red wine noodles are the local favourites.|Go in the morning for buns fresh from the oven
