@@ -1497,6 +1497,15 @@ cout 负责输出，cin 负责输入。|cout untuk output, cin untuk input.|cout
 断线了，正在连回房间…|Terputus. Menyambung semula…|Disconnected. Reconnecting…
 连不回房间。房主可能已经离开。|Tidak dapat menyambung semula. Tuan rumah mungkin sudah keluar.|Could not reconnect. The host may have left.
 联机用 PeerJS 的公共服务帮大家找到对方，之后玩家的设备通常直接连线。你取的名字和游戏进度会传给同房的人，对方的设备也可能得知你的网络地址。请不要用真实全名，也只和认识的人玩。|Mod dalam talian menggunakan perkhidmatan awam PeerJS untuk mencari pemain, kemudian peranti biasanya bersambung terus. Nama pilihan anda dan kemajuan permainan dihantar kepada orang dalam bilik yang sama, dan peranti mereka mungkin mengetahui alamat rangkaian anda. Jangan guna nama penuh sebenar dan mainlah dengan orang yang dikenali sahaja.|Online play uses PeerJS's public service to help players find each other, after which devices usually connect directly. Your chosen name and the game's progress are sent to people in the same room, and their devices may learn your network address. Don't use your real full name, and play only with people you know.
+全屏|Skrin penuh|Full screen
+离开全屏|Keluar skrin penuh|Exit full screen
+全屏玩|Main skrin penuh|Play full screen
+iPhone 的浏览器没有全屏按钮，要先把游戏加到主屏幕：|Pelayar iPhone tiada butang skrin penuh. Tambah permainan ke Skrin Utama dahulu:|iPhone browsers have no full-screen button, so add the game to your Home Screen first:
+用 Safari 打开公开网址，按「分享」。|Buka laman awam dalam Safari dan tekan "Share".|Open the public website in Safari and tap Share.
+选「加入主屏幕」。|Pilih "Add to Home Screen".|Choose Add to Home Screen.
+从主屏幕的图标打开，就是全屏。|Buka dari ikon di Skrin Utama untuk skrin penuh.|Open it from the new icon to play full screen.
+主屏幕版的进度和 Safari 里的分开存，之前的进度不会带过去。|Kemajuan versi Skrin Utama disimpan berasingan daripada Safari, jadi kemajuan lama tidak dibawa.|The Home Screen version saves separately from Safari, so earlier progress does not carry over.
+这里不能全屏。请用 Chrome 打开公开网址再试。|Skrin penuh tidak tersedia di sini. Buka laman awam dalam Chrome.|Full screen isn't available here. Open the public website in Chrome.
 明德正校|SJK(C) Beng Teik|SJK(C) Beng Teik
 合您广场|Gurney Plaza|Gurney Plaza
 皇后湾广场|Queensbay Mall|Queensbay Mall

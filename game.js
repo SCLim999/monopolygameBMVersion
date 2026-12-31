@@ -51,6 +51,17 @@ function hud(){if(W.instant)return;NET.dirty&&NET.dirty();$('chips').innerHTML=S
  $('cpi').innerHTML=_`物价 ${up(S.cpi)}`;$('task').hidden=!(S.task&&S.task.length);if(S.task)$('task').innerHTML=_`任务 ${S.task.filter(t=>t.by!==null).length}/3`+(S.hot?_`<small>热潮 ${zn(S.hot)}</small>`:'');$('skip').hidden=!(P().ai&&S.hum&&!S.over&&!fast&&(!NET.on||NET.host));NET.chip&&NET.chip();
  S.pl.forEach(q=>!q.dead&&W.aura(q.i,q.god?q.god.k:null))}
 $('chips').onclick=e=>{const b=e.target.closest('[data-p]');if(b&&act)rich(+b.dataset.p)};$('dn').onclick=e=>{const b=e.target.closest('[data-d]');if(b){P().nd=+b.dataset.d;hud()}const c=e.target.closest('[data-cab]');if(c&&!c.disabled&&act&&!busy)hail(P())};
+// ---- 全屏 ----
+const isApp=()=>navigator.standalone===true||matchMedia('(display-mode:standalone)').matches, fullEl=()=>document.fullscreenElement||document.webkitFullscreenElement, root=document.documentElement, FULL='binwei-full';let leaving=0;
+const canFull=()=>!!(document.fullscreenEnabled||document.webkitFullscreenEnabled)&&!!(root.requestFullscreen||root.webkitRequestFullscreen), full=v=>{try{if(v===undefined)return localStorage.getItem(FULL)==='1';localStorage.setItem(FULL,v?'1':'0')}catch(e){return false}};
+const goFull=async()=>{try{await(root.requestFullscreen?root.requestFullscreen({navigationUI:'hide'}):root.webkitRequestFullscreen());return true}catch(e){return false}};
+const fullBtn=()=>{const on=!!fullEl();document.querySelectorAll('.fs').forEach(b=>{b.hidden=isApp();b.setAttribute('aria-label',on?_('离开全屏'):_('全屏'));b.querySelector('path').setAttribute('d',on?'M10 4v6H4M22 10h-6V4M16 22v-6h6M4 16h6v6':'M4 10V4h6M16 4h6v6M22 16v6h-6M10 22H4v-6')})};
+async function toggleFull(){sfx.tap();if(fullEl()){full(0);(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}if(canFull()&&await goFull()){full(1);return}
+ if($('veil').hidden){const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent);await open0(`<h2>${_('全屏玩')}</h2>`+(ios?`<p>${_('iPhone 的浏览器没有全屏按钮，要先把游戏加到主屏幕：')}</p><div class="ls"><div><b>1</b><span>${_('用 Safari 打开公开网址，按「分享」。')}</span></div><div><b>2</b><span>${_('选「加入主屏幕」。')}</span></div><div><b>3</b><span>${_('从主屏幕的图标打开，就是全屏。')}</span></div></div><p>${_('主屏幕版的进度和 Safari 里的分开存，之前的进度不会带过去。')}</p>`:`<p>${_('这里不能全屏。请用 Chrome 打开公开网址再试。')}</p>`),[[_('知道了'),1]])}}
+document.querySelectorAll('.fs').forEach(b=>b.onclick=toggleFull);for(const e of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,()=>{fullBtn();if(!fullEl()&&!leaving)full(0)});addEventListener('pagehide',()=>leaving=1);addEventListener('beforeunload',()=>leaving=1);
+// 上次开了全屏，重新载入后点一下画面就恢复
+if(full()&&canFull()&&!isApp())addEventListener('click',e=>{if(!fullEl()&&!e.target.closest('.fs'))goFull()},{once:true,capture:true});
+fullBtn();
 $('t-map').onclick=()=>{W.isFree()?W.focus(P().pos):W.over()};$('t-in').onclick=()=>W.zm(.8);$('t-out').onclick=()=>W.zm(1.25);$('t-spd').onclick=()=>{spd=spd===1?2:spd===2?4:1;S?pace():W.setSpeed(spd);$('t-spd').innerHTML=_`<b>${spd}×</b>`};
 const sub=n=>LANG==='zh'?n.bm:n.n+'\u200b'; // 副标题：另一种语言的地名
 const back=[['关闭',0,'alt']];
