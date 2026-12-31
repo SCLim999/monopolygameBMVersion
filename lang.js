@@ -1446,6 +1446,57 @@ cout 负责输出，cin 负责输入。|cout untuk output, cin untuk input.|cout
 抄近路，去太平|Jalan pintas ke Taiping|Short cut to Taiping
 想看湖和水果园|mahu melihat tasik dan dusun buah|want to see lakes and orchards
 想看雨林和犀鸟|mahu melihat hutan hujan dan burung enggang|want to see rainforest and hornbills
+联机对战|Main dalam talian|Play online
+离开房间|Keluar bilik|Leave room
+离开房间？|Keluar bilik?|Leave the room?
+你走了以后，电脑会代你玩。房主离开的话，大家都要停下来。|Jika anda keluar, AI akan bermain untuk anda. Jika tuan rumah keluar, permainan berhenti untuk semua.|If you leave, the AI plays for you. If the host leaves, the game stops for everyone.
+等{0}行动…|Menunggu {0}…|Waiting for {0}…
+{0} 秒后自动选择|Pilihan automatik dalam {0} saat|Auto-choice in {0} s
+{0} 秒后自动掷骰子|Dadu dibaling dalam {0} saat|Auto-roll in {0} s
+{0}断线了，电脑先代打。|{0} terputus. AI ambil alih buat sementara.|{0} lost connection. The AI takes over for now.
+找不到这个房间。请检查号码，或请房主重新开房。|Bilik tidak dijumpai. Semak nombor atau minta tuan rumah buka bilik baharu.|Room not found. Check the number or ask the host to open a new room.
+连线程序载入失败，请检查网络。|Program sambungan gagal dimuatkan. Semak rangkaian anda.|The connection program did not load. Check your network.
+连不上连线服务。请检查网络，或换成手机数据再试。联机只能在公开网址玩。|Tidak dapat menyambung. Semak rangkaian atau cuba data mudah alih. Mod ini hanya berfungsi di laman web awam.|Could not connect. Check your network or try mobile data. Online play works only on the public website.
+玩家 {0}|Pemain {0}|Player {0}
+房主|Tuan rumah|Host
+你|Anda|You
+移除|Keluarkan|Remove
+电脑对手 {0} 位|{0} lawan AI|{0} AI opponents
+电脑对手|Lawan AI|AI opponents
+选你的角色|Pilih watak anda|Choose your character
+{0} 个月|{0} bulan|{0} months
+正在开房间…|Membuka bilik…|Opening a room…
+你的房间|Bilik anda|Your room
+朋友按「联机对战」，再输入这个号码：|Rakan tekan "Main dalam talian" dan masukkan nombor ini:|Friends tap "Play online" and enter this number:
+分享加入链接|Kongsi pautan|Share the join link
+房主要一直开着这个画面。每一步最多等 60 秒，之后自动选择。玩家的设备会直接连线，对方的设备可能得知你的网络地址，请只和认识的人玩。|Tuan rumah perlu biarkan skrin ini terbuka. Setiap langkah menunggu paling lama 60 saat, kemudian dipilih secara automatik. Peranti pemain bersambung terus dan mungkin mengetahui alamat rangkaian anda, jadi mainlah dengan orang yang dikenali sahaja.|The host must keep this screen open. Each step waits up to 60 seconds, then a choice is made automatically. Players' devices connect directly and may learn your network address, so play only with people you know.
+关掉房间|Tutup bilik|Close room
+等人加入…|Menunggu pemain…|Waiting for players…
+来玩槟威大亨！房间号 {0}|Jom main Taikun Pulau Pinang! Nombor bilik {0}|Come play Penang Tycoon! Room {0}
+链接已复制。|Pautan disalin.|Link copied.
+正在重新打开房间…|Membuka semula bilik…|Reopening the room…
+等朋友连回来…|Menunggu rakan menyambung semula…|Waiting for friends to reconnect…
+请等一下。|Sila tunggu.|Please wait.
+连线不成功|Sambungan gagal|Connection failed
+这个房间已经开局了。|Permainan dalam bilik ini sudah bermula.|This room's game has already started.
+这个房间满了，最多 4 个人。|Bilik penuh. Maksimum 4 orang.|This room is full. The limit is 4 people.
+房主把你移出房间了。|Tuan rumah telah mengeluarkan anda dari bilik.|The host removed you from the room.
+房主关掉了房间。|Tuan rumah telah menutup bilik.|The host closed the room.
+房间 {0}|Bilik {0}|Room {0}
+等房主按「开始游戏」。|Tunggu tuan rumah menekan "Mula main".|Wait for the host to tap "Start game".
+连上了|Bersambung|Connected
+最多 4 个人，每人用自己的手机。一个人开房间，其他人输入房间号。|Sehingga 4 orang, masing-masing guna telefon sendiri. Seorang buka bilik, yang lain masukkan nombor bilik.|Up to 4 people, each on their own phone. One opens a room and the others enter its number.
+你的名字|Nama anda|Your name
+房间号|Nombor bilik|Room number
+加入朋友的房间才要填|Isi untuk menyertai rakan sahaja|Only needed to join a friend
+加入房间|Sertai bilik|Join room
+开新房间|Buka bilik|Open a room
+请先写你的名字。|Tulis nama anda dahulu.|Enter your name first.
+房间号是 6 个数字。|Nombor bilik ialah 6 digit.|A room number has 6 digits.
+正在加入…|Sedang menyertai…|Joining…
+断线了，正在连回房间…|Terputus. Menyambung semula…|Disconnected. Reconnecting…
+连不回房间。房主可能已经离开。|Tidak dapat menyambung semula. Tuan rumah mungkin sudah keluar.|Could not reconnect. The host may have left.
+联机用 PeerJS 的公共服务帮大家找到对方，之后玩家的设备通常直接连线。你取的名字和游戏进度会传给同房的人，对方的设备也可能得知你的网络地址。请不要用真实全名，也只和认识的人玩。|Mod dalam talian menggunakan perkhidmatan awam PeerJS untuk mencari pemain, kemudian peranti biasanya bersambung terus. Nama pilihan anda dan kemajuan permainan dihantar kepada orang dalam bilik yang sama, dan peranti mereka mungkin mengetahui alamat rangkaian anda. Jangan guna nama penuh sebenar dan mainlah dengan orang yang dikenali sahaja.|Online play uses PeerJS's public service to help players find each other, after which devices usually connect directly. Your chosen name and the game's progress are sent to people in the same room, and their devices may learn your network address. Don't use your real full name, and play only with people you know.
 明德正校|SJK(C) Beng Teik|SJK(C) Beng Teik
 合您广场|Gurney Plaza|Gurney Plaza
 皇后湾广场|Queensbay Mall|Queensbay Mall

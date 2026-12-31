@@ -4,7 +4,8 @@
 const $=i=>document.getElementById(i), R=n=>Math.floor(Math.random()*n), pick=a=>a[R(a.length)], RM=v=>(v<0?'-':'')+'RM'+Math.abs(Math.round(v)).toLocaleString('en-US');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), KEY='binwei-v1', MONTH=6; // 每月 6 回合
 let S=null, pic={face:[],full:[],god:{},food:{},fest:{},story:{}}, act=null, busy=false, spd=1, sound=true;
-const P=()=>S.pl[S.ti], ch=p=>CHARS[p.ch], alive=()=>S.pl.filter(p=>!p.dead), month=()=>Math.floor(S.day/MONTH), px=()=>S&&S.cpi||1; // 物价指数，开局是 1
+const NET={on:0,host:0,me:-1,drive:0,tn:null,to:undefined,mute:0}; // 联机状态，规则写在后面「联机」那一段
+const P=()=>S.pl[S.ti], ch=p=>p.nm?{...CHARS[p.ch],n:p.nm}:CHARS[p.ch], alive=()=>S.pl.filter(p=>!p.dead), month=()=>Math.floor(S.day/MONTH), px=()=>S&&S.cpi||1; // 物价指数，开局是 1
 const lx=n=>S.zi[n.zn||'ent'], rx=n=>lx(n)*(1+month()*.045); // 地价指数、过路费指数（各区不同）
 const cost=v=>v<100?Math.max(1,Math.round(v*px())):Math.round(v*px()/10)*10, cpt=v=>Math.round(v*(1+(px()-1)*.5)/5)*5; // 东西的价钱、点券价
 const ZK=[...Object.keys(ZONES),'ent'];
@@ -31,7 +32,8 @@ addEventListener('pointerdown',()=>{audio();if(ac&&ac.state==='suspended')ac.res
 
 // ---- 界面 ----
 const veil=$('veil'),sheet=$('sheet');
-function open(html,btns=[]){return new Promise(r=>{sheet.innerHTML=html+(btns.length?_`<div class="bt">${btns.map((b,i)=>_`<button class="btn ${b[2]||''}" data-v="${i}" ${b[3]?'disabled':''}>${b[0]}</button>`).join('')}</div>`:'');veil.hidden=false;sheet.scrollTop=0;
+const open=(html,btns=[])=>NET.on&&!W.instant?NET.open(html,btns):open0(html,btns);
+function open0(html,btns=[]){return new Promise(r=>{sheet.innerHTML=html+(btns.length?_`<div class="bt">${btns.map((b,i)=>_`<button class="btn ${b[2]||''}" data-v="${i}" ${b[3]?'disabled':''}>${b[0]}</button>`).join('')}</div>`:'');veil.hidden=false;sheet.scrollTop=0;
  const done=v=>{veil.hidden=true;sheet.onclick=null;sheet.done=null;r(v)};sheet.done=done;sheet.onclick=e=>{const b=e.target.closest('[data-v]');if(b&&!b.disabled){sfx.tap();done(btns[b.dataset.v][1])}const q=e.target.closest('[data-r]');if(q&&!q.disabled){sfx.tap();done(q.dataset.r)}}})}
 const head=(img,t,s='',c='')=>_`<div class="hd"><img src="${img}" alt="" style="--c:${c||'#f3e7cf'}"><div><h2>${t}</h2>${s?_`<p>${s}</p>`:''}</div></div>`;
 const face=p=>pic.face[p.ch];
@@ -39,19 +41,21 @@ const face=p=>pic.face[p.ch];
 let fast=0,skip=0;try{skip=localStorage.getItem('binwei-skip')==='1'?1:0}catch(e){}
 const pace=()=>{W.fz=!!fast;W.setSpeed(fast?22:spd*(S.quick&&P().ai?2:1))};
 async function say(p,t,ms=1300){if(!fast||W.instant)return say0(p,t,ms);t=tr(t);const h=S.pl.find(h=>!h.ai&&!h.dead&&(h===p||t.includes(tr(ch(h).n))));if(!h)return say0(p,t,ms);W.fz=false;W.setSpeed(spd);W.focus(P().pos);await say0(p,t,ms);if(fast)pace()}
-async function say0(p,t,ms=1300){t=tr(t);S.log.unshift((p?tr(ch(p).n)+(LANG==='zh'?'：':': '):'')+t);S.log.length=Math.min(40,S.log.length);if(W.instant)return;const e=$('say');e.style.setProperty('--c',p?ch(p).c:'#0f7f80');e.innerHTML=(p?_`<img src="${face(p)}" alt="">`:'')+_`<span style="padding-left:${p?0:10}px">${t}</span>`;e.hidden=false;
+async function say0(p,t,ms=1300){t=tr(t);S.log.unshift((p?tr(ch(p).n)+(LANG==='zh'?'：':': '):'')+t);S.log.length=Math.min(40,S.log.length);if(W.instant)return;NET.cast&&NET.cast({k:'say',p:p?p.i:-1,t,ms});return bub(p,t,ms)}
+async function bub(p,t,ms=1300){const e=$('say');e.style.setProperty('--c',p?ch(p).c:'#0f7f80');e.innerHTML=(p?_`<img src="${face(p)}" alt="">`:'')+_`<span style="padding-left:${p?0:10}px">${t}</span>`;e.hidden=false;
  await Promise.race([W.wait(ms+t.length*28),new Promise(r=>e.onclick=r)]);e.hidden=true}
-function fl(id,t,c){if(W.instant)return;const[x,y]=W.screen(id),d=document.createElement('div');d.className='fl';d.textContent=t;d.style.cssText=`left:${x}px;top:${y}px;--c:${c}`;$('fx').append(d);setTimeout(()=>d.remove(),1350)}
-function hud(){if(W.instant)return;$('chips').innerHTML=S.pl.map(p=>_`<button data-p="${p.i}" class="${p.dead?'x':p.i===S.ti?'on':''}" style="--c:${ch(p).c}"><img src="${face(p)}" alt=""><span><em>${ch(p).n}</em><b>${p.dead?_('破产'):RM(p.cash+p.bank)}</b></span></button>`).join('');
+function fl(id,t,c){if(W.instant)return;NET.cast&&NET.cast({k:'fl',a:[id,t,c]});const[x,y]=W.screen(id),d=document.createElement('div');d.className='fl';d.textContent=t;d.style.cssText=`left:${x}px;top:${y}px;--c:${c}`;$('fx').append(d);setTimeout(()=>d.remove(),1350)}
+function hud(){if(W.instant)return;NET.dirty&&NET.dirty();$('chips').innerHTML=S.pl.map(p=>_`<button data-p="${p.i}" class="${p.dead?'x':p.i===S.ti?'on':''}${NET.on&&p.i===NET.me?' mine':''}" style="--c:${ch(p).c}"><img src="${face(p)}" alt=""><span><em>${ch(p).n}</em><b>${p.dead?_('破产'):RM(p.cash+p.bank)}</b></span></button>`).join('');
  const nx=nextHol();$('date').innerHTML=_`<b>${fmt(dates(S.day)[0])} ${TOD[tod()].n}</b><small>${S.months?left(Math.max(0,S.months*MONTH-S.day))+(LANG==='zh'?'，':', '):''}${nx[1]?_`${nx[0].n}还有 ${nx[1]} 回合`:_`今天是${nx[0].n}`}</small>`;$('wx').innerHTML=ICON[S.wx]+_`<span>${WX[S.wx].n}</span>`+(S.warn?'<i></i>':'');
  const p=P(),me=act&&!p.ai;{const v=lk(p),e=$('luck');e.innerHTML=_`<span>运气：${LUCK[v+3]}</span>`+`<i>${[-3,-2,-1,0,1,2,3].map(i=>`<u class="${v>0&&i>0&&i<=v?'g':v<0&&i<0&&i>=v?'b':i===0?'z':''}"></u>`).join('')}</i>`}$('bar').hidden=!me;$('dn').hidden=!me;if(me){const d=p.slow?1:VEH[p.veh].d;p.nd=clamp(p.nd||d,1,d);$('roll').querySelector('small').textContent=p.slow?_('乌龟：走 1 步'):_`${VEH[p.veh].n}，${p.nd} 粒`;$('dn').innerHTML=(d>1?[1,2,3].slice(0,d).map(i=>_`<button data-d="${i}" class="${i===p.nd?'on':''}">${i} 粒骰子</button>`).join(''):'')+_`<button data-cab="1" class="cab" ${p.cab?'disabled':''}>${p.cab?_`叫车（${p.cab} 回合后）`:_('叫车')}</button>`}
- $('cpi').innerHTML=_`物价 ${up(S.cpi)}`;$('task').hidden=!(S.task&&S.task.length);if(S.task)$('task').innerHTML=_`任务 ${S.task.filter(t=>t.by!==null).length}/3`+(S.hot?_`<small>热潮 ${zn(S.hot)}</small>`:'');$('skip').hidden=!(P().ai&&S.hum&&!S.over&&!fast);
+ $('cpi').innerHTML=_`物价 ${up(S.cpi)}`;$('task').hidden=!(S.task&&S.task.length);if(S.task)$('task').innerHTML=_`任务 ${S.task.filter(t=>t.by!==null).length}/3`+(S.hot?_`<small>热潮 ${zn(S.hot)}</small>`:'');$('skip').hidden=!(P().ai&&S.hum&&!S.over&&!fast&&(!NET.on||NET.host));NET.chip&&NET.chip();
  S.pl.forEach(q=>!q.dead&&W.aura(q.i,q.god?q.god.k:null))}
 $('chips').onclick=e=>{const b=e.target.closest('[data-p]');if(b&&act)rich(+b.dataset.p)};$('dn').onclick=e=>{const b=e.target.closest('[data-d]');if(b){P().nd=+b.dataset.d;hud()}const c=e.target.closest('[data-cab]');if(c&&!c.disabled&&act&&!busy)hail(P())};
 $('t-map').onclick=()=>{W.isFree()?W.focus(P().pos):W.over()};$('t-in').onclick=()=>W.zm(.8);$('t-out').onclick=()=>W.zm(1.25);$('t-spd').onclick=()=>{spd=spd===1?2:spd===2?4:1;S?pace():W.setSpeed(spd);$('t-spd').innerHTML=_`<b>${spd}×</b>`};
 const sub=n=>LANG==='zh'?n.bm:n.n+'\u200b'; // 副标题：另一种语言的地名
 const back=[['关闭',0,'alt']];
-async function info(id){const n=N[id],d=S.land[id],o=owner(id);let h;if(!n.on){await open(_`<h2>${n.n}</h2><p>${sub(n)}</p><p>这局的地图没有开放这里。开新局时可以选更大的地图。</p>${spot(n.n)}`,[[_('关闭'),0,'alt']]);return}if(n.t==='land'||n.t==='ent'){h=_`<h2>${n.n}</h2><p>${sub(n)}${n.t==='land'?_`，${ZONES[n.zn].n}区`:_('，交通与景点企业')}</p><p>${o?_`地主：${ch(o).n}${n.t==='land'?_`，${lvn(n,d.l)}`:''}，过路费 <b>${RM(rent(n))}</b>`:_`还没有地主，售价 <b>${RM(price(n))}</b>`}</p>${S.tour&&n.zn===S.tour.z?_`<p><b>${S.tour.c}的旅客在这一区玩，过路费涨 ${S.tour.x===2?100:50}%，还有 ${S.tour.left} 回合。</b></p>`:''}${spot(n.n)}${table(n)}`}
+const info=id=>NET.quiet(()=>info0(id));
+async function info0(id){const n=N[id],d=S.land[id],o=owner(id);let h;if(!n.on){await open(_`<h2>${n.n}</h2><p>${sub(n)}</p><p>这局的地图没有开放这里。开新局时可以选更大的地图。</p>${spot(n.n)}`,[[_('关闭'),0,'alt']]);return}if(n.t==='land'||n.t==='ent'){h=_`<h2>${n.n}</h2><p>${sub(n)}${n.t==='land'?_`，${ZONES[n.zn].n}区`:_('，交通与景点企业')}</p><p>${o?_`地主：${ch(o).n}${n.t==='land'?_`，${lvn(n,d.l)}`:''}，过路费 <b>${RM(rent(n))}</b>`:_`还没有地主，售价 <b>${RM(price(n))}</b>`}</p>${S.tour&&n.zn===S.tour.z?_`<p><b>${S.tour.c}的旅客在这一区玩，过路费涨 ${S.tour.x===2?100:50}%，还有 ${S.tour.left} 回合。</b></p>`:''}${spot(n.n)}${table(n)}`}
  else h=_`<h2>${n.n}</h2><p>${sub(n)}</p>${n.m==='candi'?relics():''}${spot(n.n)}<p>${{sight:n.m==='candi'?_('考古挖宝：挖三个地方，找出土文物。集齐六种有大奖。'):_('参观景点，得 25 点券，运气升一级。'),uni:_('免费选一门课：商业管理、金融或资讯科技，各有奖励。'),tin:_('洗琉琅小游戏：把锡米洗出来，照锡价卖钱。'),pier:n.key==='lmt'?_('坐渡轮去邦咯岛玩。'):n.key==='kkd'?_('坐船往返兰卡威。'):_('坐船往返槟岛码头和瓜拉吉打。每次经过，领环岛奖金。'),lair:_('搭飞机往返槟城机场。'),start:_('经过领薪水，还能选一块自己的地付费加盖。'),chance:_('抽一张机会，好事较多，也有陷阱。'),fate:_('抽一张命运，好坏难料。'),news:_('发生影响全体的大新闻。'),shop:_('用点券买卡片和交通工具。'),bank:_('经过或停留都能存取现金，每月有 3% 利息。'),hosp:_('受伤的人在这里休息。'),jail:_('被扣留的人在这里喝茶。'),temple:_('上香，可能请到好神明，也能送走坏神明。'),pts:_('拿到点券。'),toll:_('缴过桥费，会随物价调整。'),night:n.n==='夜市'?_('转夜市转盘。'):_('接榴梿换点券和现金。'),lotto:_('买一张幸运号码，月底开奖。'),mall:_('花钱消费，每样东西都有好处。节日期间全场五折。'),school:_('参观校园，或捐款帮助学校。'),food:_('品尝当地招牌菜，每道有不同好处。'),college:_('上一堂课，答对问题得 50 点券和一张卡片。')}[n.t]}</p>`;
  const lk=SPOT[n.n]&&W.LMK[n.n],x=lk?[[_('关闭'),0,'alt'],[_('看特写'),1]]:back;const r=await open(h,x);if(r==='story')await story(P());else if(r){await photo(n.n);W.focus(P().pos)}}
 // ---- 景点介绍与图鉴 ----
@@ -67,7 +71,7 @@ async function visit(p,n){if(p.ai||W.instant||!SPOT[n.n]||album.includes(n.n))re
  if(!tell)return say(p,_`盖到${n.n}的景点章，得 15 点券。`,600);
  const v=await open(_`<div class="st"><h2>${n.n}</h2><i>到此一游</i></div><p>${sub(n)}</p>${spot(n.n)}<p>第一次来，得 15 点券。图鉴 ${album.length}/${SK.length}${full?_`。集满${z}，再得 60 点券！`:''}</p>`,[[_('以后不自动介绍'),'x','alt'],[_('看特写'),'z','alt'],[_('继续'),1]]);if(v==='z')await photo(n.n);if(v==='story')await story(p);if(v==='x'){tell=false;keep()}W.focus(p.pos);await W.wait(250)}
 // 全屏特写
-function photo(k){W.closeup(k,.04);const c=$('cap'),h=$('hud').hidden,t=$('title').style.visibility;$('hud').hidden=true;$('title').style.visibility='hidden';c.innerHTML=_`<span><b>${SPOT[k]?SPOT[k][0]:k}</b><small>拖动旋转，双指缩放</small></span><button class="btn">${_('关闭')}</button>`;c.hidden=false;return new Promise(r=>c.querySelector('button').onclick=()=>{sfx.tap();c.hidden=true;$('hud').hidden=h;$('title').style.visibility=t;r()})}
+function photo(k){W.closeup(k,.04);const c=$('cap'),h=$('hud').hidden,t=$('title').style.visibility;$('hud').hidden=true;$('title').style.visibility='hidden';c.innerHTML=_`<span><b>${SPOT[k]?SPOT[k][0]:k}</b><small>拖动旋转，双指缩放</small></span><button class="btn">${_('关闭')}</button>`;c.hidden=false;return new Promise(r=>{const b=c.querySelector('button');b.onclick=()=>{sfx.tap();c.hidden=true;$('hud').hidden=h;$('title').style.visibility=t;r()};if(NET.on)setTimeout(()=>b.isConnected&&!c.hidden&&b.click(),20000)})}
 async function guide(){let y=0;for(;;){const zs=[...new Set(SK.map(zoneOf))],pr=open(_`<h2>槟城景点图鉴</h2><p>已盖章 ${album.length}/${SK.length}。没去过的也可以先看，点一个地方就带你飞过去。</p>${zs.map(z=>{const a=SK.filter(k=>zoneOf(k)===z);return _`<h3>${z} <small>${a.filter(k=>album.includes(k)).length}/${a.length}</small></h3><div class="ls">${a.map(k=>_`<button data-r="${k}"><span>${SPOT[k][0]}<small>${k}</small></span>${album.includes(k)?_('<b class="up">已盖章</b>'):''}</button>`).join('')}</div>`}).join('')}`,back);sheet.scrollTop=y;let last=0;sheet.onscroll=()=>last=sheet.scrollTop;const k=await pr;sheet.onscroll=null;y=last;if(typeof k!=='string')return;
   const t=$('title').hidden;$('title').style.visibility='hidden';W.closeup(k,.2);const r=await open(_`<h2>${k}</h2><p>${sub(N.find(n=>n.n===k))}</p>${spot(k)}`,[[_('关闭'),0,'alt'],[_('看特写'),'z','alt'],[_('回图鉴'),1]]);if(r==='z')await photo(k);if(r==='story')await story(S&&!$('hud').hidden?P():null);$('title').style.visibility='';if(t)W.focus(P().pos);else W.title();if(!r)return}}
 const up=v=>{const d=Math.round((v-1)*100);return`<b class="${d>=0?'up':'dn'}">${d>=0?'+':''}${d}%</b>`};
@@ -79,8 +83,9 @@ const spark=h=>{const a=h.slice(-16),lo=Math.min(...a),hi=Math.max(...a)||1;retu
 function trade(p,i,q){const s=S.stk[i];if(q>0){q=Math.min(q,Math.floor((p.cash+p.bank)/s.p/100)*100);if(q<=0)return;take(p,q*s.p);p.st[i]+=q}else{q=Math.min(-q,p.st[i]);p.st[i]-=q;p.bank+=Math.round(q*s.p)}}
 async function stocks(){const p=P();let v;for(;;){v=await open(_`<h2>槟城股市</h2>`+hint('stk',_('低价买，高价卖。每月还会派息。'))+_`<p>可用 ${RM(p.cash+p.bank)}，每手 100 股。卖出的钱进存款，月底派息 2%。公司都是虚构的。</p><div class="ls">${S.stk.map((s,i)=>{const c=(s.p/s.h[s.h.length-2]-1)*100||0;return _`<div style="flex-wrap:wrap"><span>${STOCKS[i]}<small>持有 ${p.st[i]} 股</small></span>${spark(s.h)}<b class="${c>=0?'up':'dn'}">${s.p.toFixed(2)}<small class="${c>=0?'up':'dn'}">${c>=0?'+':''}${c.toFixed(1)}%</small></b><div style="display:flex;gap:6px;width:100%"><button class="sm" style="flex:1" data-r="${i},100" ${p.cash+p.bank<s.p*100?'disabled':''}>买 1 手</button><button class="sm" style="flex:1" data-r="${i},500" ${p.cash+p.bank<s.p*100?'disabled':''}>买 5 手</button><button class="sm w" style="flex:1" data-r="${i},-999999" ${p.st[i]?'':'disabled'}>全部卖出</button></div></div>`}).join('')}</div>`,back);if(typeof v!=='string')return;const y=sheet.scrollTop,[i,q]=v.split(',').map(Number);trade(p,i,q);sfx.coin();hud();requestAnimationFrame(()=>sheet.scrollTop=y)}}
 const notice=()=>open(_`<h2>免责声明</h2>${NOTICE.map(q=>`<h3>${tr(q[0])}</h3><p style="font-size:15px;line-height:1.65">${tr(q[1])}</p>`).join('')}`,[[_('知道了'),0]]);
-async function menu(){const v=await open(_('<h2>菜单</h2>'),[[_('景点图鉴'),'g','alt'],[_('美食图鉴'),'f','alt'],[_('物价行情'),'p','alt'],[_('ViTrox 创办故事'),'v','alt'],[_('世界旅客'),'w','alt'],[_('交通工具'),'m','alt'],[tell?_('关掉自动介绍'):_('打开自动介绍'),'t','alt'],[_('衣橱'),'c','alt'],[lite==='1'?_('关掉省电画质'):_('打开省电画质'),'e','alt'],[_('本局规则'),'r','alt'],[skip?_('电脑回合：自动快进'):_('电脑回合：正常播放'),'k','alt'],[_('小考题库'),'z','alt'],[_('怎么玩'),'h','alt'],[_('免责声明'),'d','alt'],[_('最近发生的事'),'l','alt'],[sound?_('关掉声音'):_('打开声音'),'s','alt'],[_('回到标题'),'q','alt'],[_`${'语言'}: ${LN.find(l=>l[0]===LANG)[1]}`,'x','alt'],[_('继续玩'),0]]);if(v==='x'){const l=await open(_('<h2>语言</h2>'),LN.map(([k,t])=>[t,k,k===LANG?'':'alt']));if(l)setLang(l)}if(v==='k'){skip=skip?0:1;try{localStorage.setItem('binwei-skip',skip?'1':'0')}catch(e){}await say(null,skip?_('电脑回合会自动快进，和你有关的事才停下来。'):_('电脑回合改回正常播放。'),900)}if(v==='h')await help();if(v==='d')await notice();if(v==='c')await closet(P().ch);if(v==='z')await banks();if(v==='e')setLite(lite!=='1');if(v==='r')await open(ruleCard(),back);if(v==='g')await guide();if(v==='f')await foods();if(v==='p')await prices();if(v==='v')await story(P());if(v==='w')await world();if(v==='m')await rides();if(v==='t'){tell=!tell;keep()}if(v==='l')await open(_`<h2>最近发生的事</h2><div class="ls">${S.log.slice(0,24).map(t=>_`<div><span>${t}</span></div>`).join('')}</div>`,back);if(v==='s')sound=!sound;if(v==='q'&&await open(_('<h2>回到标题？</h2><p>进度已经存在这台设备，可以从标题继续。</p>'),[[_('留下'),0,'alt'],[_('回到标题'),1]]))location.reload()}
-const help=async()=>{if(await helpText()==='t'){tips=tips.filter(k=>k==='x');if(act)await coach()}};
+const menu=()=>NET.quiet(menu0);
+async function menu0(){const v=await open(_('<h2>菜单</h2>'),[[_('景点图鉴'),'g','alt'],[_('美食图鉴'),'f','alt'],[_('物价行情'),'p','alt'],[_('ViTrox 创办故事'),'v','alt'],[_('世界旅客'),'w','alt'],[_('交通工具'),'m','alt'],[tell?_('关掉自动介绍'):_('打开自动介绍'),'t','alt'],...(NET.on?[]:[[_('衣橱'),'c','alt']]),[lite==='1'?_('关掉省电画质'):_('打开省电画质'),'e','alt'],[_('本局规则'),'r','alt'],[skip?_('电脑回合：自动快进'):_('电脑回合：正常播放'),'k','alt'],...(NET.on?[]:[[_('小考题库'),'z','alt']]),[_('怎么玩'),'h','alt'],[_('免责声明'),'d','alt'],[_('最近发生的事'),'l','alt'],[sound?_('关掉声音'):_('打开声音'),'s','alt'],[NET.on?_('离开房间'):_('回到标题'),'q','alt'],...(NET.on?[]:[[_`${'语言'}: ${LN.find(l=>l[0]===LANG)[1]}`,'x','alt']]),[_('继续玩'),0]]);if(v==='x'){const l=await open(_('<h2>语言</h2>'),LN.map(([k,t])=>[t,k,k===LANG?'':'alt']));if(l)setLang(l)}if(v==='k'){skip=skip?0:1;try{localStorage.setItem('binwei-skip',skip?'1':'0')}catch(e){}await say(null,skip?_('电脑回合会自动快进，和你有关的事才停下来。'):_('电脑回合改回正常播放。'),900)}if(v==='h')await help();if(v==='d')await notice();if(v==='c')await closet(P().ch);if(v==='z')await banks();if(v==='e')setLite(lite!=='1');if(v==='r')await open(ruleCard(),back);if(v==='g')await guide();if(v==='f')await foods();if(v==='p')await prices();if(v==='v')await story(P());if(v==='w')await world();if(v==='m')await rides();if(v==='t'){tell=!tell;keep()}if(v==='l')await open(_`<h2>最近发生的事</h2><div class="ls">${S.log.slice(0,24).map(t=>_`<div><span>${t}</span></div>`).join('')}</div>`,back);if(v==='s')sound=!sound;if(v==='q'&&NET.on){if(await open(_('<h2>离开房间？</h2><p>你走了以后，电脑会代你玩。房主离开的话，大家都要停下来。</p>'),[[_('留下'),0,'alt'],[_('离开房间'),1]]))NET.leave()}else if(v==='q'&&await open(_('<h2>回到标题？</h2><p>进度已经存在这台设备，可以从标题继续。</p>'),[[_('留下'),0,'alt'],[_('回到标题'),1]]))location.reload()}
+const help=async()=>{if(await helpText()==='t'&&!NET.on){tips=tips.filter(k=>k==='x');if(act)await coach()}};
 const helpText=()=>open(_`<h2>怎么玩</h2><p><b>目标：</b>让对手破产，或者时间到时总资产最高。</p><p><b>走路：</b>掷骰子前进。光大、峇六拜、大山脚有岔路，可以自己选。开局骑摩多，最多掷两粒；换国产车能掷三粒。</p><p><b>交通工具：</b>步行、脚车、摩多和国产车各有好处，到卡片行更换。掷骰前也可以叫车：Grab 车去前方 10 格内任何一格，Rapid On-Demand 在同一区内最便宜，德士全槟城都到。</p><p><b>地产：</b>停在空地可以买，再停一次，或经过光大时，可以付费加盖，最高五层。同区地越多，收得越多。</p><p><b>点券：</b>到卡片行换卡片和车。每回合掷骰前都能用卡片。</p><p><b>地段用途：</b>商业过路费稳定；住宅加盖便宜，每月收租；酒店过路费最高；工厂每月生产赚钱；公园拉高同区其他地段的过路费，来玩的人运气会变好。</p><p><b>工业区：</b>峇央峇鲁、北海和峇都交湾各有一个。拥有两个，生产收入多五成；三个全拿，收入加倍。</p><p><b>广场：</b>地图上有八座广场，停下来就要消费，每样东西都有好处，节日期间全场五折。大山脚的明德正校可以参观或捐款。</p><p><b>渡轮：</b>经过槟岛码头或北海时可以买票上船，过海到对岸，或转火车去大山脚。雷雨会停航。</p><p><b>火车：</b>经过大山脚火车站，或停在其他有火车站的格子时，可以搭火车，最远到怡保和亚罗士打。买下车站就能免费搭，还能收别人的车费。</p><p><b>兰卡威：</b>从槟岛码头坐快船，或从槟城机场搭飞机。岛上自成一圈，加盖便宜两成，免税购物城全年五折，每次经过瓜埠码头领环岛奖金。想回来，就到码头或机场。</p><p><b>吉打：</b>在稻田乐园选「北上吉打」，绕亚罗士打一圈再回到威北，也可以搭火车，或者在「叫车」选「自己开车」走南北大道。每次经过亚罗士打领奖金，每块吉打的地每月多收米粮钱。瓜拉吉打有船去兰卡威。</p><p><b>霹雳：</b>在 Design Village 选「南下霹雳」，走一圈海岸、怡保和太平，再回到高渊，也可以搭火车或自己开车去。经过怡保有白咖啡和奖金；霹雳每块地每月收锡矿钱，锡价每月不同。</p><p><b>世界旅客：</b>停在槟城机场，会有世界各地的旅客到访。你决定带他们去哪一区，那里的过路费会涨 3 回合。机场主人每班飞机都能收降落费，雷雨时航班延误。</p><p><b>资产总结：</b>每个月初公布大家的资产。每人都能打开一份神秘礼物，资产成长最快的是本月之星，有特写表扬，礼物加倍。</p><p><b>每局不同：</b>开局会抽一条特别规则，电脑对手也各有性格。中途会有突发事件，地上和地底都有宝箱。</p><p><b>日夜：</b>每回合换一个时段。傍晚商业地段过路费较高，夜晚酒店和商业较高，工厂和公园较低。</p><p><b>快玩：</b>一共 12 回合。每人先有三块盖好一层的地，过路费较高，电脑走得较快。</p><p><b>碰面：</b>停在同一格会遇到对方，可以猜拳，输的给钱。</p><p><b>日期和天气：</b>每回合是 5 天，节日照日历发生。天气会影响步数和过路费，九月十月雨水最多。点左上角的日期可以看日历、下回合天气和天灾警报。</p><p><b>天灾：</b>水灾、滑坡和风暴会先有警报，火灾和地震没有。可以在日历里买保险，警报期间保费较贵。</p><p><b>物价：</b>每月初，东西、过桥费、薪水和地价都会调整。各区涨幅不同，盖的楼越多涨得越快，新闻也会影响。早买地、买对区，资产就会升值。左上角可以看行情。</p><p><b>美食：</b>地图上有七个美食站，每区菜色不同。吃了可能加运气、多走几步、过路费减半、得点券或赶走坏神明。吃过的菜收在美食图鉴里。</p><p><b>运气：</b>机会和命运都有好有坏，机会好事较多，命运比较难料。运气越高，越容易抽到好事。上香、好神明、答对小考会加运气，坏神明和地雷会减。倒霉过后运气会回升，每月也会慢慢回到平平。</p><p><b>神明：</b>路上的小神明碰到就会附身，有好有坏。</p><p><b>景点：</b>真人第一次停在一个地方，会看到景点介绍并得 15 点券。集满一区再得 60 点券，全部收在图鉴里。</p><p><b>看地图：</b>单指拖动，双指缩放，点任何一格看资料。</p>`,[[_('看新手教学'),'t','alt'],[_('关闭'),0]]);
 
 // ---- 新手教学 ----
@@ -91,7 +96,7 @@ const hint=(k,t)=>{if(seenTip(k)||W.instant)return'';markTip(k);return _`<p clas
 const GUIDE=[[null,'怎样算赢','买地、盖楼、收过路费。时间到时，总资产最高的人就是槟威大亨。'],['roll','掷骰子','点这里前进。停在空地可以买，停在自己的地可以加盖。'],['dn','骰子和叫车','想走远就多用一粒骰子。也可以叫车，直接去想去的地方。'],['b-card','卡片','掷骰子前可以用卡片，例如遥控骰子和免租卡。'],['tools','看地图','拖动画面可以到处看，点格子能看地价。最下面的按钮调快慢。'],['date','日期和天气','天气、日夜和节日会影响过路费。点一下看月历。']];
 const STEP=[1,0,4].map(i=>GUIDE[i]).sort((a,b)=>GUIDE.indexOf(a)-GUIDE.indexOf(b)),LATER=[2,3,5];
 // 第一回合只教三样，之后每回合教一样
-function teach(){if(seenTip('coach'))return;if(!seenTip('c0'))return coach(STEP,'c0');const k=LATER.findIndex(i=>!seenTip('c'+i));if(k<0)return markTip('coach');return coach([GUIDE[LATER[k]]],'c'+LATER[k])}
+function teach(){if(NET.on||seenTip('coach'))return;if(!seenTip('c0'))return coach(STEP,'c0');const k=LATER.findIndex(i=>!seenTip('c'+i));if(k<0)return markTip('coach');return coach([GUIDE[LATER[k]]],'c'+LATER[k])}
 function coach(GUIDE_=GUIDE,key='coach'){const GUIDE=GUIDE_;return new Promise(done=>{let i=0;const c=$('coach'),h=$('hole'),b=$('cb');c.hidden=false;busy=true;const end=()=>{c.hidden=true;busy=false;markTip(key);removeEventListener('resize',show);done()},show=()=>{const[id,t,d]=GUIDE[i],r=id?$(id).getBoundingClientRect():null,H=innerHeight;if(r){Object.assign(h.style,{left:r.left-6+'px',top:r.top-6+'px',width:r.width+12+'px',height:r.height+12+'px'})}else Object.assign(h.style,{left:'50%',top:'-40px',width:'0px',height:'0px'});
    b.innerHTML=_`<h2>${t}</h2><p>${d}</p><div class="row"><button class="btn alt" data-k="x">跳过</button><button class="btn" data-k="n">${i===GUIDE.length-1?key==='c0'||key==='coach'?_('开始玩'):_('知道了'):_('下一个')}</button></div>`+(GUIDE.length>1?`<small>${i+1}/${GUIDE.length}</small>`:'');b.style.top=!r?'30%':r.top>H/2?'auto':Math.min(H-240,r.bottom+18)+'px';b.style.bottom=r&&r.top>H/2?H-r.top+18+'px':'auto'};
   b.onclick=e=>{const k=e.target.closest('[data-k]');if(!k)return;sfx.tap();if(k.dataset.k==='x'){markTip('coach');end()}else if(++i>=GUIDE.length)end();else show()};addEventListener('resize',show);show()})}
@@ -125,14 +130,14 @@ const GIFT=[ // [名字, 说明, 效果, 条件]
  ['建筑队','自己的一块地免费加盖一层。',async p=>{const n=pick(upg(p));W.focus(n.id);await W.wait(350);await build(p,n,1);await W.wait(500)},p=>upg(p).length],
  ['神秘地契','一块没有主人的地，免费送给你！',async p=>{const n=pick(idle());W.focus(n.id);await W.wait(350);await own(p,n);await W.wait(600);await say(p,_`${n.n}是我的了！`,700)},()=>idle().length&&R(3)===0]];
 const upg=p=>lands(p).filter(n=>n.t==='land'&&S.land[n.id].l<5),idle=()=>N.filter(n=>n.on&&n.t==='land'&&!S.land[n.id]);
-async function present(p,big){const g=pick(GIFT.filter(q=>!q[3]||q[3](p)));if(!p.ai&&!W.instant){await open(_`<div class="ct"><h2>${big?_('本月之星加送一份！'):_`${ch(p).n}的神秘礼物`}</h2><p>三个盒子，选一个打开。</p></div><div class="gf">${[0,1,2].map(i=>_`<button data-r="${i}" aria-label="${_('神秘礼物')}"><img src="${pic.gift[i]}" alt=""></button>`).join('')}</div>`);sfx.win();W.burst(p.pos,['#ffc93c','#d8336b','#0f7f80','#fff'],36);
+async function present(p,big){if(NET.on)return NET.gifts([p],big);const g=pick(GIFT.filter(q=>!q[3]||q[3](p)));if(!p.ai&&!W.instant){await open(_`<div class="ct"><h2>${big?_('本月之星加送一份！'):_`${ch(p).n}的神秘礼物`}</h2><p>三个盒子，选一个打开。</p></div><div class="gf">${[0,1,2].map(i=>_`<button data-r="${i}" aria-label="${_('神秘礼物')}"><img src="${pic.gift[i]}" alt=""></button>`).join('')}</div>`);sfx.win();W.burst(p.pos,['#ffc93c','#d8336b','#0f7f80','#fff'],36);
   await open(_`<div class="ct"><img src="${pic.gift[3]}" alt=""><h2>${g[0]}</h2><p>${g[1]}</p></div>`,[[_('收下'),1]])}
  else await say(p,_`打开神秘礼物，得到${g[0]}！`,big?900:500);await g[2](p);hud()}
 async function praise(p,t,why,btn,los){W.star(p.i,los);sfx.win();for(let i=0;i<4;i++)if(!W.instant)setTimeout(()=>W.burst(p.pos,['#ffc93c','#d8336b','#0f7f80','#fff'],34),i*420);if(W.instant)return;await W.wait(900);veil.style.background='none';await open(_`<div class="ct"><h2>${t}</h2><p style="font-size:20px"><b>${ch(p).n}</b></p><p>${why}</p></div>`,[[btn,1]]);veil.style.background='';W.unstar();W.focus(p.pos)}
 async function report(){const a=alive().sort((x,y)=>total(y)-total(x)),old=S.nw,tt=titles();S.nw=Object.fromEntries(S.pl.map(p=>[p.i,total(p)]));if(a.length<2)return;
  const gr=p=>old&&old[p.i]>0?total(p)/old[p.i]:total(p),s=[...a].sort((x,y)=>gr(y)-gr(x))[0],hum=a.some(p=>!p.ai)&&!W.instant;
  if(hum){await open(_`<h2>上个月资产总结</h2>${chart(a,old,tt)}`,[[_('看看谁是本月之星'),1]]);await praise(s,_`本月之星：${tt[s.i][0]}`,_`${tt[s.i][1]}${old?_`这个月资产成长最快，现在有 ${RM(total(s))}。`:''}`,_('掌声鼓励！'))}
- for(const p of a)await present(p,0);await present(s,1)}
+ if(NET.on)await NET.gifts(a,0);else for(const p of a)await present(p,0);await present(s,1)}
 // ---- 世界旅客 ----
 const WK='binwei-world';let met=[];try{met=(JSON.parse(localStorage.getItem(WK))||[]).filter(c=>WORLD.some(w=>w[0]===c))}catch(e){}
 const zones=()=>Object.keys(ZONES).filter(z=>N.some(n=>n.on&&n.zn===z)),wishes=()=>{const z=zones();return WISH.filter(q=>z.includes(q[1]))};
@@ -383,8 +388,8 @@ async function aiPre(p){let st=0;for(const k of[...p.cards]){if(['free','grab'].
 const btn=(id,f)=>$(id).onclick=async()=>{if(!act||busy)return;busy=true;sfx.tap();const r=await f();busy=false;if(act&&r>0){const a=act;act=null;a(-r)}else hud()};
 btn('b-card',cards);btn('b-stock',stocks);btn('b-rich',()=>rich());btn('b-menu',menu);btn('cpi',prices);btn('date',()=>cal());btn('wx',()=>cal());
 $('roll').onclick=()=>{if(act&&!busy){const a=act;act=null;a(P().nd||1)}};
-async function turn(p){S.ph=p.i;if(!p.ai)fast=0;else if(skip&&S.hum)fast=1;pace();if(p.cab)p.cab--;W.focus(p.pos);hud();save();
- const nh=S.pl.filter(q=>!q.ai&&!q.dead).length;if(!p.ai&&nh>1&&!W.instant)await open(head(face(p),_`轮到${ch(p).n}`,_('把手机交给这位玩家。'),ch(p).c),[[_('准备好了'),1]]);
+async function turn(p){NET.tn=p.i;S.ph=p.i;if(!p.ai)fast=0;else if(skip&&S.hum)fast=1;pace();if(p.cab)p.cab--;W.focus(p.pos);hud();save();
+ const nh=S.pl.filter(q=>!q.ai&&!q.dead).length;if(!p.ai&&nh>1&&!W.instant&&!NET.on)await open(head(face(p),_`轮到${ch(p).n}`,_('把手机交给这位玩家。'),ch(p).c),[[_('准备好了'),1]]);
  if(p.god){if(p.god.k==='cai')await earn(p,300);if(p.god.k==='qiong')await pay(p,250);if(p.dead)return}
  if(!p.ai&&!W.instant){const w=fresh();if(w.length)await say(null,_`衣橱有新服装：${w.map(k=>tr(WEAR[k].n)).join(LANG==='zh'?'、':', ')}`,1200)}
  if(p.stay){p.stay.left--;const w=p.stay.w;await say(p,w==='hosp'?_('还在医院休息。'):w==='jam'?_('塞在路上，动不了。'):_('还在扣留所喝茶。'),700);if(p.stay.left<=0)p.stay=null;return wane(p)}
@@ -459,7 +464,7 @@ async function surprise(k){if(!k){if(S.day<3||alive().length<2||R(100)>=(S.rule=
  if(k==='monkey'){const f=a.filter(p=>p.cards.length).sort((x,y)=>y.cards.length-x.cards.length),x=f[0],y=pick(a.filter(p=>p!==x));if(x&&y){const c=x.cards.splice(R(x.cards.length),1)[0];addCard(y,c);W.focus(x.pos);W.react(x.i,'shock');await say(x,_`猴子抢走我的${CARDS[c].n}，送给了${ch(y).n}！`,1100)}}
  if(k==='wind'){for(const p of a)if(!p.stay){p.pos=pick(dry()).id;go(p);W.react(p.i,'dizzy')}if(!W.instant)W.shake(500);W.focus(P().pos);await say(null,_('风停了，大家都换了地方。'),1000)}
  if(k==='chest'){S.box=S.box||[];for(let i=0;i<3;i++){const n=pick(dry());S.box.push(n.id);W.burst(n.id,['#ffc93c','#fff'],16)}W.setBoxes(S.box);W.focus(S.box[S.box.length-1]);await say(null,_`宝箱掉在${S.box.slice(-3).map(i=>tr(N[i].n)).join(LANG==='zh'?'、':', ')}附近！`,1400)}
- if(k==='rain'){for(const p of a){const n=p.ai||W.instant?8+R(14):await angpow(p),v=cost(n*30);p.cash+=v;fl(p.pos,'+'+RM(v),'#c9820c');await say(p,_`抢到 ${n} 分红包，得 ${RM(v)}！`,500)}}
+ if(k==='rain'){const got=NET.on?await Promise.all(a.map(p=>p.ai?8+R(14):NET.game(p))):null;for(const[j,p]of a.entries()){const n=got?got[j]:p.ai||W.instant?8+R(14):await angpow(p),v=cost(n*30);p.cash+=v;fl(p.pos,'+'+RM(v),'#c9820c');await say(p,_`抢到 ${n} 分红包，得 ${RM(v)}！`,500)}}
  if(k==='sale'){S.sale=2;await say(null,_('空地半价，把握机会！'),900)}
  if(k==='party'){for(const p of a){p.pts+=40;W.react(p.i,'dance');W.burst(p.pos,['#ffc93c','#d8336b','#1a8fd1'],20)}W.focus(P().pos);await say(null,_('全城一起跳！每人得 40 点券。'),1300)}
  hud()}
@@ -475,17 +480,17 @@ async function angpow(p){let sc=0;await open(head(face(p),_('红包雨'),_`${ch(
 // 遇到别的玩家：打招呼或猜拳
 const RPS=['石头','剪刀','布'];
 async function meet(p){const o=pick(alive().filter(q=>q!==p&&q.pos===p.pos&&!q.stay));if(!o||p.stay||R(100)>=70)return;const bet=cost(300),hum=!W.instant&&(!p.ai||!o.ai),me=!p.ai?p:o,it=me===p?o:p;let a=R(3),b=R(3);
- if(hum){W.focus(p.pos);const v=await open(head(face(it),_`${ch(p).n}碰到${ch(o).n}！`,_`猜拳决胜负，输的给对方 ${RM(bet)}。${ch(me).n}出什么？`,ch(it).c)+_`<div class="num rps">${RPS.map((t,i)=>_`<button data-r="${i}">${HAND[i]}<small>${t}</small></button>`).join('')}</div>`,[[_('挥挥手就好'),'x','alt']]);if(v==='x'){W.react(p.i,'joy');W.react(o.i,'joy');return say(it,_('下次再玩！'),600)}a=+v}
+ if(hum){W.focus(p.pos);NET.to=me.i;const v=await open(head(face(it),_`${ch(p).n}碰到${ch(o).n}！`,_`猜拳决胜负，输的给对方 ${RM(bet)}。${ch(me).n}出什么？`,ch(it).c)+_`<div class="num rps">${RPS.map((t,i)=>_`<button data-r="${i}">${HAND[i]}<small>${t}</small></button>`).join('')}</div>`,[[_('挥挥手就好'),'x','alt']]);NET.to=undefined;if(v==='x'){W.react(p.i,'joy');W.react(o.i,'joy');return say(it,_('下次再玩！'),600)}a=+v}
  else if(R(2)){W.react(p.i,'joy');W.react(o.i,'joy');gain(p,10);gain(o,10);return say(p,_`${ch(o).n}，吃饱了没？两人各得 10 点券。`,700)}
  const d=(b-a+3)%3,win=d===1?me:d===2?it:null,lose=win===me?it:me,tx=_`${ch(me).n}出${RPS[a]}，${ch(it).n}出${RPS[b]}。`;
  if(!win){gain(p,10);gain(o,10);W.react(p.i,'joy');W.react(o.i,'joy');return say(it,tx+_('平手，各得 10 点券！'),1200)}
- win.rps=(win.rps||0)+1;if(!win.ai){cup.r++;saveCup()}await say(win,tx+_('我赢了！'),1100);W.react(win.i,'dance');W.react(lose.i,'cry');await pay(lose,bet,win);hud()}
+ win.rps=(win.rps||0)+1;if(!win.ai&&(!NET.on||win.i===NET.me)){cup.r++;saveCup()}await say(win,tx+_('我赢了！'),1100);W.react(win.i,'dance');W.react(lose.i,'cry');await pay(lose,bet,win);hud()}
 const HAND=['<path d="M16 34c-5-3-7-8-6-14 1-5 4-7 8-7h13c5 0 8 3 8 8v7c0 6-4 10-10 10h-6z"/><path d="M18 13v9M25 13v9M32 14v8M10 22h14c3 0 4 5 0 6h-6"/>','<path d="M18 40c-5-3-7-8-6-13 1-3 3-4 6-4L13 7c-1-4 5-6 6-2l5 15 6-14c2-4 7-2 6 2l-5 15c4 0 6 3 6 7 0 6-4 10-9 10z"/><path d="M18 23c5-1 8 1 7 5h-6"/>','<path d="M17 42c-4-4-6-8-9-14-2-4 3-6 5-3l3 4V10c0-4 5-4 5 0v11V6c0-4 6-4 6 0v15V9c0-4 5-4 5 0v13-8c0-4 5-4 5 0v16c0 7-4 12-10 12z"/>'].map(d=>`<svg viewBox="0 0 48 48">${d}</svg>`);
 // 知识彩蛋：偶尔出现，答错没有惩罚
 async function egg(k){if(!landHum())return;if(!k){if(S.day<2||R(100)>=11)return;k=pick(['food','spot','fact'])}const p=pick(alive().filter(q=>!q.ai)),mix=a=>a.sort(()=>Math.random()-.5);
  if(k==='fact'){const s=pick(SK);await say(null,_`槟城冷知识：${s}，${SPOT[s][0]}。`,1800);return}
  const pool=k==='food'?Object.keys(FOOD):SK.filter(s=>W.LMK[s]),t=pick(pool),nm=q=>k==='food'?FOOD[q].n:q,o=mix([t,...mix(pool.filter(q=>q!==t)).slice(0,2)]);if(k==='spot')W.closeup(t,.2);
- const v=await open(_`<div class="ct">${k==='food'?_`<img src="${pic.food[t]}" alt="">`:''}<h2>${k==='food'?_('猜猜这是什么美食？'):_('猜猜这是哪里？')}</h2><p>${ch(p).n}来猜，答对得 40 点券，答错也没关系。</p></div><div class="ls">${o.map((q,i)=>_`<button data-r="${i}"><span>${nm(q)}</span></button>`).join('')}</div>`),ok=o[+v]===t;
+ NET.to=p.i;const v=await open(_`<div class="ct">${k==='food'?_`<img src="${pic.food[t]}" alt="">`:''}<h2>${k==='food'?_('猜猜这是什么美食？'):_('猜猜这是哪里？')}</h2><p>${ch(p).n}来猜，答对得 40 点券，答错也没关系。</p></div><div class="ls">${o.map((q,i)=>_`<button data-r="${i}"><span>${nm(q)}</span></button>`).join('')}</div>`),ok=o[+v]===t;NET.to=undefined;
  if(ok){sfx.win();gain(p,40);W.focus(p.pos);W.react(p.i,'dance');await say(p,_`答对了，是${nm(t)}！得 40 点券。`,900)}else{W.focus(p.pos);gain(p,5);await say(p,_`原来是${nm(t)}，安慰奖 5 点券。`,1100)}}
 // ---- 天气与天灾 ----
 const rollWx=k=>{const m=Math.floor(k/MONTH)%12,w=Math.min(.7,RAIN[m]/600),r=Math.random();if(r<w)return Math.random()<.36?'storm':'rain';if(m>=6&&m<=8&&Math.random()<.16)return'haze';if(m>=1&&m<=4&&Math.random()<.28)return'hot';return Math.random()<.6?'sun':'cloud'};
@@ -519,10 +524,10 @@ const MIG2=[0,1,2,3,4,5,6,7,8,9,10,29,11,12,14,15,16,17,18,19,20,21,22,23,24,25,
 const MIG3=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103];
 const MIG4=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,49,50,51,52,53,83,54,55,56,57,58,59,60,61,62,63,64,65,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,87,84,85,86,29,88,89,90,91,92,93,94,29,95,96,97,98,100,101,102,103,104];
 const fixOld=s=>{if(s&&s.v===1&&!s.map){const m=o=>Object.fromEntries(Object.entries(o||{}).map(([k,v])=>[MIG[k],v]));s.land=m(s.land);s.trap=m(s.trap);s.gods.forEach(g=>g.at=MIG[g.at]);s.pl.forEach(p=>p.pos=MIG[p.pos]);s.map=2}if(s&&s.v===1&&s.map===2){const m=o=>Object.fromEntries(Object.entries(o||{}).map(([k,v])=>[MIG2[k],v]));s.land=m(s.land);s.trap=m(s.trap);s.gods.forEach(g=>g.at=MIG2[g.at]);s.pl.forEach(p=>p.pos=MIG2[p.pos]);s.map=3}if(s&&s.v===1&&s.map===3){const m=o=>Object.fromEntries(Object.entries(o||{}).map(([k,v])=>[MIG3[k],v]));s.land=m(s.land);s.trap=m(s.trap);s.gods.forEach(g=>g.at=MIG3[g.at]);s.pl.forEach(p=>p.pos=MIG3[p.pos]);s.map=4}if(s&&s.v===1&&s.map===4){const m=o=>Object.fromEntries(Object.entries(o||{}).map(([k,v])=>[MIG4[k],v])),a=l=>(l||[]).map(k=>MIG4[k]);s.land=m(s.land);s.trap=m(s.trap);s.box=a(s.box);s.hid=a(s.hid);if(s.hi&&s.hi.rent)s.hi.rent[3]=MIG4[s.hi.rent[3]];s.gods.forEach(g=>g.at=MIG4[g.at]);s.pl.forEach(p=>p.pos=MIG4[p.pos]);s.map=5}return s};
-let memo='';const save=()=>{if(W.instant)return;memo=JSON.stringify(S);try{localStorage.setItem(KEY,memo)}catch(e){}}, load=()=>{try{const s=fixOld(JSON.parse(localStorage.getItem(KEY)));return s&&s.v===1&&!s.over?s:null}catch(e){return null}};
-async function run(){for(;;){const p=P();if(!p.dead){await turn(p);await tasks()}if(alive().length<2||(S.hum&&!alive().some(q=>!q.ai)))break;S.ti++;if(S.ti>=S.pl.length){S.ti=0;await newDay();if(S.months&&S.day>=S.months*MONTH)break}}
- S.over=1;save();return end()}
-async function end(){fast=0;W.fz=false;W.setSpeed(spd);const a=[...S.pl].sort((x,y)=>(x.dead||0)-(y.dead||0)||total(y)-total(x));if(W.instant)return a;const w=a[0];W.focus(w.pos);sfx.win();for(let i=0;i<4;i++)setTimeout(()=>W.burst(w.pos,['#ffc93c','#d8336b','#0f7f80','#fff'],40),i*350);W.mood(w.i,true);for(const p of a.slice(1).reverse()){W.focus(p.pos);if(!p.dead)W.react(p.i,'cry');await say(p,ch(p).q.lose,500)}W.focus(w.pos);await say(w,ch(w).q.win,1200);const nu=S.hum?trophy(!w.ai):[],tt=titles();await praise(w,_`${ch(w).n}成为槟威大亨！`,_`总资产 ${RM(total(w))}，${tt[w.i]?tt[w.i][1]:''}`,_('看资产总结'),a.slice(1).map(p=>p.i));
+let memo='';const save=()=>{if(W.instant||(NET.on&&!NET.host))return;memo=JSON.stringify(S);try{localStorage.setItem(KEY,memo)}catch(e){}}, load=()=>{try{const s=fixOld(JSON.parse(localStorage.getItem(KEY)));return s&&s.v===1&&!s.over?s:null}catch(e){return null}};
+async function run(){for(;;){if(NET.on)NET.sync();const p=P();if(!p.dead){if(NET.on&&NET.away(p))await NET.remote(p);else{await turn(p);await tasks()}NET.tn=null}if(NET.on)NET.sync();if(alive().length<2||(S.hum&&!alive().some(q=>!q.ai)))break;S.ti++;if(S.ti>=S.pl.length){S.ti=0;await newDay();if(S.months&&S.day>=S.months*MONTH)break}}
+ S.over=1;save();if(NET.on)NET.finish();return end()}
+async function end(){$('skip').hidden=true;fast=0;W.fz=false;W.setSpeed(spd);const a=[...S.pl].sort((x,y)=>(x.dead||0)-(y.dead||0)||total(y)-total(x));if(W.instant)return a;const w=a[0];W.focus(w.pos);sfx.win();for(let i=0;i<4;i++)setTimeout(()=>W.burst(w.pos,['#ffc93c','#d8336b','#0f7f80','#fff'],40),i*350);W.mood(w.i,true);for(const p of a.slice(1).reverse()){W.focus(p.pos);if(!p.dead)W.react(p.i,'cry');await say(p,ch(p).q.lose,500)}W.focus(w.pos);await say(w,ch(w).q.win,1200);const nu=S.hum?trophy(NET.on?w.i===NET.me:!w.ai):[],tt=titles();await praise(w,_`${ch(w).n}成为槟威大亨！`,_`总资产 ${RM(total(w))}，${tt[w.i]?tt[w.i][1]:''}`,_('看资产总结'),a.slice(1).map(p=>p.i));
  await open(head(pic.full[w.ch],_('最后资产总结'),_`${ch(w).n}成为槟威大亨！`,ch(w).c)+chart(a,0,tt)+recap(),[[_('成绩卡'),2,'alt'],[nu.length?_('有新角色！'):_('再玩一局'),1]])===2&&await scoreCard(a,tt);for(const c of nu)await open(_`<div class="ct"><img src="${pic.full[c]}" alt=""><h2>解锁隐藏角色：${CHARS[c].n}</h2><p>${CHARS[c].job}。下一局可以选他上场。</p></div>`,[[_('太好了！'),1]]);location.reload()}
 // 成绩卡：一张可以分享的图
 async function drawCard(a,tt){const c=document.createElement('canvas');c.width=1080;c.height=1350;const g=c.getContext('2d'),w=a[0],F='"ZCOOL KuaiLe","PingFang SC","Noto Sans SC",sans-serif',B='"PingFang SC","Noto Sans SC",system-ui,sans-serif',img=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u}),fit=(t,x,y,mw,s,f,al='left')=>{let z=s;do{g.font=`${z}px ${f}`;z-=2}while(g.measureText(t).width>mw&&z>16);g.textAlign=al;g.fillText(t,x,y)},box=(x,y,W2,H2,r,f)=>{g.fillStyle=f;g.beginPath();g.moveTo(x+r,y);g.arcTo(x+W2,y,x+W2,y+H2,r);g.arcTo(x+W2,y+H2,x,y+H2,r);g.arcTo(x,y+H2,x,y,r);g.arcTo(x,y,x+W2,y,r);g.fill()};
@@ -542,7 +547,8 @@ const withPrice=s=>{if(s&&s.zi)for(const z of ZK)if(!(z in s.zi)){s.zi[z]=s.cpi;
 function make(sel,months,cash,rule=pick(Object.keys(RULES).filter(k=>k!=='classic')),area=3){setArea(area);const T=Object.keys(TYPES).sort(()=>Math.random()-.5),free=N.filter(n=>n.on&&n.t==='land'&&n.p<(area?2400:2900)).map(n=>n.id).sort(()=>Math.random()-.5),land0={},ex=()=>rule==='card'?[1,2,3].map(()=>pick(Object.keys(CARDS))):[];const quick=months===2?1:0;const give=Math.min((rule==='lot'?3:0)+(quick?3:0),Math.floor(free.length/sel.length/2)+(quick?1:0));for(let k=0;k<give;k++)sel.forEach((x,i)=>{land0[free.pop()]={o:i,l:quick?1:0}});return withPrice({area,rule,quick,hot:null,task:rule==='classic'?[]:newTasks(area,quick),hid:free.slice(0,rule==='chest'?10:3),box:[],hi:{},v:1,map:5,nw:sel.map(()=>cash),day:0,ti:0,months,hum:sel.some(x=>x.r==='me')?1:0,land:land0,trap:{},gods:[],pot:5000,log:[],stk:STOCKS.map(()=>{const p=8+R(40);return{p,h:[p,p],d:.004}}),pl:sel.map((x,i)=>({i,ch:x.c,ai:x.r==='ai'?1:0,tp:x.r==='ai'?T[i%T.length]:null,cash:cash/2,bank:cash/2,pts:80,pos:START,veh:1,cards:[pick(Object.keys(CARDS)),'dice',...ex()],god:null,stay:null,slow:0,st:Array(8).fill(0),lot:[]}))})}
 function stage(){W.clear();S.pl.forEach(p=>{W.pawn(p.i,p.ch);W.place(p.i,p.pos,p.veh,!!p.dead)});for(const id in S.land)W.setLand(+id,S.land[id].l,ch(S.pl[S.land[id].o]).c);for(const id in S.trap)W.setTrap(+id,S.trap[id]);W.setGods(S.gods);W.tour(S.tour?S.tour.z:null);W.setBoxes(S.box||[]);W.clock(tod())}
 const ruleCard=()=>{const r=RULES[S.rule]||RULES.classic,a=S.pl.filter(p=>p.ai&&TYPES[p.tp]);return _`<div class="ct"><p class="lk g">本局规则</p><h2 style="font-size:42px">${r.n}</h2><p style="font-size:18px">${r.d}</p></div>${taskHtml()}${heatHtml()}${a.length?_`<p><b>对手性格</b></p><div class="ls">${a.map(p=>_`<div><img src="${face(p)}" alt=""><span>${ch(p).n}，${TYPES[p.tp].n}<small>${TYPES[p.tp].d}</small></span></div>`).join('')}</div>`:''}`};
-async function begin(s){S=withPrice(s);W.area=AREA[S.area]?S.area:3;setArea(W.area);watch();W.price=price;W.hot=S.hot||null;W.relabel();W.weather(S.wx);W.flood(S.flood?S.flood.z:null);$('title').hidden=true;$('hud').hidden=false;if(!S.gods.length)while(S.gods.length<godN())S.gods.push({k:pick(Object.keys(GODS)),at:anyTile()});stage();W.focus(P().pos);hud();W.onTap(id=>{if(act&&!busy&&veil.hidden)info(id)});if(S.day===0&&S.ti===0&&!S.met){S.met=1;if(S.task.length)for(let i=0;i<60&&S.task.some(t=>S.pl.some(p=>TASK[t.k][1](p,t)));i++)S.task=newTasks(S.area,S.quick);save();await say(null,_('欢迎来到槟城！大家从光大出发。'),700);await open(ruleCard(),[[_('开始！'),1]])}return run()}
+function enter(s){S=withPrice(s);W.area=AREA[S.area]?S.area:3;setArea(W.area);watch();W.price=price;W.hot=S.hot||null;W.relabel();W.weather(S.wx);W.flood(S.flood?S.flood.z:null);$('title').hidden=true;$('hud').hidden=false;if(!S.gods.length)while(S.gods.length<godN())S.gods.push({k:pick(Object.keys(GODS)),at:anyTile()});stage();W.focus(P().pos);hud();W.onTap(id=>{if(act&&!busy&&veil.hidden)info(id)});}
+async function begin(s){enter(s);if(NET.on)NET.open_();if(S.day===0&&S.ti===0&&!S.met){S.met=1;if(S.task.length)for(let i=0;i<60&&S.task.some(t=>S.pl.some(p=>TASK[t.k][1](p,t)));i++)S.task=newTasks(S.area,S.quick);save();await say(null,_('欢迎来到槟城！大家从光大出发。'),700);await open(ruleCard(),[[_('开始！'),1]])}return run()}
 
 // ---- 隐藏角色 ----
 const CUP='binwei-cup';let cup={g:0,w:0,b:0,r:0,seen:[]};try{const c=JSON.parse(localStorage.getItem(CUP));if(c)cup={g:+c.g||0,w:+c.w||0,b:+c.b||0,r:+c.r||0,seen:Array.isArray(c.seen)?c.seen:[]}}catch(e){}
@@ -553,14 +559,14 @@ function trophy(win){const was=CHARS.map((u_,i)=>locked(i));cup.g++;if(win)cup.w
 const EK='binwei-wear',looks={};try{const w=JSON.parse(localStorage.getItem(EK));for(const k in w||{})if(CHARS[k]&&WEAR[w[k]])W.wear[k]=w[k]}catch(e){}
 const have=k=>({food:eaten.length,met:met.length,spot:album.length})[WEAR[k].k]??cup[WEAR[k].k]??0, owned=k=>have(k)>=WEAR[k].v;
 const fresh=()=>{const n=Object.keys(WEAR).filter(k=>owned(k)&&!cup.seen.includes(k));if(n.length){cup.seen.push(...n);saveCup()}return n};
-function put(c,k){if(k)W.wear[c]=k;else delete W.wear[c];try{localStorage.setItem(EK,JSON.stringify(W.wear))}catch(e){}[pic.face[c],pic.full[c]]=pic.look(c,k);W.redress(c);if(S&&!$('hud').hidden)hud();else menuUI()}
+function put(c,k){if(NET.on)return;if(k)W.wear[c]=k;else delete W.wear[c];try{localStorage.setItem(EK,JSON.stringify(W.wear))}catch(e){}[pic.face[c],pic.full[c]]=pic.look(c,k);W.redress(c);if(S&&!$('hud').hidden)hud();else menuUI()}
 async function closet(c=0){fresh();for(;;){const now=W.wear[c]||'',L=looks[c]=looks[c]||Object.fromEntries(['',...Object.keys(WEAR)].map(k=>[k,pic.look(c,k)[0]]));
  const y=sheet.scrollTop,pr=open(_`<h2>衣橱</h2><div class="who">${CHARS.map((q,i)=>locked(i)?'':_`<button data-r="c${i}" class="${i===c?'on':''}" aria-label="${q.n}"><img src="${pic.face[i]}" alt=""></button>`).join('')}</div><div class="ct"><img src="${pic.full[c]}" alt=""><p><b>${CHARS[c].n}</b>${now?_`，${WEAR[now].n}`:''}</p></div><div class="wr">${['',...Object.keys(WEAR)].map(k=>{const ok=!k||owned(k);return _`<button data-r="w${k}" class="${k===now?'on':''}" ${ok?'':'disabled'}><img src="${L[k]}" alt="">${k?WEAR[k].n:_('原本的样子')}<small>${ok?k===now?_('穿着'):'':_`${WEAR[k].t}（${Math.min(have(k),WEAR[k].v)}/${WEAR[k].v}）`}</small></button>`}).join('')}</div>`,[[_('完成'),0]]);sheet.scrollTop=y;const v=await pr;if(typeof v!=='string')return;if(v[0]==='c')c=+v.slice(1);else{put(c,v.slice(1));sfx.build()}}}
 $('closet').onclick=()=>{audio();sfx.tap();closet(Math.max(0,pk.indexOf('me')))};
 // ---- 画质：画面太慢时自动打开省电画质 ----
 const QK='binwei-lite';let lite=null;try{lite=localStorage.getItem(QK)}catch(e){}
 function setLite(v){lite=v?'1':'0';try{localStorage.setItem(QK,lite)}catch(e){}W.quality(!!v)}
-function watch(){if(lite!==null)return;let n=0,t0=0,bad=0;const f=t=>{if(lite!==null)return;if(document.hidden||W.paused){n=0}else{if(!n)t0=t;if(++n>40){const ms=(t-t0)/(n-1);bad=ms>48?bad+1:0;n=0;if(bad>=3){setLite(true);say(null,_('手机有点慢，已打开省电画质。可以在菜单里关掉。'),1200);return}}}requestAnimationFrame(f)};setTimeout(()=>requestAnimationFrame(f),6000)}
+function watch(){if(lite!==null)return;let n=0,t0=0,bad=0;const f=t=>{if(lite!==null)return;if(document.hidden||W.paused){n=0}else{if(!n)t0=t;if(++n>40){const ms=(t-t0)/(n-1);bad=ms>48?bad+1:0;n=0;if(bad>=3){setLite(true);bub(null,_('手机有点慢，已打开省电画质。可以在菜单里关掉。'),1200);return}}}requestAnimationFrame(f)};setTimeout(()=>requestAnimationFrame(f),6000)}
 // ---- 标题 ----
 const pk=['me','ai','ai','ai','','','',''];let len=BOOTH||!cup.g?2:8,cash=20000,mode=1,area=null;const areaNow=()=>area??(BOOTH?1:len===2?0:len===4?1:3); // 没选过就按长度给合适的地图
 // ---- 语言 ----
@@ -580,12 +586,163 @@ $('teach').onclick=()=>{audio();sfx.tap();banks()};
 $('disc').onclick=()=>{audio();sfx.tap();notice()};
 $('task').onclick=()=>{if(act&&!busy&&veil.hidden)open(_('<h2>任务和热潮</h2>')+taskHtml()+heatHtml(),back)};
 $('skip').onclick=()=>{fast=1;pace();hud()};
+// ===== 联机：房主的手机主持，每人在自己的手机上走自己的回合，其他手机跟着播放 =====
+// 连线用 PeerJS（WebRTC）。房主 = host，me = 自己的座位，drive = 现在由这台设备算结果
+{
+const PRE='penang-tycoon-', SK_='binwei-seat', RK='binwei-room', SHOW=['focus','react','burst','setLand','place','closeup','ride','setTrap','setGods','moving','tour','setBoxes','flood','weather','shake','settle','rail','hop','clock','star','unstar','trip','sail','landing','leave','flyOff','dice','mood','setSpeed','relabel'], SLOW=['settle','rail','hop','trip','sail','landing','flyOff','dice'];
+const raw={}, ses=(k,v)=>{try{if(v===undefined)return JSON.parse(sessionStorage.getItem(k));v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}, loc=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
+const nick=t=>String(t??'').replace(/[<>&"'`{}|\\\u200b]/g,'').trim().slice(0,10);
+let peer=null, seats=[], ups=null, last=Date.now(), lang0=null, asks={}, aid=0, away=null, stop=0, lob=null, retry=0, idle_=60;
+const now=()=>Date.now();
+// 别人传来的文字先洗干净，才放进画面
+const clean=t=>t.replace(/"/g,'&quot;').replace(/<(?!\/?(b|small|br)>)/g,'&lt;');
+const safe=j=>JSON.parse(j,(k,v)=>typeof v==='string'?clean(v):v);
+const OKT=new Set('DIV P H2 H3 B I EM SMALL SPAN BR IMG BUTTON SVG PATH CIRCLE RECT G POLYLINE U'.split(' '));
+const wash=h=>{const t=document.createElement('template');t.innerHTML=h;for(const e of[...t.content.querySelectorAll('*')]){if(!OKT.has(e.tagName.toUpperCase())){e.remove();continue}for(const a of[...e.attributes])if(/^on|href|srcdoc|action/i.test(a.name)||(a.name==='src'&&!/^data:image\/|^@/.test(a.value))||/url\(|expression/i.test(a.value))e.removeAttribute(a.name)}return t.innerHTML};
+// 图片每台手机都有，只传编号
+let u2k=null,k2u={};const pics=()=>{if(u2k)return;u2k=new Map;const w=(o,p)=>{for(const k in o){const v=o[k],q=p+'.'+k;typeof v==='string'?(u2k.set(v,q),k2u[q]=v):v&&typeof v==='object'&&w(v,q)}};w(pic,'@')};
+const pack=h=>{pics();return h.replace(/src="(data:[^"]+)"/g,(m,u)=>u2k.has(u)?`src="${u2k.get(u)}"`:'')}, unpack=h=>{pics();return wash(h).replace(/src="(@[^"]*)"/g,(m,k)=>k2u[k]?`src="${k2u[k]}"`:'')};
+const tx=(c,m)=>{try{if(c&&c.open)c.send(JSON.stringify(m))}catch(e){}}, all=(m,no)=>seats.forEach((q,i)=>{if(i!==no&&q&&q.c)tx(q.c,m)});
+const live=i=>{const q=seats[i];return!!(q&&q.c&&q.c.open)};
+// ---- 发送：自己在走的时候，把动作告诉大家 ----
+const shout=e=>{if(NET.host)all({t:'e',e});else tx(ups,{t:'e',e})};
+let sent={},timer=0;
+const flush=()=>{clearTimeout(timer);timer=0;if(!NET.on||!NET.drive||!S)return;const d={};let n=0;for(const k in S){const j=JSON.stringify(S[k]);if(j!==undefined&&sent[k]!==j){sent[k]=j;d[k]=S[k];n++}}if(n)shout({k:'S',d})};
+Object.assign(NET,{
+ cast(e){if(!NET.on||!NET.drive||NET.mute)return;shout(e)},
+ dirty(){if(NET.on&&NET.drive&&!timer)timer=setTimeout(flush,250)},
+ async quiet(f){NET.mute++;try{return await f()}finally{NET.mute--}},
+ away:p=>NET.host&&!p.ai&&p.i!==NET.me,
+ // 断线的人由电脑代打，回来就还给他
+ sync(){if(!NET.host)return;S.pl.forEach((p,i)=>{if(!seats[i]||i===NET.me)return;const on=live(i);if(on&&p.off){p.off=0;p.ai=0;p.tp=null}else if(!on&&!p.off){p.off=1;p.ai=1;p.tp=p.tp||Object.keys(TYPES)[i%4]}});hud()},
+ open(h,b){if(!NET.drive)return S&&S.over?open0(h,b):auto(h,b,idle_);const to=NET.to;
+  if(to===undefined?NET.tn!==null&&NET.tn===NET.me:to===NET.me)return auto(h,b,idle_);
+  if(to!==undefined)return ask(to,h,b);
+  if(NET.host){flush();shout({k:'info',h:pack(h),b:b.map(q=>[q[0],0,q[2]||'',0])});return auto(h,b,12)}return auto(h,b,idle_)},
+ // 礼物：大家同时选，再一个一个打开
+ async gifts(a,big){const l=a.map(p=>{const g=pick(GIFT.filter(q=>!q[3]||q[3](p)));return{p,g}});flush();
+  await Promise.all(l.map(async({p,g})=>{if(p.ai)return;await to(p,_`<div class="ct"><h2>${big?_('本月之星加送一份！'):_`${ch(p).n}的神秘礼物`}</h2><p>三个盒子，选一个打开。</p></div><div class="gf">${[0,1,2].map(i=>_`<button data-r="${i}" aria-label="${_('神秘礼物')}"><img src="${pic.gift[i]}" alt=""></button>`).join('')}</div>`,[],20);await to(p,_`<div class="ct"><img src="${pic.gift[3]}" alt=""><h2>${g[0]}</h2><p>${g[1]}</p></div>`,[[_('收下'),1]],12)}));
+  for(const{p,g}of l){const h=!g[3]||g[3](p)||g[0]==='神秘地契'&&idle().length?g:GIFT[1];await say(p,_`打开神秘礼物，得到${h[0]}！`,big?900:500);await h[2](p)}hud()},
+ game(p){if(p.i===NET.me)return angpow(p);return post(p.i,{k:'game',p:p.i},45,10).then(v=>clamp(Math.round(+v)||0,0,60))},
+ async remote(p){const i=p.i,snap=JSON.stringify(S);NET.tn=i;flush();NET.drive=0;hud();tx(seats[i].c,{t:'turn',i,S:snap});all({t:'who',i},i);
+  const ok=await new Promise(r=>{away={i,r,at:now(),snap}});away=null;NET.drive=1;sent={};NET.tn=null;
+  if(ok){if(S.pl[i]&&S.pl[i].ai&&!S.pl[i].off)S.pl[i].ai=0;flush();return}
+  // 中途断线：回到这回合开始的样子，由电脑走完
+  q=[];S=JSON.parse(snap);NET.sync();if(!S.pl[i].off)Object.assign(S.pl[i],{off:1,ai:1,tp:S.pl[i].tp||Object.keys(TYPES)[0]});W.hot=S.hot;stage();W.relabel();all({t:'load',S:JSON.stringify(S)});await say(null,_`${ch(S.pl[i]).n}断线了，电脑先代打。`,900);await turn(P());await tasks()},
+ finish(){flush();all({t:'over'});NET.drive=0;stop=1;loc(RK,{})},
+ leave(){stop=1;ses(SK_,null);if(NET.host)all({t:'bye'});setTimeout(home,150)},
+ chip(){const e=$('nt');if(!NET.on||!S||S.over){e.hidden=true;return}const p=P(),m=p.i===NET.me&&!!act;if(m){e.hidden=true;return}e.className='';e.hidden=!P()||P().ai||p.i===NET.me;if(!e.hidden)e.textContent=_`等${tr(ch(p).n)}行动…`},
+ open_(){NET.tn=null;NET.drive=NET.host?1:0;sent={};if(NET.host)flush()}
+});
+const to=(p,h,b,sec)=>p.i===NET.me?auto(h,b,sec):ask(p.i,h,b,sec);
+// ---- 时间到自动选，免得大家一直等 ----
+const pre=(h,b)=>{const g=b.filter(q=>!q[3]),z=g.find(q=>q[1]===0)||g.find(q=>q[1]===1)||g[0];if(z)return z[1];const m=[...h.matchAll(/<button data-r="([^"]*)"([^>]*)>/g)].find(m=>!/disabled/.test(m[2]));return m?m[1]:1};
+function auto(h,b,sec){const pr=open0(h,b),mine=sheet.done,end=now()+sec*1000,cd=$('cd'),t=setInterval(()=>{if(sheet.done!==mine){clearInterval(t);cd.hidden=true;return}const l=Math.ceil((end-now())/1000);cd.hidden=l>15||sec<20||/<canvas/.test(h);cd.textContent=_`${Math.max(0,l)} 秒后自动选择`;if(l<=0){clearInterval(t);cd.hidden=true;if(sec>15)idle_=12;mine(pre(h,b))}},500);return pr.finally(()=>{clearInterval(t);cd.hidden=true})}
+addEventListener('pointerdown',()=>{idle_=60;rollT=0},true); // 没人碰手机就缩短等待，一碰就恢复 60 秒
+let rollT=0;setInterval(()=>{if(!NET.on)return;const e=$('nt');if(!act){rollT=0;return}if(busy){rollT=now()+idle_*500;return}if(!rollT)rollT=now()+idle_*1000;const l=Math.ceil((rollT-now())/1000);if(l<=20){e.className='up';e.hidden=false;e.textContent=_`${Math.max(0,l)} 秒后自动掷骰子`}else e.hidden=true;if(l<=0){rollT=0;e.hidden=true;idle_=12;$('roll').click()}},500);
+// 问另一台手机的玩家
+function post(i,m,sec,def){if(!live(i))return Promise.resolve(def);const id=++aid;return new Promise(r=>{const t=setTimeout(()=>fin(def),(sec+15)*1000),fin=v=>{clearTimeout(t);delete asks[id];r(v)};asks[id]={i,fin,def};tx(seats[i].c,{t:'e',e:{...m,id}})})}
+async function ask(i,h,b,sec=idle_){const d=pre(h,b),v=await post(i,{k:'ask',h:pack(h),b:b.map(q=>[q[0],0,q[2]||'',q[3]?1:0]),sec},sec,null);if(Array.isArray(v)){if(v[0]==='b'&&b[v[1]]&&!b[v[1]][3])return b[v[1]][1];if(v[0]==='r'&&new RegExp(`data-r="${String(v[1]).replace(/[^\w,-]/g,'')}"`).test(h))return String(v[1])}return d}
+// ---- 播放：照顺序演出别人的动作 ----
+let q=[],going=0;
+const feed=e=>{q.push(e);if(q.length>160)jump();pump()};
+function jump(){const keep=[],d={};for(const e of q){if(e.k==='S')Object.assign(d,e.d);else if(!['w','say','fl','sfx','info'].includes(e.k))keep.push(e)}take_(d);if(S)stage();q=keep} // 落后太多就直接跳到最新
+const take_=d=>{if(!S)return;Object.assign(S,JSON.parse(JSON.stringify(d)));if('hot'in d)W.hot=S.hot;hud()};
+async function pump(){if(going)return;going=1;while(q.length){const e=q.shift();try{await play(e)}catch(x){console.warn('net',x)}}going=0}
+async function play(e){const hurry=q.length>25;switch(e.k){
+ case'S':take_(e.d);break;
+ case'w':{if(e.f==='setSpeed'){W.fz=!!e.z;raw.setSpeed(e.a[0]);break}const pr=raw[e.f](...e.a);if(SLOW.includes(e.f)||(e.f==='setLand'&&e.a[3])){if(hurry)raw.setSpeed(12);await pr}break}
+ case'say':{const p=S.pl[e.p];if(hurry)raw.setSpeed(12);await bub(p,wash(e.t),hurry?200:e.ms);if(hurry&&!q.length)raw.setSpeed(spd);break}
+ case'fl':fl(e.a[0],String(e.a[1]),/^#[0-9a-f]{3,8}$/i.test(e.a[2])?e.a[2]:'#333');break;
+ case'sfx':sfx0[e.f]&&sfx0[e.f]();break;
+ case'info':await auto(unpack(e.h),btns(e.b),10);break;
+ case'ask':{const v=await auto(unpack(e.h),btns(e.b,1),e.sec||idle_);tx(ups,{t:'ans',id:e.id,v:typeof v==='string'?['r',v]:v});break}
+ case'game':{const v=await angpow(S.pl[e.p]);tx(ups,{t:'ans',id:e.id,v});break}
+ case'fn':await e.f();break}}
+const btns=(b,ix)=>(b||[]).map((x,i)=>[wash(String(x[0])),ix?['b',i]:1,x[2]==='alt'?'alt':'',x[3]?1:0]);
+for(const k of SHOW){const f=raw[k]=W[k];W[k]=(...a)=>{if(NET.on&&NET.drive&&!NET.mute&&!W.instant){if(k==='relabel')flush();while(a.length&&a[a.length-1]===undefined)a.pop();shout(k==='setSpeed'?{k:'w',f:k,a,z:W.fz}:{k:'w',f:k,a})}return f(...a)}}
+const sfx0={};for(const k of['hop','coin','pay','dice','build','bad','win','jet','horn']){const f=sfx0[k]=sfx[k];sfx[k]=()=>{NET.cast({k:'sfx',f:k});return f()}}
+// 分页被盖住时，画面会停；联机时用计时器让它继续走
+{let t=now();setInterval(()=>{const n=now();if(NET.on&&document.hidden&&!W.paused&&S)for(let k=Math.min(2000,n-t);k>0;k-=60)W.tick(Math.min(60,k));t=n},250)}
+// ---- 连线 ----
+const lib=()=>window.Peer?Promise.resolve():new Promise((r,x)=>{const e=document.createElement('script');e.src='peerjs.min.js';e.onload=r;e.onerror=()=>x({type:'lib'});document.head.append(e)});
+const make_=id=>lib().then(()=>new Promise((r,x)=>{const p=window.BWPEER?new Peer(id,window.BWPEER):id?new Peer(id):new Peer(),t=setTimeout(()=>{p.destroy();x({type:'timeout'})},15000);p.on('open',()=>{clearTimeout(t);r(p)});p.on('error',e=>{clearTimeout(t);x(e)})}));
+const why=e=>({'peer-unavailable':_('找不到这个房间。请检查号码，或请房主重新开房。'),lib:_('连线程序载入失败，请检查网络。')})[e&&e.type]||_('连不上连线服务。请检查网络，或换成手机数据再试。联机只能在公开网址玩。');
+const home=()=>{location.href=location.pathname};
+const awake=async()=>{try{await navigator.wakeLock.request('screen')}catch(e){}};document.addEventListener('visibilitychange',()=>{if(NET.on&&!document.hidden)awake()});
+const URL_=()=>'https://sclim999.github.io/monopolygameBMVersion/?r='+NET.code;
+// ---- 房主 ----
+async function host(code,sv){for(let i=0;;i++){NET.code=code||String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);try{peer=await make_(PRE+NET.code);break}catch(e){if(e.type!=='unavailable-id'||i>4)throw e;if(code)await new Promise(r=>setTimeout(r,3000))}}
+ NET.host=1;NET.me=0;peer.on('connection',c=>{c.on('data',m=>{try{hear(c,JSON.parse(m))}catch(e){console.warn('net',e)}});const off=()=>drop(c);c.on('close',off);c.on('error',off)});
+ peer.on('disconnected',()=>{if(!stop)setTimeout(()=>{try{peer.reconnect()}catch(e){}},2000)});peer.on('error',()=>{});
+ setInterval(()=>{all({t:'ping'});const n=now();seats.forEach((q,i)=>{if(q&&q.c&&n-q.at>20000)drop(q.c)});if(away&&n-away.at>(live(away.i)?150000:20000)){if(live(away.i))drop(seats[away.i].c);const a=away;a.r(false)}},4000)}
+function drop(c){const i=seats.findIndex(q=>q&&q.c===c);try{c.close()}catch(e){}if(i<0)return;if(!S){seats.splice(i,1);lobby_();return}seats[i].c=null;for(const id in asks)if(asks[id].i===i)asks[id].fin(asks[id].def);if(away&&away.i===i)away.at=now()}
+function hear(c,m){const i=seats.findIndex(q=>q&&q.c===c),z=seats[i];if(z)z.at=now();switch(m.t){
+ case'join':{const k=String(m.key).slice(0,24),old=seats.findIndex(q=>q&&q.key===k);
+  if(S){if(old<0||old===0){tx(c,{t:'no',why:'late'});return}const z=seats[old];if(z.c&&z.c!==c)try{z.c.close()}catch(e){}z.c=c;z.at=now();const mine=away&&away.i===old;tx(c,startMsg(old));if(mine){away.at=now();tx(c,{t:'turn',i:old,S:away.snap})}return}
+  if(old>0)seats.splice(old,1);if(seats.length>3){tx(c,{t:'no',why:'full'});return}
+  const z={key:k,c,at:now(),n:nick(m.n)||_`玩家 ${seats.length+1}`,ch:-1,w:WEAR[m.w]?m.w:''};seats.push(z);const f=pickCh(m.ch);z.ch=f;lobby_();break}
+ case'ch':if(z&&!S&&CHARS[m.ch]&&!seats.some(q=>q.ch===+m.ch)){z.ch=+m.ch;z.w=WEAR[m.w]?m.w:'';lobby_()}break;
+ case'ans':if(asks[m.id]&&asks[m.id].i===i)asks[m.id].fin(typeof m.v==='number'?m.v:Array.isArray(m.v)?m.v.slice(0,2):null);break;
+ case'e':if(away&&away.i===i&&okE(m.e)){away.at=now();all({t:'e',e:m.e},i);feed(m.e.k==='S'?{k:'S',d:safe(JSON.stringify(m.e.d))}:m.e)}break;
+ case'done':if(away&&away.i===i){const a=away,n=safe(m.S);feed({k:'fn',f(){if(n&&Array.isArray(n.pl)&&n.pl.length===S.pl.length&&n.ti===S.ti){S=n;W.hot=S.hot;hud()}a.r(true)}})}break}}
+const okE=e=>e&&(e.k==='w'?SHOW.includes(e.f)&&Array.isArray(e.a):['S','say','fl','sfx'].includes(e.k));
+const pickCh=w=>{const u=seats.map(q=>q.ch);if(CHARS[w]&&!u.includes(+w))return+w;return CHARS.findIndex((c,i)=>!c.need&&!u.includes(i))};
+const startMsg=i=>({t:'start',i,S:JSON.stringify(S),lang:LANG,wear:W.wear,bank:[bankK,mineQ,qf]});
+const view=()=>({code:NET.code,seats:seats.map(q=>({n:q.n,ch:q.ch})),ai:lob.ai,info:[areaNow(),len,cash]});
+function lobby_(){if(!lob||S)return;all({t:'lobby',v:view()});seats.forEach((q,i)=>i&&tx(q.c,{t:'you',i}));if(lob.up)lob.up()}
+const list=(v,me)=>`<div class="ls">${v.seats.map((q,i)=>`<div><img src="${pic.face[q.ch]||''}" alt=""><span>${nick(q.n)}<small>${tr(CHARS[q.ch]?CHARS[q.ch].n:'')}${i===0?' · '+_('房主'):''}${i===me?' · '+_('你'):''}</small></span>${me===0&&i?`<button class="sm w" data-r="k${i}">${_('移除')}</button>`:''}</div>`).join('')}${v.ai?`<div><span>${_`电脑对手 ${v.ai} 位`}</span></div>`:''}</div>`;
+const chars=(v,me)=>`<p><b>${_('选你的角色')}</b></p><div class="wh">${CHARS.map((c,i)=>locked(i)?'':`<button data-r="c${i}" aria-label="${tr(c.n)}" class="${v.seats[me]&&v.seats[me].ch===i?'on':''}" ${v.seats.some((q,j)=>j!==me&&q.ch===i)?'disabled':''}><img src="${pic.face[i]}" alt=""></button>`).join('')}</div>`;
+const what=v=>`<p>${_('地图')}: ${tr(AREA[v.info[0]].n)} · ${_('长度')}: ${v.info[1]===2?_('快玩'):v.info[1]?_`${v.info[1]} 个月`:_('打到破产')} · ${_('本钱')}: ${RM(v.info[2])}</p>`;
+async function hostRoom(n){await open0Wait(_('正在开房间…'),()=>host());seats=[{key:'host',n,ch:Math.max(0,pk.indexOf('me')),c:null}];lob={ai:1};let note='';
+ for(;;){const v=view(),mx=4-seats.length;lob.ai=v.ai=Math.min(lob.ai,mx);let up=0;const pr=open0(`<h2>${_('你的房间')}</h2><p>${_('朋友按「联机对战」，再输入这个号码：')}</p><div class="code">${NET.code}</div>${note?`<p><b>${note}</b></p>`:''}<button class="sm" data-r="s" style="width:100%">${_('分享加入链接')}</button>${list(v,0)}<p><b>${_('电脑对手')}</b></p><div class="num" style="grid-template-columns:repeat(4,1fr)">${[0,1,2,3].map(i=>`<button data-r="a${i}" class="${i===v.ai?'on':''}" ${i>mx?'disabled':''}>${i}</button>`).join('')}</div>${chars(v,0)}${what(v)}<p style="font-size:14px;color:var(--soft)">${_('房主要一直开着这个画面。每一步最多等 60 秒，之后自动选择。玩家的设备会直接连线，对方的设备可能得知你的网络地址，请只和认识的人玩。')}</p>`,[[_('关掉房间'),'x','alt'],[seats.length<2?_('等人加入…'):_('开始游戏'),'go','',seats.length<2]]),y=sheet.dataset.y|0;sheet.scrollTop=y;const d=sheet.done;lob.up=()=>{up=1;sheet.dataset.y=sheet.scrollTop;d('~')};const r=await pr;sheet.dataset.y=up?sheet.dataset.y:sheet.scrollTop;note='';
+  if(r==='x')return NET.leave();if(r==='go')break;if(r==='s'){try{if(navigator.share)await navigator.share({title:tr('槟威大亨'),text:_`来玩槟威大亨！房间号 ${NET.code}`,url:URL_()});else{await navigator.clipboard.writeText(URL_());note=_('链接已复制。')}}catch(e){if(e.name!=='AbortError')note=URL_()}}
+  if(r[0]==='a')lob.ai=+r[1];if(r[0]==='c')seats[0].ch=+r.slice(1);if(r[0]==='k'){const c=seats[+r[1]];if(c){tx(c.c,{t:'no',why:'out'});const k=c.c;setTimeout(()=>drop(k),200);seats.splice(+r[1],1)}}if(r!=='~'&&r!=='s'){const u=lob.up;lob.up=null;lobby_();lob.up=u}}
+ lob.up=null;const free=CHARS.map((c,i)=>i).filter(i=>!CHARS[i].need&&!seats.some(q=>q.ch===i)),sel=[...seats.map(q=>({c:q.ch,r:'me'})),...free.slice(0,lob.ai).map(c=>({c,r:'ai'}))];
+ const s=make(sel,len,cash,mode?undefined:'classic',areaNow());seats.forEach((q,i)=>{s.pl[i].nm=q.n;if(i){if(q.w)W.wear[q.ch]=q.w;else delete W.wear[q.ch];dress(q.ch)}});s.room=NET.code;go(s)}
+const dress=c=>{[pic.face[c],pic.full[c]]=pic.look(c,W.wear[c]||'');u2k=null};
+const keepRoom=()=>loc(RK,{code:NET.code,seats:seats.map(q=>({key:q.key,n:q.n,ch:q.ch}))});
+function go(s){NET.on=1;awake();if(!s.gods.length)while(s.gods.length<(s.rule==='gods'?6:3))s.gods.push({k:pick(Object.keys(GODS)),at:pick(N.filter(n=>n.on&&!n.fer&&n.id!==START)).id});S=s;keepRoom();seats.forEach((z,i)=>i&&z.c&&tx(z.c,startMsg(i)));begin(s)}
+// 房主重新打开网页：用原来的号码再开，朋友的手机会自己连回来
+NET.resume=sv=>{const r=loc(RK);if(!sv||!sv.room||!r||r.code!==sv.room)return false;(async()=>{await open0Wait(_('正在重新打开房间…'),()=>host(r.code));seats=r.seats.map(q=>({...q,c:null,at:0}));S=sv;NET.on=1;await open0Wait(_('等朋友连回来…'),()=>new Promise(f=>{const t0=now(),t=setInterval(()=>{if(seats.every((q,i)=>!i||live(i))||now()-t0>25000){clearInterval(t);f()}},500)}));go(sv)})().catch(e=>fail(e));return true};
+async function open0Wait(t,f){open0(`<h2>${t}</h2><p>${_('请等一下。')}</p>`);const d=sheet.done;try{return await f()}finally{if(sheet.done===d)d(0)}}
+async function fail(e){NET.on=0;stop=1;try{peer&&peer.destroy()}catch(x){}ses(SK_,null);await open0(`<h2>${_('连线不成功')}</h2><p>${typeof e==='string'?e:why(e)}</p>`,[[_('知道了'),1]]);home()}
+// ---- 加入的人 ----
+async function joinRoom(code,n,key){NET.code=code;NET.key=key;NET.host=0;stop=0;peer=await make_();const c=peer.connect(PRE+code,{reliable:true});await new Promise((r,x)=>{const t=setTimeout(()=>x({type:'timeout'}),15000);c.on('open',()=>{clearTimeout(t);r()});peer.on('error',e=>{clearTimeout(t);x(e)})});ups=c;last=now();ses(SK_,{code,n,key});
+ c.on('data',m=>{last=now();try{guest(JSON.parse(m))}catch(e){console.warn('net',e)}});c.on('close',lost);c.on('error',lost);setInterval(()=>{if(!stop&&now()-last>20000)lost()},3000);const me=Math.max(0,pk.indexOf('me'));tx(c,{t:'join',key,n,ch:me,w:W.wear[me]||''})}
+function lost(){if(stop)return;stop=1;const q=ses(SK_);if(q){q.back=now();ses(SK_,q)}location.href=location.pathname}
+let gv=null,gi=-1,ended=0;
+function guest(m){switch(m.t){
+ case'ping':tx(ups,{t:'pong'});break;
+ case'lobby':gv=m.v;if(lob&&lob.up)lob.up();break;case'you':gi=m.i;if(lob&&lob.up)lob.up();break;
+ case'no':stop=1;fail({late:_('这个房间已经开局了。'),full:_('这个房间满了，最多 4 个人。'),out:_('房主把你移出房间了。')}[m.why]||'');break;
+ case'bye':stop=1;fail(_('房主关掉了房间。'));break;
+ case'start':{const s=safe(m.S);NET.me=m.i;NET.on=1;NET.drive=0;awake();if(['zh','ms','en'].includes(m.lang)&&m.lang!==LANG){LANG=m.lang;applyLang()}for(const k in W.wear)delete W.wear[k];for(const k in m.wear)if(CHARS[k]&&WEAR[m.wear[k]])W.wear[k]=m.wear[k];CHARS.forEach((c,i)=>dress(i));if(m.bank){bankK=m.bank[0]==='own'||m.bank[0]==='cpp'?m.bank[0]:null;mineQ=cleanQ(m.bank[1]||[]);qf=+m.bank[2]||0}if(lob)lob.up=null;lob=null;if(sheet.done)sheet.done('start');q=[];enter(s);break}
+ case'load':q=[];feed({k:'fn',f(){S=safe(m.S);W.hot=S.hot;stage();W.relabel();hud()}});break;
+ case'who':feed({k:'fn',f(){S.ti=m.i;hud()}});break;
+ case'e':{const e=m.e;feed(e.k==='S'?{k:'S',d:safe(JSON.stringify(e.d))}:e);break}
+ case'turn':feed({k:'fn',async f(){S=safe(m.S);W.hot=S.hot;W.fz=false;sent={};for(const k in S)sent[k]=JSON.stringify(S[k]);NET.me=m.i;NET.drive=1;navigator.vibrate&&navigator.vibrate(60);await turn(P());await tasks();NET.tn=null;flush();NET.drive=0;act=null;tx(ups,{t:'done',S:JSON.stringify(S)});hud()}});break;
+ case'over':if(!ended){ended=1;stop=1;ses(SK_,null);feed({k:'fn',f(){S.over=1;NET.drive=0;end()}})}break}}
+async function wait_(){lob={};for(;;){const v=gv;let r;const pr=v?open0(`<h2>${_`房间 ${v.code}`}</h2><p>${_('等房主按「开始游戏」。')}</p>${list(v,gi)}${chars(v,gi)}${what(v)}`,[[_('离开房间'),'x','alt']]):open0(`<h2>${_('连上了')}</h2><p>${_('请等一下。')}</p>`),d=sheet.done;lob.up=()=>d('~');r=await pr;if(r==='start'||!lob)return;if(r==='x')return NET.leave();if(r&&r[0]==='c')tx(ups,{t:'ch',ch:+r.slice(1),w:W.wear[+r.slice(1)]||''})}}
+// ---- 标题的「联机对战」 ----
+const name_=()=>nick(loc('binwei-name')||'');
+async function online(code=''){let err='';for(;;){const pr=open0(`<h2>${_('联机对战')}</h2><p>${_('最多 4 个人，每人用自己的手机。一个人开房间，其他人输入房间号。')}</p>${err?`<p class="err">${err}</p>`:''}<p><b>${_('你的名字')}</b></p><input class="inp" id="nn" maxlength="10" autocomplete="off" value="${name_()}" aria-label="${_('你的名字')}"><p><b>${_('房间号')}</b></p><input class="inp" id="rc" inputmode="numeric" maxlength="6" autocomplete="off" value="${code}" placeholder="${_('加入朋友的房间才要填')}" aria-label="${_('房间号')}">`,[[_('取消'),0,'alt'],[_('加入房间'),2],...(code?[]:[[_('开新房间'),1]])]);let n='',c='';const f=()=>{n=nick($('nn').value);c=$('rc').value.replace(/\D/g,'')};f();$('nn').oninput=$('rc').oninput=f;const v=await pr;if(!v)return;if(!n){err=_('请先写你的名字。');code=c;continue}loc('binwei-name',n);
+  if(v===1){try{await hostRoom(n)}catch(e){await fail(e)}return}
+  if(c.length!==6){err=_('房间号是 6 个数字。');code=c;continue}
+  try{await open0Wait(_('正在加入…'),()=>joinRoom(c,n,rid(20)));return await wait_()}catch(e){err=why(e);code=c;try{peer&&peer.destroy()}catch(x){}}}}
+$('online').onclick=()=>{audio();sfx.tap();online()};
+// 打开网页时：有邀请链接就问要不要加入；刚断线就自动连回去
+NET.link=()=>{const b=ses(SK_);if(b&&b.back&&now()-b.back<18e4){(async()=>{const t0=now();for(;;){try{await open0Wait(_('断线了，正在连回房间…'),()=>joinRoom(b.code,b.n,b.key));ses(SK_,{code:b.code,n:b.n,key:b.key});return await wait_()}catch(e){try{peer&&peer.destroy()}catch(x){}if(now()-t0>9e4)return fail(_('连不回房间。房主可能已经离开。'));await open0Wait(_('断线了，正在连回房间…'),()=>new Promise(r=>setTimeout(r,3000)))}}})();return true}
+ const r=(PARAM.get('r')||'').replace(/\D/g,'');if(r.length===6){online(r);return true}return false};
+}
+
 $('album').onclick=()=>{audio();sfx.tap();guide()};
-const boot=d=>{d=fixOld(d);W.init($('c'));if(lite==='1')W.quality(true);pic=W.portraits();W.title();W.snap();menuUI();applyLang();$('load').remove();const sv=(d&&d.v===1&&!d.over)?d:load();if(sv&&!BOOTH){$('cont').hidden=false;$('cont').onclick=()=>begin(sv)}
- gotQ();$('start').onclick=()=>begin(make(pk.map((r,c)=>({r,c})).filter(x=>x.r).sort((a,b)=>(a.r==='ai')-(b.r==='ai')),len,cash,mode?undefined:'classic',areaNow()))};
+const boot=d=>{d=fixOld(d);W.init($('c'));if(lite==='1')W.quality(true);pic=W.portraits();W.title();W.snap();menuUI();applyLang();$('load').remove();const sv=(d&&d.v===1&&!d.over)?d:load();if(sv&&!BOOTH){$('cont').hidden=false;$('cont').onclick=()=>NET.resume(sv)||begin(sv)}
+ if(!NET.link())gotQ();$('start').onclick=()=>begin(make(pk.map((r,c)=>({r,c})).filter(x=>x.r).sort((a,b)=>(a.r==='ai')-(b.r==='ai')),len,cash,mode?undefined:'classic',areaNow()))};
 window.claude?.hot?.snapshot(()=>{return memo?JSON.parse(memo):load()||{}});
 // 摊位模式：网址加 ?booth，两分钟没人碰就回到标题
 if(BOOTH){let last=Date.now();addEventListener('pointerdown',()=>last=Date.now(),true);setInterval(()=>{if(Date.now()-last>120000&&!$('hud').hidden)location.reload()},5000)}
-window.BW={sim(months,cash,n=4,area=3){W.instant=true;const o={sel:CHARS.slice(0,n).map((u_,c)=>({c,r:'ai'}))};S=make(o.sel,months,cash,undefined,area);stage();return run().then(a=>({day:S.day,dead:S.pl.filter(p=>p.dead).length,top:Math.round(total(a[0])),tot:a.map(p=>Math.round(total(p))),land:Object.keys(S.land).length,lv:Math.max(0,...Object.values(S.land).map(d=>d.l))}))},wheel:()=>wheel(P()),story:()=>story(P()),board:k=>board(P(),N.find(n=>n.key===k)),coach:()=>coach(),card:()=>scoreCard([...S.pl].sort((x,y)=>total(y)-total(x)),titles()),lesson:()=>lesson(P()),closet:c=>closet(c),lite:v=>setLite(v),surprise:k=>surprise(k),egg:k=>egg(k),meet:()=>meet(P()),angpow:()=>angpow(P()),chest:()=>chest(P(),_('捡到宝箱！')),recap:()=>recap(),ports:k=>ports(P(),byKey(k)),flight:()=>flight(P(),N.find(n=>n.n==='槟城机场')),visitors:()=>visitors(),report:()=>report(),end:()=>end(),uni:()=>uni(P()),pan:()=>pan(P()),pangkor:()=>pangkor(P()),dig:()=>dig(P()),train:k=>rail(P(),N.find(n=>n.n===k)),photo:k=>photo(k),strike:(k,z)=>strike(k,z),festival:i=>festival(HOL[i]),get S(){return S}};
+window.BW={net:NET,sim(months,cash,n=4,area=3){W.instant=true;const o={sel:CHARS.slice(0,n).map((u_,c)=>({c,r:'ai'}))};S=make(o.sel,months,cash,undefined,area);stage();return run().then(a=>({day:S.day,dead:S.pl.filter(p=>p.dead).length,top:Math.round(total(a[0])),tot:a.map(p=>Math.round(total(p))),land:Object.keys(S.land).length,lv:Math.max(0,...Object.values(S.land).map(d=>d.l))}))},wheel:()=>wheel(P()),story:()=>story(P()),board:k=>board(P(),N.find(n=>n.key===k)),coach:()=>coach(),card:()=>scoreCard([...S.pl].sort((x,y)=>total(y)-total(x)),titles()),lesson:()=>lesson(P()),closet:c=>closet(c),lite:v=>setLite(v),surprise:k=>surprise(k),egg:k=>egg(k),meet:()=>meet(P()),angpow:()=>angpow(P()),chest:()=>chest(P(),_('捡到宝箱！')),recap:()=>recap(),ports:k=>ports(P(),byKey(k)),flight:()=>flight(P(),N.find(n=>n.n==='槟城机场')),visitors:()=>visitors(),report:()=>report(),end:()=>end(),uni:()=>uni(P()),pan:()=>pan(P()),pangkor:()=>pangkor(P()),dig:()=>dig(P()),train:k=>rail(P(),N.find(n=>n.n===k)),photo:k=>photo(k),strike:(k,z)=>strike(k,z),festival:i=>festival(HOL[i]),get S(){return S}};
 setTimeout(()=>{const h=window.claude?.hot;h?.ready?h.ready(boot):boot(h?.data)},30);
 }

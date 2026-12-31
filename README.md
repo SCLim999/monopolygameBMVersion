@@ -11,7 +11,25 @@
 - **线上：** <https://sclim999.github.io/monopolygameBMVersion/>
 - **本机：** 下载后用浏览器打开 `index.html`。需要网络，因为 three.js 和标题字体从 CDN 载入。
 
-2 到 4 位玩家，可以对电脑，也可以几个人轮流用同一台手机。让对手破产，或时间到时总资产最高就赢。
+2 到 4 位玩家，可以对电脑，也可以几个人轮流用同一台手机，或各用各的手机联机。让对手破产，或时间到时总资产最高就赢。
+
+## 联机对战
+
+最多 4 个人，每人用自己的手机或电脑，不用注册。
+
+1. 一个人按标题画面的「联机对战」，写名字，按「开新房间」，得到 6 位数的房间号。地图、长度和本钱用标题画面上选好的设定。
+2. 其他人按「联机对战」，输入房间号，或直接打开房主分享的链接，然后选角色。
+3. 房主选电脑对手的人数，按「开始游戏」。
+
+![写名字、开房间、等房主开始、等别人行动](docs/online.jpg)
+
+- 每一步最多等 60 秒，之后自动选择。一直没人碰那台手机，就缩短到 12 秒。
+- 有人断线约 20 秒后，由电脑代打。那个人的手机会自动连回来。
+- 房主要一直开着游戏。房主离开，大家都要停下来；重新打开网页，按「继续上局」，就会用同一个房间号继续。
+- 全房间用房主的语言。
+- 只能在公开网址或自己的网站上联机。直接打开下载的 `index.html` 可能连不上。
+- 连线用 [PeerJS](https://peerjs.com/) 的免费公共服务，不保证随时可用。学校或公司的 WiFi 可能会挡，可以改用手机数据。
+- 玩家的设备通常直接连线，对方的设备可能得知你的网络地址。请只和认识的人玩，不要用真实全名。
 
 ## 地图
 
@@ -105,6 +123,7 @@
 | `world.js` | 3D 地形、建筑、角色、食物模型、镜头 |
 | `game.js` | 规则、界面、电脑对手 |
 | `index.html` | 页面和样式 |
+| `peerjs.min.js` | 联机用的 PeerJS 1.5.5，按「联机对战」后才载入 |
 
 - **改小考题目：** 编辑 `data.js` 的 `QUIZ`。每题的第一个选项是正确答案，游戏会自动打乱顺序。
 - **改文字：** 中文写在 `data.js` 或 `game.js`，翻译在 `lang.js`，每行格式是 `中文|Bahasa Melayu|English`。改了中文，`lang.js` 里对应的中文也要一起改，否则那一句不会翻译。
@@ -127,6 +146,7 @@
 - **改铁路：** 编辑 `data.js` 的 `RAIL`（轨道坐标）和 `STN`（车站）。
 - **改节日：** 编辑 `data.js` 的 `HOL`。每年不同日期的节日要写年份，2027 年按公布日期，2028 年是预估，之后沿用 2028 年。
 - **改天气和天灾：** 编辑 `data.js` 的 `RAIN`、`WX` 和 `DIS`。
+- **改联机：** 规则在 `game.js` 的「联机」那一段。等待时间改 `idle_`（秒）。分享链接的网址写在 `URL_`，搬到别的网站时要改。
 - **调物价：** 编辑 `game.js` 的 `inflate`。
 
 ## 活动和课堂用法
@@ -172,12 +192,13 @@ return
 - **历史和景点介绍：** 介绍内容整理自公开资料，可能有错漏或过时，只供参考。ViTrox 创办故事根据官网和公开报道改写，不是公司的正式声明。
 - **人物和事件：** 游戏角色、对话、天灾和突发事件都是虚构的，如有雷同，纯属巧合。ViTrox 创办故事讲的是真实人物。
 - **你的资料：** 游戏不用注册，进度和收集只存在你的浏览器里，清除浏览器资料就会消失。字体和 3D 程序从 Google Fonts 和 cdnjs 载入，它们可能会记录一般的连线资料。
+- **联机对战：** 联机用 PeerJS 的公共服务帮大家找到对方，之后玩家的设备通常直接连线。名字和游戏进度会传给同房的人，对方的设备也可能得知你的网络地址。
 
 游戏的标题画面和菜单也能打开这份声明。
 
 ## 说明
 
-- 进度、景点图鉴、美食图鉴和出土文物存在玩家自己的浏览器里，不会上传。
+- 进度、景点图鉴、美食图鉴和出土文物存在玩家自己的浏览器里。联机时，名字、角色和这一局的进度会传给同房的人。
 - 角色、美术和音乐为原创，股市里的公司都是虚构的。
 - 地图上的真实机构（例如 ViTrox、明德正校、北方大学）只用了名字，没有使用标志；建筑模型是简化的卡通造型。
 - Grab 和 Rapid 是各自公司的品牌，游戏只提到名字，没有使用商标，也没有合作关系，车费是游戏设定。
@@ -189,6 +210,8 @@ return
 ## Bahasa Melayu
 
 Permainan papan 3D gaya Monopoly dengan peta Pulau Pinang, Seberang Perai, Kedah, Perak dan Langkawi. Beli tanah, bina kediaman, hotel, kilang dan taman, cuba 24 hidangan tempatan, kenali 129 tempat menarik, sambut 19 perayaan, tempuhi cuaca dan bencana, dan naik feri serta kereta api. Pilih basikal, motosikal atau kereta, panggil Grab, Rapid On-Demand atau teksi, sambut pelawat dunia di lapangan terbang, dan buka hadiah misteri setiap bulan. Setiap permainan ada peraturan khas dan kejadian mengejut. Untuk 2 hingga 4 pemain, menentang komputer atau berkongsi satu telefon. Buka `index.html` dalam pelayar dan pilih bahasa di skrin utama.
+
+Main dalam talian: sehingga 4 orang, masing-masing dengan telefon sendiri. Seorang buka bilik, yang lain masukkan nombor bilik 6 digit.
 
 **Penafian**
 
@@ -203,6 +226,8 @@ Permainan papan 3D gaya Monopoly dengan peta Pulau Pinang, Seberang Perai, Kedah
 
 A 3D Monopoly-style board game set on a map of Penang Island, Seberang Perai, Kedah, Perak and Langkawi. Buy land, build homes, hotels, factories and parks, taste 24 local dishes, discover 129 places, celebrate 19 festivals, face the weather and disasters, and ride the ferry and the train. Choose a bicycle, motorbike or car, call a Grab, Rapid On-Demand van or taxi, greet world visitors at the airport, and open a mystery gift every month. Every game draws a special rule and has its own surprises. For 2 to 4 players, against the computer or sharing one phone. Open `index.html` in a browser and pick your language on the title screen.
 
+Play online: up to 4 people, each on their own phone. One opens a room and the others enter its 6-digit number.
+
 **Disclaimer**
 
 - **For fun:** This is a casual, educational game made by an individual. No real money is involved and nothing can be exchanged for cash. Land prices, rents, fares, shares and prizes are made up for the game and are not investment or financial advice.
@@ -214,4 +239,4 @@ A 3D Monopoly-style board game set on a map of Penang Island, Seberang Perai, Ke
 
 ---
 
-3D 使用 [three.js](https://threejs.org/) r128（MIT 授权）。
+3D 使用 [three.js](https://threejs.org/) r128（MIT 授权），联机使用 [PeerJS](https://peerjs.com/) 1.5.5（MIT 授权）。

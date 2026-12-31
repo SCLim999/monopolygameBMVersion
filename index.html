@@ -34,7 +34,7 @@ html:not([lang=zh-Hans]) #title h1{font-size:clamp(40px,12vw,84px);-webkit-text-
 <section id="title"><header><h1>槟威大亨</h1><p>从槟岛一路买到吉打和霹雳</p></header>
 <div id="setup"><div id="lang" role="group" aria-label="Language"></div><p>点人物切换：真人、电脑、不上场。最多 4 位，真人可以轮流用同一台手机。</p><div id="pick"></div>
 <div class="seg" id="s-area"><b>地图</b></div><p id="areat"></p><div class="seg" id="s-mode"><b>玩法</b></div><div class="seg" id="s-len"><b>长度</b></div><div class="seg" id="s-cash"><b>本钱</b></div>
-<div id="go"><button class="btn alt" id="album">图鉴</button><button class="btn alt" id="closet">衣橱</button><button class="btn alt" id="cont" hidden>继续上局</button><button class="btn" id="start">开始游戏</button></div><div class="lnk"><button id="teach">老师出题</button><button id="disc">免责声明</button></div></div></section>
+<div id="go"><button class="btn alt" id="online">联机对战</button><button class="btn alt" id="cont" hidden>继续上局</button><button class="btn" id="start">开始游戏</button></div><div class="lnk"><button id="album">图鉴</button><button id="closet">衣橱</button><button id="teach">老师出题</button><button id="disc">免责声明</button></div></div></section>
 <style>
 #hud{position:absolute;inset:0;pointer-events:none}#hud button,#hud .act{pointer-events:auto}
 #chips{position:absolute;top:calc(8px + var(--t));left:8px;right:8px;display:flex;gap:6px;max-width:760px;margin:auto}
@@ -59,7 +59,7 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke
 </style>
 <div id="hud" hidden><div id="chips"></div><div id="lf"><button id="date"></button><div class="rw"><button id="wx"></button><button id="cpi"></button></div><div class="rw"><div id="luck"></div><button id="task" hidden></button></div></div>
 <div id="tools"><button id="t-map" aria-label="看全图"><svg class="i"><path d="M3 6l6-3 8 3 6-3v17l-6 3-8-3-6 3zM9 3v17M17 6v17"/></svg></button><button id="t-in" aria-label="拉近"><svg class="i"><circle cx="11" cy="11" r="7"/><path d="M16 16l6 6M8 11h6M11 8v6"/></svg></button><button id="t-out" aria-label="拉远"><svg class="i"><circle cx="11" cy="11" r="7"/><path d="M16 16l6 6M8 11h6"/></svg></button><button id="t-spd" aria-label="速度"><b>1×</b></button></div>
-<div id="fx"></div><div id="coach" class="act" hidden><div id="hole"></div><div id="cb"></div></div><div id="say" class="act" hidden></div><div id="dn"></div><button id="skip" hidden>快速跳过</button>
+<div id="nt" hidden></div><div id="fx"></div><div id="coach" class="act" hidden><div id="hole"></div><div id="cb"></div></div><div id="say" class="act" hidden></div><div id="dn"></div><button id="skip" hidden>快速跳过</button>
 <div id="bar"><button class="m" id="b-card"><svg class="i"><rect x="3" y="5" width="12" height="17" rx="2"/><path d="M9 3l11 3-3 15"/></svg>卡片</button><button class="m" id="b-stock"><svg class="i"><path d="M3 3v20h20M7 17l5-6 4 3 6-8"/></svg>股市</button><button id="roll"><svg viewBox="0 0 64 40" aria-hidden="true"><g transform="rotate(-10 20 22)"><rect x="6" y="8" width="27" height="27" rx="7" fill="#fff"/><circle cx="13" cy="15" r="2.7"/><circle cx="26" cy="15" r="2.7"/><circle cx="19.500" cy="21.500" r="2.700"/><circle cx="13" cy="28" r="2.7"/><circle cx="26" cy="28" r="2.7"/></g><g transform="rotate(12 46 20)"><rect x="34" y="6" width="25" height="25" rx="7" fill="#ffe9a8"/><circle cx="41" cy="13" r="2.7"/><circle cx="46.500" cy="18.500" r="2.700"/><circle cx="52" cy="24" r="2.7"/></g></svg><span>掷骰子</span><small></small></button><button class="m" id="b-rich"><svg class="i"><path d="M3 23V11l7-5v17M10 23V3h12v20zM14 8h4M14 13h4M14 18h4"/></svg>资产</button><button class="m" id="b-menu"><svg class="i"><path d="M4 6h18M4 13h18M4 20h18"/></svg>菜单</button></div></div>
 <style>
 #veil{position:absolute;inset:0;background:rgba(30,20,30,.35);display:flex;align-items:flex-end;justify-content:center}
@@ -79,7 +79,7 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .fd img{width:64px;height:64px;margin:-6px 0}.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.fg button{background:#f7edd9;border-radius:12px;padding:4px 4px 8px;font-size:13px;line-height:1.25;font-weight:600}.fg img{width:100%;display:block}.fg .no img{filter:grayscale(1);opacity:.45}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tags i{font-style:normal;font-size:13px;background:#fff;border-radius:8px;padding:2px 8px;box-shadow:inset 0 0 0 1px var(--line)}
 </style>
-<div id="veil" hidden><div id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="cd" hidden></div><div id="veil" hidden><div id="sheet" role="dialog" aria-modal="true"></div></div>
 <style>#cap{position:absolute;left:12px;right:12px;bottom:calc(20px + var(--b));margin:auto;max-width:520px;background:var(--paper);border-radius:18px;padding:12px 14px 14px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 0 #d9c6a4}#cap span{flex:1}#cap b{display:block;font-size:19px;line-height:1.25}#cap small{color:var(--soft);font-size:14px}</style><div id="cap" hidden></div>
 <style>
 /* ===== 2.5 界面：立体、圆润、有弹性 ===== */
@@ -133,6 +133,15 @@ html[lang=zh-Hans] #pick button{white-space:nowrap}#pick .lkd i{white-space:norm
 /* 电脑大画面 */
 @media(min-width:900px){#chips{max-width:900px}#chips button{padding:6px 14px 6px 6px;gap:10px}#chips img{width:56px;height:56px}#chips em{font-size:15px}#chips b{font-size:16px;padding:2px 12px}#lf,#tools{top:116px}#lf{left:20px}#tools{right:20px}#bar{bottom:20px;max-width:600px}#dn{bottom:168px}#say{bottom:230px}#setup{border-radius:28px;margin-bottom:20px}#sheet{width:560px}}
 @media(max-height:700px){#roll{height:92px;margin-top:-36px}#bar{padding:9px 10px 11px}#dn{bottom:calc(134px + var(--b))}}
+</style>
+<style>
+/* 联机 */
+.lnk{gap:2px}.lnk button{padding:0 9px}#online{background:linear-gradient(#3aa6ee,#1767b8);color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 5px 0 #0c4079,0 10px 16px rgba(20,50,90,.25)}#online:active{box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 1px 0 #0c4079}
+#nt{position:absolute;left:0;right:0;margin:auto;width:fit-content;max-width:calc(100% - 24px);bottom:calc(24px + var(--b));padding:9px 18px;border-radius:99px;background:rgba(51,33,28,.82);color:#fff;font-size:14px;font-weight:700;text-align:center}#nt.up{bottom:auto;top:calc(272px + var(--t));left:8px;right:auto;margin:0;background:#c4203c;padding:6px 14px}
+#cd{position:absolute;z-index:6;top:calc(14px + var(--t));left:0;right:0;margin:auto;width:fit-content;padding:9px 18px;border-radius:99px;background:#c4203c;color:#fff;font-weight:700;font-size:15px}#nt[hidden],#cd[hidden]{display:none}
+#chips .mine em::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#1767b8;margin-right:3px;vertical-align:1px}
+.inp{width:100%;box-sizing:border-box;min-height:52px;border:2px solid #dcc194;border-radius:14px;padding:0 14px;font:600 18px system-ui,sans-serif;background:#fff;color:#33211c;user-select:text;-webkit-user-select:text}.code{font:700 46px/1.1 system-ui,sans-serif;letter-spacing:.12em;text-align:center;color:#b8174f;margin:6px 0;font-variant-numeric:tabular-nums}.err{color:#b01733;font-weight:700}
+.wh{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}.wh button{border-radius:14px;background:#fff;padding:2px;box-shadow:inset 0 0 0 1.5px #f0e2c4}.wh img{width:100%;display:block}.wh .on{box-shadow:inset 0 0 0 3px var(--pink)}.wh :disabled{opacity:.3}
 </style>
 <div id="load">正在铺路、种树、起楼…</div>
 </div>
